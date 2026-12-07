@@ -994,7 +994,8 @@ private theorem mass_zero_or_ge_one (T : Set ℝ) (ν : Measure ℝ)
       rw [hν,Measure.sum_apply _ hs]
       calc
         (1:ℝ≥0∞) = Measure.dirac (t:ℝ) s := (Measure.dirac_apply_of_mem ht).symm
-        _ ≤ ∑' z : T, Measure.dirac (z:ℝ) s := ENNReal.le_tsum t
+        _ ≤ ∑' z : T, Measure.dirac (z:ℝ) s :=
+          ENNReal.le_tsum (f := fun z : T => Measure.dirac (z : ℝ) s) t
     right
     simpa [Measure.real_def] using (ENNReal.toReal_le_toReal (by simp) hfin.ne).mpr le
   · left
