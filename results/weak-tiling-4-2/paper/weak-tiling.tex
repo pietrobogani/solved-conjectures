@@ -3,16 +3,21 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \title[Weak tiling by sixty intervals]{Sixty unit intervals that weakly tile their complement but do not tile the line}
-\author{Pietro Bogani}
-\date{7 December 2026}
+\author{Project curated by Pietro Bogani}
+\date{First version, 7 December 2026}
 \begin{document}
 \begin{abstract}
 We answer Problem 4.2 of Kolountzakis, Lev and Matolcsi in the negative. Our example consists of sixty separated open unit intervals that weakly tile their complement and fail to tile properly.
 \end{abstract}
 \maketitle
 
+\noindent\textbf{The paper, mathematical proof, and Lean proof are AI-generated.}
+Pietro Bogani initiated the project and published the result. Codex (GPT-6.2 Astra) found the counterexample, developed the proof, and wrote this manuscript and its Lean formalization, drawing on the sources credited below.
+
+\smallskip\noindent\textbf{First version.} This unrefereed note will be followed by a revised paper with a fuller explanation of the construction.
+
 \section{Introduction}\label{sec:question}
-Kolountzakis, Lev and Matolcsi ask the following question \cite[Problem 4.2]{KLM}.
+Nir Lev and Máté Matolcsi introduced weak tiling of the complement in their work on convex domains \cite{LM}. Mihail N. Kolountzakis, Nir Lev and Máté Matolcsi subsequently posed the following question \cite[Problem 4.2]{KLM}.
 \begin{quote}
 Let $\Omega\subset\mathbb R$ be a finite union of three or more intervals. If $\Omega$ weakly tiles its complement, must it also tile properly?
 \end{quote}
@@ -25,7 +30,7 @@ Our witness consists of sixty strictly separated open unit intervals. For weak t
 
 
 \subsection*{How the construction was found}
-The search began with two sets of thirty sites on a $900$-site clock. Each tiles the clock on its own. A common set of ordinary centers would force three equal integer counts to add up to ten. Fractional weights can assign $10/3$ to each class. A linear program found a shared covering with denominator $240$, and direct integer summation verified its equations. Interleaving the two sets preserves that covering. Ruling out ordinary translates of the combined set requires a separate argument, since translations can use either parity.
+The search drew on functional tilings studied by Kiss, Londner, Matolcsi and Somlai \cite{KLMS} and on rational weak complements constructed by Kiss, Marshall, Matolcsi and Somlai \cite{KMMS}. The example begins with two sets of thirty sites on a $900$-site clock. Each tiles the clock on its own. A common set of ordinary centers would force three equal integer counts to add up to ten. Fractional weights can assign $10/3$ to each class. A linear program found a shared covering with denominator $240$, and direct integer summation verified its equations. Interleaving the two sets preserves that covering. Ruling out ordinary translates of the combined set requires a separate argument, since translations can use either parity.
 
 \section{A finite certificate}\label{sec:certificate}
 For $0\le x<900$, use its three residues modulo $4,9,25$ as coordinates. Let $A$ and $B$ be the inverse images of the boxes
@@ -60,7 +65,7 @@ m&40&0&4&1&1&0&0\\
 \]
 For $j\ge8$ the minimal polynomial has degree at least $4374$, whereas $\deg P=1753$. Thus $P$ has no zero of order a positive power of three.
 
-Suppose $C$ tiled the integers, and let $u$ be the indicator of its centers. Since $0$ and $1753$ are the extreme elements of $C$, the identity $\sum_{c\in C}u(n-c)=1$ determines the next entry from any window of $1753$ entries and also determines the preceding entry. Two binary windows must repeat. Propagation in both directions gives a period $L$. Let $Q$ be the polynomial of the centers in one period. Counting representations gives $60Q(1)=L$, and
+The periodicity step is classical. Coven and Meyerowitz \cite[Lemma 1.2]{CM} trace it to G. Hajós, N. G. de Bruijn, C. Swenson and D. J. Newman. Suppose $C$ tiled the integers, and let $u$ be the indicator of its centers. Since $0$ and $1753$ are the extreme elements of $C$, the identity $\sum_{c\in C}u(n-c)=1$ determines the next entry from any window of $1753$ entries and also determines the preceding entry. Two binary windows must repeat. Propagation in both directions gives a period $L$. Let $Q$ be the polynomial of the centers in one period. Counting representations gives $60Q(1)=L$, and
 \[
  P Q \equiv 1+X+\cdots+X^{L-1}\pmod{X^L-1}.
 \]
@@ -79,11 +84,14 @@ Suppose there were a proper tiling of the complement. Adjoin the copy of $\Omega
 Fix $t$ and put $k_t=\lceil t-u\rceil$. The interval $(2c+t-u,2c+t-u+1)$ contains the single integer $2c+k_t$. The sample indices belonging to $\Omega+t$ therefore form $2C+k_t$, and these indexed copies partition $\mathbb Z$. Each copy lies entirely in the parity class of $k_t$. Consequently the copies with even $k_t$ partition $2\mathbb Z$. Dividing them by two gives a partition of $\mathbb Z$ by the translates $C+k_t/2$, contradicting Section~\ref{sec:period}. This proves the theorem.
 
 \section*{Credits and formal verification}
-Pietro Bogani conducted this investigation with Codex using GPT-6.2 Astra. The Lean proof of the counterexample uses measure-theoretic code adapted from Kenta Kitamura's formalization of Problem 4.3 \cite{Kitamura}. Left to Solve accepted the formal refutation of Problem 4.2 on 6 December 2026 (pull request 209630). The repository entry accompanying this paper links the exact Lean source and the verification record.
+Silvère Gangloff contributed the Lean statements of the weak tiling problems to Google DeepMind's Formal Conjectures \cite{Gangloff}. The proof uses that project's definitions and the Lean community's Mathlib library. The construction of the weak tiling measure adapts Lean code from Kenta Kitamura's formalization of Problem 4.3 \cite{Kitamura}. The source preserves the attribution and the Formal Conjectures Authors' Apache 2.0 notice. Left to Solve accepted the formal refutation of Problem 4.2 on 6 December 2026 (pull request 209630).
 \begin{thebibliography}{1}
-\bibitem{CM} E. Coven and A. Meyerowitz, \emph{Tiling the integers with translates of one finite set}, J. Algebra \textbf{212} (1999), 161--174.
-\bibitem{KLM} M. N. Kolountzakis, N. Lev and M. Matolcsi,
-\emph{Geometric implications of weak tiling}, arXiv:2506.23631, version 2.
-\bibitem{Kitamura} K. Kitamura, \emph{Weak tiling counterexample}, Lean source for Problem 4.3, GitHub repository KitaKen1/weak-tiling-counterexample, revision 5bf93234.
+\bibitem{CM} Ethan M. Coven and Aaron D. Meyerowitz, \emph{Tiling the integers with translates of one finite set}, J. Algebra \textbf{212} (1999), 161--174. Lemma 1.2 and Theorem B1.
+\bibitem{Gangloff} Silvère Gangloff, \emph{Problems about weak tilings}, Google DeepMind Formal Conjectures, GitHub pull request 3930 (2026).
+\bibitem{KLMS} Gergely Kiss, Itay Londner, Máté Matolcsi and Gábor Somlai, \emph{Functional tilings and the Coven--Meyerowitz tiling conditions}, Discrete Analysis (2025), Paper No.~18.
+\bibitem{KMMS} Gergely Kiss, Caleb Marshall, Máté Matolcsi and Gábor Somlai, \emph{Nonnegative weak tilings and the Coven--Meyerowitz condition (T2)}, arXiv:2611.13593 (2026).
+\bibitem{Kitamura} Kenta Kitamura, \emph{Weak tiling counterexample}, Lean source for Problem 4.3, GitHub repository KitaKen1/weak-tiling-counterexample, revision 5bf93234.
+\bibitem{KLM} Mihail N. Kolountzakis, Nir Lev and Máté Matolcsi, \emph{Geometric implications of weak tiling}, Analysis Mathematica \textbf{51} (2025), 1375--1393. Problem~4.2.
+\bibitem{LM} Nir Lev and Máté Matolcsi, \emph{The Fuglede conjecture for convex domains is true in all dimensions}, Acta Math. \textbf{228} (2022), 385--420.
 \end{thebibliography}
 \end{document}
