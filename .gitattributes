@@ -1,0 +1,2 @@
+# Preserve the exact bytes accepted by the upstream Lean checker.
+lean/weak-tiling-4-2/WeakTiling.problem_4_2.lean -text

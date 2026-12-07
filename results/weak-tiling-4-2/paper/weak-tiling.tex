@@ -1,0 +1,89 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Weak tiling by sixty intervals]{Sixty unit intervals that weakly tile their complement but do not tile the line}
+\author{Pietro Bogani}
+\date{7 December 2026}
+\begin{document}
+\begin{abstract}
+We answer Problem 4.2 of Kolountzakis, Lev and Matolcsi in the negative. Our example consists of sixty separated open unit intervals that weakly tile their complement and fail to tile properly.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:question}
+Kolountzakis, Lev and Matolcsi ask the following question \cite[Problem 4.2]{KLM}.
+\begin{quote}
+Let $\Omega\subset\mathbb R$ be a finite union of three or more intervals. If $\Omega$ weakly tiles its complement, must it also tile properly?
+\end{quote}
+
+\begin{theorem}\label{thm:main}
+There exists a finite union $\Omega\subset\mathbb R$ of three or more intervals that weakly tiles its complement and does not tile properly.
+\end{theorem}
+
+Our witness consists of sixty strictly separated open unit intervals. For weak tiling we give a nonnegative locally finite measure $\nu$ satisfying $\mathbf 1_\Omega * \nu=\mathbf 1_{\mathbb R\setminus\Omega}$ almost everywhere. In the pinned Lean statement a proper tiling of the complement uses unit masses at the translation centers. Adjoining the copy at zero turns such a tiling into a tiling of the line. Conversely, an ordinary tiling of the line can be translated to place one copy at zero, and deleting that copy tiles the complement.
+
+
+\subsection*{How the construction was found}
+The search began with two sets of thirty sites on a $900$-site clock. Each tiles the clock on its own. A common set of ordinary centers would force three equal integer counts to add up to ten. Fractional weights can assign $10/3$ to each class. A linear program found a shared covering with denominator $240$, and direct integer summation verified its equations. Interleaving the two sets preserves that covering. Ruling out ordinary translates of the combined set requires a separate argument, since translations can use either parity.
+
+\section{A finite certificate}\label{sec:certificate}
+For $0\le x<900$, use its three residues modulo $4,9,25$ as coordinates. Let $A$ and $B$ be the inverse images of the boxes
+\[
+\begin{aligned}
+ A &: \{0,1\}\times\{0,1,2\}\times\{0,5,10,15,20\},\\
+ B &: \{0,2\}\times\{0,3,6\}\times\{0,1,2,3,4\}.
+\end{aligned}
+\]
+Each box has thirty points by the Chinese remainder theorem. To see the conflict, suppose a common set of centers tiles the clock with each box, and let $t_r$ count its centers in residue $r$ modulo $9$. Each residue has $100$ sites. Since $A$ has ten sites in each of residues $0,1,2$, counting coverage gives $t_r+t_{r-1}+t_{r-2}=10$ for every $r$. Subtracting consecutive equations gives $t_r=t_{r-3}$. The same count for $B$ gives $t_r+t_{r-3}+t_{r-6}=10$, which would force $3t_r=10$.
+
+Fractional weights can meet both requirements. Define $w$ on the integers, with period $900$, by the following table. Here $d=\gcd(x,900)$ and unlisted entries have weight zero.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+d&1&2&3&4&9&15&30&60&75&90&900\\ \hline
+240w(x)&10&10&8&10&8&12&45&45&12&60&240
+\end{array}
+\]
+In particular $w(0)=1$. For each residue $r$ the sum of $240w(r-a)$ over $a\in A$ equals $240$, as does the analogous sum over $B$. These two finite identities can be checked directly: enumerate the integers from $0$ to $899$ satisfying each box condition, then for each $r$ sum the entries indexed by $\gcd(r-a,900)$. The accompanying Lean proof checks these finite identities.
+
+Now put $C=2A\cup(2B+1)$, using the representatives specified above. Define $V(2j)=w(j)$ and $V(2j+1)=0$. In the covering equation at $2r$ only the sites $2a$ contribute, giving the row for $A$ at $r$. At $2r+1$ only the sites $2b+1$ contribute, giving the row for $B$ at the same $r$. Thus $\sum_{c\in C}V(n-c)=1$ for every integer $n$, with $V(0)=1$.
+
+\section{Why no period works}\label{sec:period}
+The prime-power condition of Coven and Meyerowitz \cite[Theorem B1]{CM} gives a convenient obstruction. We include the argument needed here. Let $P(X)=\sum_{c\in C}X^c$. If $P$ vanished at a primitive root of order $3m=3^j$, then for each $0\le r<m$ the counts in residues $r,r+m,r+2m$ modulo $3m$ would coincide. Indeed, first reduce modulo $X^{3m}-1$, then use $X^{2m}=-1-X^m$. The remainder has degree less than the degree $2m$ of the minimal polynomial, and its two coefficients for each $r$ are the differences from the third count. For $r=0$ the actual counts are
+\[
+\begin{array}{c|rrrrrrr}
+3^j&3&9&27&81&243&729&2187\\ \hline
+0&10&10&3&2&1&1&1\\
+m&40&0&4&1&1&0&0\\
+2m&10&0&3&0&0&0&0
+\end{array}
+\]
+For $j\ge8$ the minimal polynomial has degree at least $4374$, whereas $\deg P=1753$. Thus $P$ has no zero of order a positive power of three.
+
+Suppose $C$ tiled the integers, and let $u$ be the indicator of its centers. Since $0$ and $1753$ are the extreme elements of $C$, the identity $\sum_{c\in C}u(n-c)=1$ determines the next entry from any window of $1753$ entries and also determines the preceding entry. Two binary windows must repeat. Propagation in both directions gives a period $L$. Let $Q$ be the polynomial of the centers in one period. Counting representations gives $60Q(1)=L$, and
+\[
+ P Q \equiv 1+X+\cdots+X^{L-1}\pmod{X^L-1}.
+\]
+Write $3^s$ for the exact power of three dividing $L$. At a primitive $3^j$-th root for $1\le j\le s$, the right side vanishes and $P$ is nonzero. Hence all $s$ distinct cyclotomic polynomials $\Phi_{3^j}$ divide $Q$ in $\mathbb Z[X]$, and so does their product. Each takes the value three at one. This forces $3^s\mid Q(1)$, although $Q(1)=L/60$ contains only $s-1$ factors of three.
+
+\section{Passing to the line}\label{sec:line}
+Put $\Omega=\bigcup_{c\in C}(2c,2c+1)$. Doubling leaves a gap between consecutive intervals. Assign mass $V(\lfloor j/2\rfloor)$ to each integer $j$. For $x\in(n,n+1)$ the convolution with this measure equals
+\[
+ \sum_{c\in C} V(\lfloor(n-2c)/2\rfloor)
+ =\sum_{c\in C}V(\lfloor n/2\rfloor-c)=1 .
+\]
+The measure is locally finite, and its mass at zero is one. Removing that unit atom gives $\nu$ as in the theorem.
+
+Suppose there were a proper tiling of the complement. Adjoin the copy of $\Omega$ at zero. This gives a set $T$ of real centers for which the copies $\Omega+t$ cover almost every point of the line exactly once. Two open copies cannot intersect, since an intersection would have positive length. Each copy contains a rational, so $T$ is countable. Choose $0<u<1$ so that every $n+u$, $n\in\mathbb Z$, is covered exactly once and avoids every translated endpoint. The forbidden phases form a countable union of null sets.
+
+Fix $t$ and put $k_t=\lceil t-u\rceil$. The interval $(2c+t-u,2c+t-u+1)$ contains the single integer $2c+k_t$. The sample indices belonging to $\Omega+t$ therefore form $2C+k_t$, and these indexed copies partition $\mathbb Z$. Each copy lies entirely in the parity class of $k_t$. Consequently the copies with even $k_t$ partition $2\mathbb Z$. Dividing them by two gives a partition of $\mathbb Z$ by the translates $C+k_t/2$, contradicting Section~\ref{sec:period}. This proves the theorem.
+
+\section*{Credits and formal verification}
+Pietro Bogani conducted this investigation with Codex using GPT-6.2 Astra. The Lean proof of the counterexample uses measure-theoretic code adapted from Kenta Kitamura's formalization of Problem 4.3 \cite{Kitamura}. Left to Solve accepted the formal refutation of Problem 4.2 on 6 December 2026 (pull request 209630). The repository entry accompanying this paper links the exact Lean source and the verification record.
+\begin{thebibliography}{1}
+\bibitem{CM} E. Coven and A. Meyerowitz, \emph{Tiling the integers with translates of one finite set}, J. Algebra \textbf{212} (1999), 161--174.
+\bibitem{KLM} M. N. Kolountzakis, N. Lev and M. Matolcsi,
+\emph{Geometric implications of weak tiling}, arXiv:2506.23631, version 2.
+\bibitem{Kitamura} K. Kitamura, \emph{Weak tiling counterexample}, Lean source for Problem 4.3, GitHub repository KitaKen1/weak-tiling-counterexample, revision 5bf93234.
+\end{thebibliography}
+\end{document}
