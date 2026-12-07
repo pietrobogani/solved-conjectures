@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["WeakTiling.problem_4_2_disproof"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
