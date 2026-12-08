@@ -7,7 +7,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \title[Weak tiling by sixty intervals]{Sixty unit intervals that weakly tile their complement but do not tile the line}
 \author{Project curated by Pietro Bogani}
-\date{First version, 7 December 2026}
+\date{First version, 7 December 2026. Revised exposition, 8 December 2026.}
 \begin{document}
 \begin{abstract}
 We answer Problem 4.2 of Kolountzakis, Lev and Matolcsi in the negative. Our example consists of sixty separated open unit intervals that weakly tile their complement and fail to tile properly.
@@ -45,9 +45,9 @@ For $0\le x<900$, use its three residues modulo $4,9,25$ as coordinates. Let $A$
  B &: \{0,2\}\times\{0,3,6\}\times\{0,1,2,3,4\}.
 \end{aligned}
 \]
-Each box has thirty points by the Chinese remainder theorem. To see the conflict, suppose a common set of centers tiles the clock with each box, and let $t_r$ count its centers in residue $r$ modulo $9$. Each residue has $100$ sites. Since $A$ has ten sites in each of residues $0,1,2$, counting coverage gives $t_r+t_{r-1}+t_{r-2}=10$ for every $r$. Subtracting consecutive equations gives $t_r=t_{r-3}$. The same count for $B$ gives $t_r+t_{r-3}+t_{r-6}=10$, which would force $3t_r=10$.
+Each box has thirty points by the Chinese remainder theorem. The two boxes also tile the cyclic group with each other. In each coordinate, one factor is a subgroup and the other is a set of representatives of its cosets. Modulo $4$ and $9$ the subgroup is in the box for $B$, and modulo $25$ it is in the box for $A$. Thus every residue modulo $900$ has a unique representation as $a+b$ with $a\in A$ and $b\in B$.
 
-This counting argument motivates the choice of boxes. Lean uses the \leanref{L538}{resulting list of sites}.
+Now suppose a single set of centers could tile the clock separately with $A$ and with $B$. Let $t_r$ count its centers in residue $r$ modulo $9$. Each residue has $100$ sites. Since $A$ has ten sites in each of residues $0,1,2$, counting coverage gives $t_r+t_{r-1}+t_{r-2}=10$ for every $r$. Subtracting consecutive equations gives $t_r=t_{r-3}$. The same count for $B$ gives $t_r+t_{r-3}+t_{r-6}=10$, which would force $3t_r=10$. The fractional counts $t_r=10/3$ satisfy both sets of modulo-$9$ equations. This is the reason to look for a common fractional covering on the full cyclic group. Lean uses the \leanref{L538}{resulting list of sites}.
 
 \phantomsection\label{proof:weights}%
 Fractional weights can meet both requirements. Define $w$ on the integers, with period $900$, by the following table. Here $d=\gcd(x,900)$ and unlisted entries have weight zero. \leanref{L541-L544}{Weights in Lean}.
@@ -57,7 +57,7 @@ d&1&2&3&4&9&15&30&60&75&90&900\\ \hline
 240w(x)&10&10&8&10&8&12&45&45&12&60&240
 \end{array}
 \]
-In particular $w(0)=1$. For each residue $r$ the sum of $240w(r-a)$ over $a\in A$ equals $240$, as does the analogous sum over $B$. One can check both identities by enumerating the integers from $0$ to $899$ satisfying the box conditions and summing the table entries for each $r$. Lean checks all \leanref{L546-L555}{1,800 rows of the combined certificate} directly.
+In particular $w(0)=1$. For each residue $r$ the sum of $240w(r-a)$ over $a\in A$ equals $240$, as does the analogous sum over $B$. The \href{https://github.com/pietrobogani/solved-conjectures/blob/df59e8f360a22bc67691721cfce1a15e26f24fbe/results/weak-tiling-4-2/verify_witness.py}{Python checker} verifies both identities with integer arithmetic. It enumerates the sites satisfying the box conditions and sums the table entries for each $r$. Lean checks all \leanref{L546-L555}{1,800 rows of the combined certificate} directly.
 
 \phantomsection\label{proof:integer-cover}%
 Now put $C=2A\cup(2B+1)$, using the representatives specified above. Define $V(2j)=w(j)$ and $V(2j+1)=0$. In the covering equation at $2r$ only the sites $2a$ contribute, giving the row for $A$ at $r$. At $2r+1$ only the sites $2b+1$ contribute, giving the row for $B$ at the same $r$. Thus $\sum_{c\in C}V(n-c)=1$ for every integer $n$, with $V(0)=1$. \leanref{L618-L625}{Integer covering in Lean}.
@@ -98,12 +98,14 @@ Assign mass $V(\lfloor j/2\rfloor)$ to each integer $j$. For $x\in(n,n+1)$ the c
 The measure is locally finite, and its mass at zero is one. Removing that unit atom gives $\nu$ as in the theorem. \leanref{L640-L648}{Covering after doubling} and \leanref{L833-L856}{weak tiling measure in Lean}.
 
 \phantomsection\label{proof:sampling}%
-Suppose there were a proper tiling of the complement. Adjoin the copy of $\Omega$ at zero. This gives a set $T$ of real centers for which the copies $\Omega+t$ cover almost every point of the line exactly once. Two open copies cannot intersect, since an intersection would have positive length. Each copy contains a rational, so $T$ is countable. Choose $0<u<1$ so that every $n+u$, $n\in\mathbb Z$, is covered exactly once and avoids every translated endpoint. The forbidden phases form a countable union of null sets.
+Suppose there were a proper tiling of the complement. Adjoin the copy of $\Omega$ at zero. This gives a set $T$ of real centers for which the copies $\Omega+t$ cover almost every point of the line exactly once. Two open copies cannot intersect, since an intersection would have positive length. Each copy contains a rational, so $T$ is countable.
 
-Fix $t$ and put $k_t=\lceil t-u\rceil$. The interval $(2c+t-u,2c+t-u+1)$ contains the single integer $2c+k_t$. The sample indices belonging to $\Omega+t$ therefore form $2C+k_t$, and these indexed copies partition $\mathbb Z$. Lean obtains integer covering rows by \leanref{L940-L1007}{measuring unit windows at a common phase}.
+We sample the line at the points $n+\theta$ for $n\in\mathbb Z$, using one offset $\theta\in(0,1)$ for the entire tiling. Let $E$ be the set of points where the covering count differs from one, together with all endpoints of the translated intervals. This is a null set, since there are countably many translates. For each integer $n$, the offsets with $n+\theta\in E$ form a null set. Their union over $n$ still has measure zero, so one offset works for every sample.
+
+Fix $t\in T$ and put $k_t=\lceil t-\theta\rceil$. Avoiding the endpoints ensures that $(2c+t-\theta,2c+t-\theta+1)$ contains the single integer $2c+k_t$. The shift $k_t$ is the same for every $c\in C$. Thus the sampled copy of $\Omega+t$ gives precisely the translate $2C+k_t$ of the integer mask. Every sample belongs to exactly one copy, so these integer translates partition $\mathbb Z$. Lean obtains integer covering rows by \leanref{L940-L1007}{measuring unit windows at a common phase}.
 
 \phantomsection\label{proof:parity}%
-Each copy lies entirely in the parity class of $k_t$. Consequently the copies with even $k_t$ partition $2\mathbb Z$. Dividing them by two gives a partition of $\mathbb Z$ by the translates $C+k_t/2$, contradicting Section~\ref{sec:period}. This proves the theorem. \leanref{L650-L655}{Even rows} and \leanref{L504-L530}{final contradiction in Lean}.
+To undo the doubling, retain the even sample indices. Every element of $2C$ is even, so an even index can be covered only by a translate with even $k_t$. Those translates therefore partition $2\mathbb Z$. Dividing the sites and shifts by two gives a partition of $\mathbb Z$ by the translates $C+k_t/2$. This contradicts the integer non-tiling result of Section~\ref{sec:period} and proves the theorem. \leanref{L650-L655}{Even rows} and \leanref{L504-L530}{final contradiction in Lean}.
 
 \section*{Credits and formal verification}
 Silvère Gangloff contributed the Lean statements of the weak tiling problems to Google DeepMind's Formal Conjectures \cite{Gangloff}. The proof uses that project's definitions and the Lean community's Mathlib library. The construction of the weak tiling measure adapts Lean code from Kenta Kitamura's formalization of Problem 4.3 \cite{Kitamura}. The source preserves the attribution and the Formal Conjectures Authors' Apache 2.0 notice. Left to Solve accepted the formal refutation of Problem 4.2 on 6 December 2026 (pull request 209630).
