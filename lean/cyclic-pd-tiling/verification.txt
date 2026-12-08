@@ -1,0 +1,42 @@
+Final exact source build and axiom audit
+Date: 2026-12-08
+Lean: 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+Mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+PaperLib: 73c76b4ba5589d4214cc55baeacc7d3984d29c86
+Upstream paper source: google-deepmind/formal-papers-2024 commit 8c34f76dd2f3b34eb1690de3e4c723a8941a48f1
+
+All modules below compiled with direct Lean 4.36 from canonical source to clean `tmp/cpd-final` outputs, using the checked core certificate and exact Defs artifacts, plus pinned dependency .olean paths. Exit code 0 for each:
+- CyclicPdFourierTable.lean (recompiled after attribution docstring correction); `spectrumNumerator_table` axioms: propext, Classical.choice, Quot.sound.
+- CyclicPdFourier.lean (rebuilt after table); exit 0.
+- CyclicPdConvolution.lean (rebuilt after Fourier); exit 0.
+- CyclicPdT1.lean (canonical repaired Batch proof, unused simp lemma removed); exit 0.
+- CyclicPdWitness.lean; exit 0.
+- CyclicPdCounterexample.lean; exit 0.
+
+Exact final target declarations checked against imported upstream `Defs.lean`:
+`not_PdTilingImpliesProperTilingProblem` : depends only on propext, Classical.choice, Quot.sound.
+`not_PdTilingCovenMeyerowitzProblem` : depends only on propext, Classical.choice, Quot.sound.
+Neither target uses sorry/admit/custom axioms. `rg` search for sorry/admit/axiom across `CyclicPd*.lean` returned no matches.
+
+Final assembly compiler exit: 0. Elapsed: 63.432 seconds.
+Verified artifact: tmp/cpd-final/Papers/arxiv_2411_03854/CyclicPdCounterexample.olean
+Artifact timestamp (UTC): 2026-12-08T13:55:07.5528392Z
+Raw compiler output:
+'Papers.arxiv_2411_03854.CyclicPdCounterexample.not_PdTilingImpliesProperTilingProblem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.arxiv_2411_03854.CyclicPdCounterexample.not_PdTilingCovenMeyerowitzProblem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Canonical Lean source SHA-256:
+CyclicPdCertificate.lean D1F1921210CBE2E840BF41C0D16904B16720001A856E633ED9B0727DD633DE96
+CyclicPdConvolution.lean 4E8A9A74091D757028C386D533EEF135629EDD5BF5B88B7B6E1A0493502A4735
+CyclicPdCounterexample.lean E18A6F91EC1CED172E918302EE9ECFD86DE87722795D301F123A7279074A2237
+CyclicPdFourier.lean 94C471539845BEA40EF380F4517CAE7599A1AFFD0FBE55D14F933A34EC6103B1
+CyclicPdFourierTable.lean 2C203C54684D20D99253EA6987F7CE462AB8E146E6A1C8B8526C12AD1A70E2F3
+CyclicPdT1.lean AB7040677030B8D31DC63CCA296F819E1B0CF7CA1AB8112656026A837D5026AD
+CyclicPdWitness.lean BCCB73603C91F6AC769056E36D4D36BEFE7C24A2717C52747DC49C8D0005DD4D
+
+The ready Fourier/convolution Batch queue was frozen and locally digest-checked at SHA-256 3c4d8d11691f05ab578006ede13e57176984c9dd7fe8f41065f0ea15202372a9 but was not submitted; the approval wait was canceled. The non-overlapping T1 Batch job was submitted/collected by the coordinator as `weaktiling-cyclic-counterexample-r02-t1`, job `batch_6b1806869b808190becc6701bf78be25`.
+

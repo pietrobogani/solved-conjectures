@@ -1,0 +1,66 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Counterexamples to two cyclic pd-tiling conjectures}
+\author{Pietro Bogani (project curator)}
+\date{8 December 2026}
+\begin{document}
+\begin{abstract}
+A sixty-point subset of $\mathbb Z/1800\mathbb Z$ has a pd-tiling complement but fails the Coven--Meyerowitz condition (T1) and has no proper tiling complement. This answers Problems 1.1 and 1.2 of Kiss, Londner, Matolcsi and Somlai. Both answers have been checked in Lean.
+\end{abstract}
+\maketitle
+
+A pd-tiling complement for a set $C$ in a finite cyclic group is a real function $V$ satisfying $V\geq 0$, $V(0)=1$, $\mathbf 1_C*V=1$, and $\widehat V\geq 0$ in the unnormalized Fourier convention. Kiss, Londner, Matolcsi and Somlai ask whether such a set always tiles properly and whether both the set and each pd-tiling complement satisfy (T1) and (T2) \cite[\S1.2]{KLMS}.
+
+\begin{theorem}\label{thm:cyclic}
+There is a sixty-point set $C\subset\mathbb Z/1800\mathbb Z$ that pd-tiles, fails (T1), and has no proper tiling complement.
+\end{theorem}
+
+\begin{proof}
+Use the residues modulo $4,9,25$ as Chinese remainder coordinates on $\mathbb Z/900\mathbb Z$. Let $A$ and $B$ be the inverse images of the boxes
+\[
+\begin{aligned}
+A&:\ \{0,1\}\times\{0,1,2\}\times\{0,5,10,15,20\},\\
+B&:\ \{0,2\}\times\{0,3,6\}\times\{0,1,2,3,4\}.
+\end{aligned}
+\]
+Each has thirty elements. Lift to the larger group by putting $C=2A\cup(2B+1)$.
+
+Define the period-$900$ weight $w$ by the table below, where $d=\gcd(x,900)$ and unlisted entries are zero.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+d&1&2&3&4&9&15&30&60&75&90&900\\ \hline
+240w(x)&10&10&8&10&8&12&45&45&12&60&240
+\end{array}
+\]
+Set $V(2j)=w(j)$ and $V(2j+1)=0$. Then $V\geq0$ and $V(0)=1$. For each residue $r$ modulo $900$, enumerating the Chinese remainder boxes gives $\sum_{a\in A}240w(r-a)=240=\sum_{b\in B}240w(r-b)$. The even and odd rows of $\mathbf 1_C*V$ are these two identities divided by $240$. The reproducible Lean certificate evaluates all $1800$ rows.
+
+For each divisor $d$ of $900$, write $a_d$ for the entry in the table. Grouping by gcd gives the Ramanujan-sum expansion
+\[
+  240\widehat V(k)=240\widehat w(k\bmod900)
+    =\sum_{d\mid900}a_d\sum_{e\mid\gcd(900/d,k)}e\,\mu\bigl(900/(de)\bigr).
+\]
+With $h=900/\gcd(900,k)$, direct substitution yields the nonzero values below. The remaining values are zero.
+\[
+\begin{array}{c|rrrrrr}
+h&1&10&15&18&30&90\\ \hline
+240\widehat V&7200&1200&1800&240&1200&240\\[2pt]
+h&100&225&300&450&900&\\ \hline
+240\widehat V&300&270&300&270&300&
+\end{array}
+\]
+This verifies the pd-tiling conditions.
+
+Write $P(X)=\sum_{c\in C}X^c$ using representatives in $[0,1799]$. The counts of $C$ in the three residue classes $0,1,2$ modulo $3$ are $(10,40,10)$, and the counts in $0,3,6$ modulo $9$ are $(10,0,0)$. For $m=1$ or $3$, divisibility by $\Phi_{3m}=1+X^m+X^{2m}$ would force equality of the three counts in $0,m,2m$ modulo $3m$. Indeed, reducing the mask modulo $X^{3m}-1$, and then using $X^{2m}=-1-X^m$, gives the two differences as coefficients of the remainder of degree below $2m$. Thus neither $\Phi_3$ nor $\Phi_9$ divides $P$.
+
+Condition (T1) would give $P(1)=\prod_s\Phi_s(1)$ over the prime powers $s>1$ dividing $1800$ with $\Phi_s\mid P$. Since $\Phi_{p^j}(1)=p$, the right side is prime to $3$, while $P(1)=60$. Hence $C$ fails (T1). The Coven--Meyerowitz necessity of (T1) for a proper cyclic tiling rules out a proper complement \cite{CM}. The cyclic necessity statement is available in PaperLib as \texttt{ZMod.IsTiling.satisfiesT1\_left}.
+\end{proof}
+
+\paragraph{Verification and credit.} The construction reuses the sixty-point mask from Pietro Bogani's AI-assisted Weak Tiling project. OpenAI Codex and OpenAI Batch assisted with the proofs and formalization. Lean 4.36 checked the two negations against the exact upstream definitions for \cite{KLMS}. The source and verification receipt accompany this note in the \href{https://github.com/pietrobogani/solved-conjectures/tree/main/results/cyclic-pd-tiling}{result entry}.
+
+\begin{thebibliography}{9}
+\bibitem{CM} E. Coven and A. Meyerowitz, \emph{Tiling the integers with translates of one finite set}, J. Algebra \textbf{212} (1999), 161--174.
+\bibitem{KLMS} G. Kiss, I. Londner, M. Matolcsi and G. Somlai, \emph{Functional tilings and the Coven--Meyerowitz tiling conditions}, Discrete Analysis (2025), Paper No.~18, \href{https://doi.org/10.19086/da.144131}{doi:10.19086/da.144131}.
+\end{thebibliography}
+\end{document}
