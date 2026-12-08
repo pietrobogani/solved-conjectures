@@ -14,6 +14,8 @@ The arithmetic check uses Python 3 and its standard library. Run `python3 result
 
 ## Lean verification
 
+The PDF links each major proof step to the corresponding Lean declarations at a pinned commit. Where the methods differ, the paper explains the correspondence. The machine-readable map uses named LaTeX passages and fully qualified Lean declaration names. [Linked PDF](paper/weak-tiling.pdf) · [Literature Links annotations](paper/literature-links.jsonl)
+
 The declaration `OMA.disproof` proves the negation of the exact type of `WeakTiling.problem_4_2`. Left to Solve accepted it with the axioms `propext`, `Classical.choice`, and `Quot.sound`. The accepted source uses Lean 4.33.1, Formal Conjectures at `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. [Theorem](../../lean/weak-tiling-4-2/WeakTiling.problem_4_2.lean#L1011) · [Pinned declaration](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Paper/WeakTiling.lean)
 
 To reproduce the official check, start in the root of a clean clone of this catalogue. The following shell commands use Git, Bash, Python 3 and a working Lean installation via elan. The comparison checks that this catalogue contains the exact accepted source bytes.
