@@ -1,5 +1,9 @@
 # Counterexamples to two cyclic pd-tiling conjectures
 
+**The paper, mathematical proof, and Lean proof are AI-generated.** Pietro Bogani initiated the project and published the results. OpenAI Codex developed the construction and argument and wrote the manuscript and Lean formalization, with OpenAI Batch assistance for the proof of failure of (T1).
+
+**First version · 8 December 2026.** This note is unrefereed. The proof links in the paper point to a fixed revision of the verified Lean source.
+
 ## Question and theorem
 
 Kiss, Londner, Matolcsi and Somlai ask whether pd-tiling implies proper cyclic tiling (Problem 1.1) and whether a set and its pd-tiling complement must both satisfy the Coven–Meyerowitz conditions (Problem 1.2). A single 60-point set in `ZMod 1800` has a pd-tiling complement and fails (T1). It has no proper tiling complement. [Original questions, §1.2](https://arxiv.org/html/2411.03854v3#S1.SS2)
@@ -8,7 +12,7 @@ Kiss, Londner, Matolcsi and Somlai ask whether pd-tiling implies proper cyclic t
 
 Interleave two 30-point Chinese remainder constructions on even and odd sites. A shared rational covering weight has nonnegative Fourier transform, as verified by a finite Ramanujan-sum table. The set's mask lacks the ternary prime-power factors that (T1) would require, and PaperLib's necessity theorem rules out proper tiling.
 
-[Paper (PDF)](paper/cyclic-pd-tiling.pdf) · [LaTeX source](paper/cyclic-pd-tiling.tex)
+[Paper (PDF)](paper/cyclic-pd-tiling.pdf) · [LaTeX source](paper/cyclic-pd-tiling.tex) · [Paper-to-Lean links](paper/literature-links.jsonl)
 
 ## Lean verification
 
