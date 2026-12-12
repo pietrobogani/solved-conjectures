@@ -1,0 +1,12 @@
+name = "ice_shared"
+srcDir = "src"
+defaultTargets = ["ICE"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "ICE"
+globs = ["ICE.+"]
