@@ -1,0 +1,72 @@
+Verification receipt: johnson-quantum-symmetry
+
+Date: 2026-12-23 13:17:34 CET to 2026-12-23 13:54:42 CET
+Lean: 4.33.1
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+
+The project was extracted from the packaged ZIP into an empty folder and all JohnsonQuantum modules were built from source.
+The build reused prebuilt Mathlib oleans of the pinned revision; `lake exe cache get` on a fresh machine was not tested.
+
+build exit 0 (3024 jobs)
+Verify.lean exit 0
+leanchecker -v JohnsonQuantum exit 0 (19 modules replayed)
+
+#print axioms (Verify.lean):
+'JohnsonQuantum.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.hasQuantumSymmetry_johnson_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.not_hasQuantumSymmetry_johnson_six_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.theorem_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.exists_theta_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.loc_inter_of_scheme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.automorphism_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.aut_mulEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.aut_mulEquiv_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.not_hasQuantumSymmetry_kneser' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.hasQuantumSymmetry_compl_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.mul_eq_zero_of_sum_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.loc_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.loc_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.Loc.sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.exists_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.quad_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.IsCompression.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.Line.sq_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.IsRect.sq_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.IsRect'.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.IsRect'.key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.strip_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.Strip.quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.Block.commute_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.Block.commute_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.commute_of_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.commute_of_loc_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.commute_of_card_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.not_hasQuantumSymmetry_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.hasQuantumSymmetry_of_disjoint_involutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.hasQuantumSymmetry_johnson_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.hasQuantumSymmetry_johnson_four_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.lift_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.interMatrix_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JohnsonQuantum.eq_zero_of_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+sha256 of every .lean file:
+74f4822c2a0014a24a02aa694e9dcae9210d711e268e83d4f7df052882f5a374  Verify.lean
+6cf7401c34650087b479efff0c59715a59eaf8354c37246415a7ab67ef96288f  JohnsonQuantum/Automorphism.lean
+14a4af293c250d0437ebfd30a6957359b3c01df816def7f7ef207f0d09278b8a  JohnsonQuantum/Basic.lean
+3dcc4c06201be6943d2d194494c90786549056c1e85fd97ca39b5e7fe79c6b1b  JohnsonQuantum/Block.lean
+1e2fbb69372b7457bbad9ce6f8ad77a103e0a64b10f01d4c76a1caab04e2581f  JohnsonQuantum/Compress.lean
+e6222419698c2ff4713850269d0dcb09cbddbfceaf6cd22e073ab54079c74c86  JohnsonQuantum/Core.lean
+1664f93c1b28f11b2f7075d787154267fc55b9d8304fda7503ba2e6d5e80e22d  JohnsonQuantum/Distance.lean
+27ba20d6d509e4cbd7a98b929f1c31ed3286a51b157afd36d2870b65850639d5  JohnsonQuantum/Even.lean
+d26ce64aa926f4ed6f217ccb61e5c239307c58d455bd82d37725823a993949c7  JohnsonQuantum/Examples.lean
+17df3efd77a3854cd134a11258905eae605d2827f56f3205d4c2d4b1f3e8c031  JohnsonQuantum/Kneser.lean
+d7135d664d312dabb779566e298b3083599835c9216c0783ded98056fe052c40  JohnsonQuantum/Magic.lean
+0b3a71166b0b1084b4f53333cd72d8bb3d056a7f45705338996ba07a62c05bdf  JohnsonQuantum/Main.lean
+ea50a96a45e23abf3cbc128f6cc91e2c3ed1ab9f19d365700c94affea99e32ce  JohnsonQuantum/Quad.lean
+dce398f53c1f8c359b373264f9f06adab0adf435c7f699e0d5e8fe9167585b37  JohnsonQuantum/Rect.lean
+95ded42b007856d024b4823f147ec77f19f9ed8aadb30f9010f533ce51dadd8c  JohnsonQuantum/Scheme.lean
+7775ae40fd6bc7b77b915c3eca9a3163a82de194b69ed10628fe174994167a3f  JohnsonQuantum/Small.lean
+3ab7245b08cbc719907169aba350a1f5618f3e73cc1e441e77dec8d715b5f840  JohnsonQuantum/Statement.lean
+abc39704d7722800c51b32b6b1db1c69af5d4a851b35e39be9e30a164317536f  JohnsonQuantum/Strip.lean
+b81a40fad3498ce3ba857fd5e33266a08b75b922dc3384b9afda6f27fc70ef60  JohnsonQuantum/TheoremE.lean
+713757432177e3b0e8fc0493922a9bdb45e47a4e0abb80c0a90d600fe418c256  JohnsonQuantum/Uneven.lean

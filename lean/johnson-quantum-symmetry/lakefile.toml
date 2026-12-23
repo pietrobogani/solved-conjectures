@@ -1,0 +1,16 @@
+name = "johnson-quantum-symmetry"
+defaultTargets = ["JohnsonQuantum"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "JohnsonQuantum"
+globs = ["JohnsonQuantum.+"]

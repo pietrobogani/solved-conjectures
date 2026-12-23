@@ -4,3 +4,5 @@ lean/weak-tiling-4-2/WeakTiling.problem_4_2.lean -text
 lean/sampling-clique-divisibility/**/*.lean -text
 lean/circulant-cp-radius/** -text
 lean/real-projection-unigroup/** -text
+lean/johnson-quantum-symmetry/** -text
+lean/complete-hypergraph-symmetry/** -text

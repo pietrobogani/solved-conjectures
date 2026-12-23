@@ -1,0 +1,45 @@
+Verification receipt: complete-hypergraph-symmetry
+
+Date: 2026-12-23 13:19:42 CET to 2026-12-23 13:43:32 CET
+Lean: 4.33.1
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+
+The project was extracted from the packaged ZIP into an empty folder and all Faross modules were built from source.
+The build reused prebuilt Mathlib oleans of the pinned revision; `lake exe cache get` on a fresh machine was not tested.
+
+build exit 0 (3490 jobs)
+Verify.lean exit 0
+leanchecker -v Faross exit 0
+
+#print axioms (Verify.lean):
+'Faross.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Faross.general_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Faross.universal_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Faross.mul_eq_zero_of_sum_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Faross.Hypergraph.rel_symV_symE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Faross.Hypergraph.classicalSolutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Faross.lift_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Faross.complete_isUniversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Faross.autPlusIso_of_isUniversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Faross.isUniversal_aut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Faross.IsMagicUnitary.commute_of_card_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Faross.exists_magic_not_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Faross.exists_isUniversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Faross.inclusionInSymmetricPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+sha256 of every .lean file:
+931b6ad523d872f75fd405dceea637fff998d30fbda7f5912ec178db99424310  Verify.lean
+bd6a95831a0ff0b943bb60d12828bf042978d95020b746326820e624d88e808d  Faross/ClassicalQG.lean
+3bbf953cd7da79095c3e8796227cafa81d89fb535f620e6b0e1339aad90f8dee  Faross/Complete.lean
+862f7157e0f432bdb3b87ac89fd186b367c62ddf1ddcc4986b58e58af284cdbc  Faross/Defs.lean
+d4a31ba62ef45ca45d26e24341e6f6980ed4e82f0284dc5b30fd3c4008a04bfb  Faross/Edge.lean
+4603e2e4677e4107e29edd027e49fa7008793140a24fd73cba9beda7df17d785  Faross/Exists.lean
+775f6d0254c4d6ca6459850d61e958892b90c2bbc1cf1385fa4dd93aa859a5dd  Faross/Four.lean
+99433bab3944363ccecab1e375a951d7ae4336bda8f6b88d17a994411d40a9e2  Faross/General.lean
+3989bd17512a983fa5a95f9fbe33a6364bfbbd1906c6d25f6722c8dc2a876bf7  Faross/Lift.lean
+dbac3f0c78a354415eaf13e47d4e59f4c29d0df0d8d11c1a561328aafad2c7b4  Faross/Magic.lean
+cad51ae6d09d676f8d7f375970f4b92cc5df61bf54afb2d9d0dc69a37b683fb5  Faross/Main.lean
+87f1f23776b6aa99a3df09b38accd703ab01ddd49ca1b3c4435349e10eae3c40  Faross/Model.lean
+38db0767c7c58fcf22960497f95cbe0cf419773fb022accdbbeb29962534a094  Faross/Proper.lean
+0535ba794aa333108dbb0a8f8bae897c11910dd76bb56d4b9a530d49f36902cf  Faross/Statement.lean
+513d30b6a2f0bd127a13abef70d2df3c394aef685f8031a3b0b9e2b9b35cf550  Faross/Three.lean
