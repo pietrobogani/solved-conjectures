@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=21mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{182940}
+\definecolor{sea}{HTML}{006B66}
+\definecolor{tint}{HTML}{E8F4F2}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Quantum symmetry of Johnson graphs},pdfauthor={Solved Conjectures}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\sectiontitle}[1]{\par\medskip{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\answer}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par}
+\begin{document}
+\color{ink}
+{\sffamily\small\bfseries\color{sea}SOLVED CONJECTURES\hfill QUANTUM SYMMETRY \quad / \quad 23 DEC 2026}\par
+{\color{sea}\hrule height 0.8pt}\vspace{13pt}
+{\sffamily\bfseries\LARGE Quantum symmetry of Johnson graphs}\par
+{\sffamily\small Proof outline \quad\textbar\quad Curated by Pietro Bogani \quad\textbar\quad
+\href{https://github.com/pietrobogani/solved-conjectures/tree/main/results/johnson-quantum-symmetry}{Catalogue and full Lean proof}}\par
+\medskip
+A vertex of \(J(n,k)\) is a team of \(k\) people chosen from \(n\). Two teams are adjacent if one swap transforms one into the other. Schmidt asked whether teams of size three or more admit quantum symmetries. His example \(J(6,3)\) has 20 vertices.
+
+\answer{\textbf{Classification.} For \(1\le k\le n-1\), quantum symmetry occurs precisely when
+\[
+  \bigl(n\ge4 \ \text{and}\ k\in\{1,n-1\}\bigr)
+  \quad\text{or}\quad (n,k)=(4,2).
+\]
+These graphs are the complete graphs on at least four vertices and the octahedron. In particular, \(J(6,3)\) has no quantum symmetry.}
+
+\sectiontitle{Why swapping one person is enough}
+A magic unitary \(u\) is a matrix of projections in a unital \(C^*\)-algebra with each row and column summing to the identity. Quantum symmetry means that some such \(u\) commutes with the adjacency matrix and has two entries that fail to commute.
+
+\textbf{From teams to people.} Suppose \(n\ge5\) and \(2\le k\le n-2\). Preserving adjacency forces preservation of graph distances, hence of intersection sizes. This lets us compress the action to an \(n\times n\) matrix \(w\) of self-adjoint entries satisfying
+\[
+  \sum_{x\ni j}u_{yx}=\sum_{i\in y} w_{ij}.
+\]
+For fixed \(y\), the left sides are commuting projections. Comparing teams on the right gives quadratic identities for \(w\).
+
+\textbf{The balanced case.} For \(n\ne 2k\) these identities make the entries projections and force them to commute. For \(n=2k\), subtract \(1/n\) times the identity from each entry. With \(m=k-1\), two distinct positions \(p,q\) in one row or column of this centered matrix obey
+\[
+ m(pq+qp)+p^2+q^2=\tfrac1n I,\qquad
+ (m^2-1)[p^2,q]=0.
+\]
+Here \(m^2-1\ne0\). Relations in small rectangular blocks and positivity then force all commutators to vanish. The membership tests on the left of the first formula recover every entry of \(u\) by products, so they give the desired conclusion.
+
+\textbf{Exceptions.} The coefficient vanishes at \(J(4,2)\). Two independent swaps of opposite vertices there allow noncommuting projections. Two disjoint swaps also work on complete graphs of order at least four. Up to order three all magic unitaries have commuting entries.
+
+\sectiontitle{Sources and scope}
+{\small \href{https://arxiv.org/pdf/1906.06537\#page=20}{Schmidt, \S4.3} and \href{https://d-nb.info/1216104816/34\#page=142}{thesis \S8.2(ii)} pose the question.
+See also \href{https://doi.org/10.1007/s11785-023-01335-x}{Weber, \S3.3},
+\href{https://arxiv.org/pdf/1810.11284\#page=5}{Schmidt, Theorem 2.2} on disjoint automorphisms, and \href{https://arxiv.org/pdf/math/9807091\#page=9}{Wang, p.~9} on quantum permutations.
+\href{https://doi.org/10.5281/zenodo.24699582}{Z.~He (2026)} previously claimed \(J(6,3)\). The deposit was removed and its proof was unavailable for comparison.}
+\vfill
+{\color{sea}\hrule height 0.6pt}\smallskip
+{\small\textsf{Lean 4.33.1 \quad / \quad \href{https://github.com/pietrobogani/solved-conjectures/blob/main/lean/johnson-quantum-symmetry/JohnsonQuantum/Main.lean}{\texttt{JohnsonQuantum.classification}} \hfill \href{https://github.com/pietrobogani/solved-conjectures/blob/main/lean/johnson-quantum-symmetry/verification.txt}{Verification receipt}}}\par
+{\footnotesize Claude Code developed the proof and wrote the Lean formalization. The proofs are AI-generated and have not undergone journal peer review.}
+\end{document}

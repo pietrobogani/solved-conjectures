@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=21mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{182940}
+\definecolor{sea}{HTML}{006B66}
+\definecolor{tint}{HTML}{E8F4F2}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={The complete directed hypergraph},pdfauthor={Solved Conjectures}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\sectiontitle}[1]{\par\medskip{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\answer}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par}
+\begin{document}
+\color{ink}
+{\sffamily\small\bfseries\color{sea}SOLVED CONJECTURES\hfill QUANTUM SYMMETRY \quad / \quad 23 DEC 2026}\par
+{\color{sea}\hrule height 0.8pt}\vspace{13pt}
+{\sffamily\bfseries\LARGE The complete directed hypergraph}\par
+{\sffamily\small Proof outline \quad\textbar\quad Curated by Pietro Bogani \quad\textbar\quad
+\href{https://github.com/pietrobogani/solved-conjectures/tree/main/results/complete-hypergraph-symmetry}{Catalogue and full Lean proof}}\par
+\medskip
+Let \(V\) be any finite set. Put one edge from \(X\) to \(Y\) for each ordered pair of subsets \(X,Y\subseteq V\), allowing empty sets and \(X=Y\). Nicolas Faross asked which quantum symmetries this complete directed hypergraph admits.
+
+\answer{\textbf{Answer.} The quantum automorphism group is the ordinary symmetric group \(S_V\). Every permutation of the vertices extends uniquely to the edges. This group is strictly smaller than the quantum permutation group \(S_V^+\) exactly when \(|V|\ge4\).}
+
+\sectiontitle{Two tests on the same column}
+Write \(s(g)\) and \(r(g)\) for the source and range of an edge \(g\). A magic unitary is a matrix of projections in a unital \(C^*\)-algebra whose row and column sums are the identity. Let \(u\) and \(v\) be the magic unitaries on vertices and edges. The incidence matrices \(A_s,A_r\) record membership in the source and range, respectively. Faross's equations are
+\[
+ A_s v=uA_s,\qquad A_r v=uA_r.
+\]
+Choose any two vertex entries \(u_{ix}\) and \(u_{jy}\). Take the edge \(f=(\{x\},\{y\})\). Reading the two equations in column \(f\) gives
+\[
+ u_{ix}=\sum_{g:\,i\in s(g)} v_{gf},
+ \qquad
+ u_{jy}=\sum_{g:\,j\in r(g)} v_{gf}.
+\]
+Both sums use the same column of \(v\), whose entries are pairwise orthogonal projections. They commute. Since the choices were arbitrary, all vertex entries commute.
+
+\sectiontitle{Why no edge symmetry is left over}
+For an arbitrary column \(f\), put \(a_i=\sum_{g:\,i\in s(g)} v_{gf}\) and define \(b_i\) similarly using ranges. The incidence equations express these tests in terms of \(u\). The source and range identify an edge uniquely, so
+\[
+ v_{gf}=
+ \prod_{i\in s(g)}a_i\prod_{i\notin s(g)}(1-a_i)
+ \prod_{i\in r(g)}b_i\prod_{i\notin r(g)}(1-b_i).
+\]
+Thus all generators commute. Conversely, every permutation of \(V\) acts on both subsets of each edge. The universal algebra is the function algebra on \(S_V\), with comultiplication given by the group law. The same proof gives classicality whenever edges are uniquely determined by their endpoints and all singleton pairs occur.
+
+\sectiontitle{Sources and scope}
+{\small \href{https://doi.org/10.4153/S2976859426100046}{Faross, \emph{Quantum automorphism groups of hypergraphs}, Question 6.1} is \href{https://arxiv.org/pdf/2405.09894v2\#page=46}{Question 6.2 in arXiv v2}. The application above uses his same-column argument in Lemma 4.2 and his generation result, journal Theorem 3.16. See \href{https://arxiv.org/pdf/math/9902029\#page=7}{Bichon, p.~7} for directed graphs with loops and \href{https://arxiv.org/pdf/math/9807091\#page=9}{Wang, p.~9} for the threshold at four vertices.}
+\vfill
+{\color{sea}\hrule height 0.6pt}\smallskip
+{\small\textsf{Lean 4.33.1 \quad / \quad \href{https://github.com/pietrobogani/solved-conjectures/blob/main/lean/complete-hypergraph-symmetry/Faross/Main.lean}{\texttt{Faross.answer}} \hfill \href{https://github.com/pietrobogani/solved-conjectures/blob/main/lean/complete-hypergraph-symmetry/verification.txt}{Verification receipt}}}\par
+{\footnotesize Codex identified the application. Claude Code and OpenAI Batch formalized it. The proofs are AI-generated and have not undergone journal peer review.}
+\end{document}
