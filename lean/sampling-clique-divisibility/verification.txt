@@ -1,0 +1,41 @@
+Verification receipt: sampling-clique-divisibility
+
+Date: 2026-12-23 00:45:23 CET to 2026-12-23 01:04:08 CET
+Lean: 4.33.1
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+
+The project was extracted from the packaged ZIP into an empty folder and all SA1 modules were built from source.
+The build reused prebuilt Mathlib oleans of the pinned revision. The cache download on a fresh machine was not tested.
+
+build exit 0 (3263 jobs)
+Verify.lean exit 0
+leanchecker -v SA1 exit 0
+
+#print axioms (Verify.lean):
+'SA1.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA1.idem_isCircularIdempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA1.mask_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA1.sumF_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA1.sumE_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA1.idem_mask_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA1.base_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA1.card_le_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA1.witness_isMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA1.maximum_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA1.idem_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA1.pull_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA1.exists_pull_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA1.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+sha256 of every .lean file:
+3cf29392c50a20f3e4db7f75073b3d5d524951cd03ea4ff9fe96fd2fb77fd8f3  Verify.lean
+3670f5b0c0933befa5b6a85ffeb7cbea60d563ecb025eebe8b7c884f71ff0753  SA1/Clique.lean
+5cd81090137e49fb6b9c1b537a7dc29609ef21977bf64e2b8d1aa44214cc1658  SA1/Count.lean
+8846b947ed872ace324e8a933a0a0d8987f16bcfe8a1b01d6715f7dc4df1718c  SA1/Defs.lean
+be395c91edf6e948971ba0cac62eebdce39d60dc688982f7c777e2f5970fa699  SA1/Family.lean
+84d0cfc6c1f87fbab1f1035a23273f732e2c1b036cbd1ee3d441a60e938cb875  SA1/Graph.lean
+3c48602dc267fb805e4a923311d103321f46f7549fbac834e6088cc507859b12  SA1/Idem.lean
+15d6e1ee6363f4fb50cb9e31123c703a90c1f64637f8e32fcc8f1ec265504817  SA1/Layers.lean
+a790ee11a59e62f720102c7d200a79ac397752681c2c056979347ee4046b5168  SA1/Main.lean
+2565691124e0fec9b0f80fcb923dda9495576837dda98fdacb74ad84909a07e7  SA1/Pull.lean
+aaefd0de1edb26fea8b2a9280eb858a186ac8469e03b5af4628485f35c4a9516  SA1/Statement.lean

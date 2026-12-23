@@ -1,2 +1,4 @@
 # Preserve the exact bytes accepted by the upstream Lean checker.
 lean/weak-tiling-4-2/WeakTiling.problem_4_2.lean -text
+# Keep the Lean sources byte-identical to the verification receipt.
+lean/sampling-clique-divisibility/**/*.lean -text
