@@ -62,6 +62,8 @@ lake env lean Verify.lean
 
 [Verification receipt](../../lean/sampling-clique-divisibility/verification.txt)
 
-## Prior work and contributions
+## Sources and contributions
 
-Siripuram, Wu and Osgood posed the question. The 60 frequencies come from Pietro Bogani's AI-assisted work on [cyclic pd-tilings](../cyclic-pd-tiling/). The same set and covering weight also appear in [Aditya Reddy Pullagurla's paper](https://zenodo.org/records/24881465). This entry adds the exact clique size, its failure to divide the order, and the family. Pietro Bogani initiated and directed the project. OpenAI Codex (GPT-6.3 Astra) developed and reviewed the paper proof. Claude Code (Opus 5.6 and Sonnet 5.6) and OpenAI Batch (GPT-6.2 Sol) wrote the Lean proof.
+Siripuram, Wu and Osgood posed the conjecture. The 60 frequencies are exactly the [60 residues](../../lean/weak-tiling-4-2/WeakTiling.problem_4_2.lean#L538) in Pietro Bogani’s [5 December 2026 submission to Left to Solve](https://lefttosolve.com/r/31280) (Rome time). The [cyclic pd-tiling paper](../cyclic-pd-tiling/) describes their construction. Here the exact clique size of 52 gives the divisibility counterexample, and lifting the frequency set gives the infinite family.
+
+Pietro Bogani initiated and directed the project. OpenAI Codex (GPT-6.3 Astra) developed and reviewed the paper proof. Claude Code (Opus 5.6 and Sonnet 5.6) and OpenAI Batch (GPT-6.2 Sol) wrote the Lean proof.
