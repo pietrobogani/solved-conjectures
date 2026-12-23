@@ -1,0 +1,52 @@
+QI1.solves_rho  |  21 December 2026
+Clean source build and axiom check both exited with code 0.
+Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+
+'QI1.solves_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QI1.U_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QI1.A_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Release comparison on 23 December 2026
+The checks above are from the original formalization. Each proof module
+was matched to its checked SHA-256 digest and compared with the public
+source. Only comments and whitespace differ. The release includes
+project configuration and a Verify.lean file for reproducing the check.
+These records do not certify a fresh checkout of this package.
+
+Original checked proof modules (SHA-256)
+add483741a41c1669dde9c6e0cb5c0750045453a35ea7edb715a4b7fd917ad04  QI1/Formula.lean
+e0530a9529eba89938e1cef5e5d023df5d7f7e639012f95447e2827eb163c3a5  QI1/Fourier.lean
+0d559d04808aec898811fa201afb9610dac5cab22a2ed3fbd5e75e01e0d523be  QI1/Lower.lean
+e0dba57c252c56b435978a83c03e2d336875edfc98f3df4471dad3d2d9b59316  QI1/LowerBasic.lean
+1cff5a3a08533cbfbd79d6b68ea2462f2bcf0a1d91a4386ce485f85e7d3850b0  QI1/LowerCompact.lean
+d787db2807bf722de4d242de882f0035b159aa04b5c315df399c04e8b7212571  QI1/LowerMin.lean
+0ea026cb0c5d3b36f4ceeddea0b33eb79ed8e71e8a60a5d2cb0e4c88e477537f  QI1/LowerTan.lean
+9975ac01340f8a3797adebef4a6ffd9b2c322696426a278d810dcaaaed166831  QI1/LowerTan2.lean
+acae9c3de54f844dcd1c493275c4c87c4c01109082e32a21b92d90f3e7986b19  QI1/Main.lean
+b12aff02e917bc3beee0f018ba12d085532f6e0b3c9b33c69c9760d5c1ee2643  QI1/Polytope.lean
+765817d7fc499b1d6b8be36452e048d871d8942708ee284715296d5804d1e8d6  QI1/Records.lean
+a6e464ede140361656661efd2a794d228b0c38b4df1c6b5afcc2f851bc93e777  QI1/SinglePair.lean
+72210a4b32a4e03cd8a541f5c3505d2e60c784b20673446704177b8cf0239aee  QI1/Statement.lean
+8b6763504623348b316555e1f9ffb0c18e7bc8b5bdcf1a9a2dadcdc4cfa931ad  QI1/Trig.lean
+31b3b69924d181c396dd84676d240e9a0dd70ca64f31626f7e052b260166d423  QI1/Upper.lean
+
+Released files (SHA-256)
+648e8b6635403594428029811bdbb855771bec5f54ed751afc185997b000fc5f  Verify.lean
+ad0ea2baa573551033f3529ae7b52742cfd016bac715585d73e9a0143cbb85d5  lake-manifest.json
+252fd2294ca5b6d8239d8262bd68f9206581f2ddcc0609b026c837f303120003  lakefile.toml
+7bc3447cbd72d5618fae8359a8f2eb94d86b4ad25dde7ce79df2a283247262e3  lean-toolchain
+9066885cfaa122d1e87340eb7f2140207426c801755dc441b6695ca814ff9a3e  QI1/Formula.lean
+8315688e5b0e377e085f72691c0dc1df3bad89cd9467d960c2cb5260da9577b2  QI1/Fourier.lean
+0d559d04808aec898811fa201afb9610dac5cab22a2ed3fbd5e75e01e0d523be  QI1/Lower.lean
+09fbc50dbf2165f1a7f9593979942600175a8d28694bdf77a304a419037b3092  QI1/LowerBasic.lean
+857919c257c343ae888ff938a3fc42538c5a43bc54d481033f9b073fe204a310  QI1/LowerCompact.lean
+44dfaf2d6713981d4aeb3b43617c99ea8b00f6502fb3008e220ecd377b714a3e  QI1/LowerMin.lean
+0ea026cb0c5d3b36f4ceeddea0b33eb79ed8e71e8a60a5d2cb0e4c88e477537f  QI1/LowerTan.lean
+9975ac01340f8a3797adebef4a6ffd9b2c322696426a278d810dcaaaed166831  QI1/LowerTan2.lean
+acae9c3de54f844dcd1c493275c4c87c4c01109082e32a21b92d90f3e7986b19  QI1/Main.lean
+bd4cd7fd0e064b0b878bc3908677a5ecedf39857d174cd66cbd0f72aaf46da7a  QI1/Polytope.lean
+97b709224830639c5bf564ca7dd77fb6d151a2a5bf63e6056b85982813508bc0  QI1/Records.lean
+c28f1b91a14a531bfd714c6d15d9c1b64bc9ba5f7992bd5131f936320d162345  QI1/SinglePair.lean
+0beb335d9a45286b9e1051860616091932d7f88635406d7e969cf4a9be002920  QI1/Statement.lean
+ca88ccae82ad400b7968b94ca42c577529bb95342cde90e4502f33f6544c0088  QI1/Trig.lean
+97684565203420bf785cb61bf5954e94cd86d3e1f847d7a9d043c7a3266d966a  QI1/Upper.lean

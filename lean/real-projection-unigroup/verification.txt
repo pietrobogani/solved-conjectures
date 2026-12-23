@@ -1,0 +1,22 @@
+HJS.not_question  |  22 December 2026
+Lean checked the source file with exit code 0. Its hash was unchanged during the check.
+Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+
+'HJS.not_question' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Release comparison on 23 December 2026
+The checks above are from the original formalization. Each proof module
+was matched to its checked SHA-256 digest and compared with the public
+source. Only comments and whitespace differ. The release includes
+project configuration and a Verify.lean file for reproducing the check.
+These records do not certify a fresh checkout of this package.
+
+Original checked proof modules (SHA-256)
+0846679bb27619b87b2c48989d298cd1a4fb3b09698d2411279a7cb681a2d84f  HJS/NotQuestion.lean
+
+Released files (SHA-256)
+32779feb339259dd5d9d9ee02a749fac45dc70334d2df85fa308ba2b0c575ac6  Verify.lean
+22c66cd1c8782e6cdcddb6b6a105f6154f5d3f0c42d129305b8e13c5a806993d  lake-manifest.json
+954abaa7efd77c609f1dcfcaaab34ff976f9f66822a6906a86b7202457fc5cd2  lakefile.toml
+7bc3447cbd72d5618fae8359a8f2eb94d86b4ad25dde7ce79df2a283247262e3  lean-toolchain
+f2c6ab16ca19ffef3586d7002b748cd95ad66a81e1d956690b141d74440733a3  HJS/NotQuestion.lean
