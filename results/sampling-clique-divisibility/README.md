@@ -1,10 +1,16 @@
+[← All results](../../README.md) · Tiling and harmonic analysis
+
 # A counterexample to a clique divisibility conjecture in discrete sampling
 
-**The mathematical proof and the Lean proof are AI-generated.** This result has not been peer reviewed.
+**A maximum clique can have 52 vertices in a group of order 1,800.** The same construction gives infinitely many counterexamples.
 
-## Question and theorem
+[Original source](https://arxiv.org/pdf/1411.7086#page=16) · [Lean project](../../lean/sampling-clique-divisibility/) · [Verification receipt](../../lean/sampling-clique-divisibility/verification.txt)
+
+## Question
 
 Let `h` be an idempotent for circular convolution on `ZMod N`. Its difference graph joins distinct `i, j` when `h (i - j) = 0`. In [Conjecture 2](https://arxiv.org/pdf/1411.7086#page=16), Siripuram, Wu and Osgood ask whether the size of a largest clique always divides `N`. The conjecture appears in [IEEE Transactions on Information Theory 65 (2019), §VII.A, p. 8128](https://doi.org/10.1109/TIT.2019.2934688).
+
+## Answer
 
 **The conjecture as printed is false.** At `N = 1800`, an idempotent built from 60 frequencies has maximum clique size **52**. Dividing 1800 by 52 leaves remainder 32.
 
@@ -12,7 +18,7 @@ The same construction gives infinitely many counterexamples. For every positive 
 
 **Scope.** A clique of 60 vertices would be a full orthogonal sampling set, and this example has none. The result therefore says nothing about Conjecture 1 of the same paper, or about divisibility when a full orthogonal sampling set is assumed.
 
-## Proof
+## Proof idea
 
 Under the Chinese remainder theorem write `ZMod 900` as a product of cyclic groups of orders 4, 9 and 25. In each factor the residues have a low and a high digit. Let `F` use the low digits at 4 and 9 and the high digit at 25, and let `E` use the other choice. The frequency set is `2F ∪ (1 + 2E)`, and `h` is the inverse Fourier transform of its indicator.
 
@@ -21,9 +27,16 @@ Under the Chinese remainder theorem write `ZMod 900` as a product of cyclic grou
 - **Lower bound.** The [26 listed residues](../../lean/sampling-clique-divisibility/SA1/Clique.lean#L86) together with their translates by 900 form a clique of size 52.
 - **Family.** The new idempotent equals `h(t / m)` on multiples of `m` and vanishes elsewhere. Each residue class modulo `m` gives a copy of the original graph. All vertices in different classes are adjacent, so a largest clique takes exactly 52 vertices from each copy.
 
+## Prior work
+
+Siripuram, Wu and Osgood posed the conjecture. The 60 frequencies are exactly the [60 residues](../../lean/weak-tiling-4-2/WeakTiling.problem_4_2.lean#L538) in Pietro Bogani’s [5 December 2026 submission to Left to Solve](https://lefttosolve.com/r/31280) (Rome time). The [cyclic pd-tiling paper](../cyclic-pd-tiling/) describes their construction. Here the exact clique size of 52 gives the divisibility counterexample, and lifting the frequency set gives the infinite family.
+
 ## Lean verification
 
 The formal statement and its definitions are given in Lean ([Statement.lean](../../lean/sampling-clique-divisibility/SA1/Statement.lean)):
+
+<details>
+<summary>Read the Lean statement</summary>
 
 ```lean
 def IsCircularIdempotent {N : ℕ} [NeZero N] (h : ZMod N → ℂ) : Prop :=
@@ -42,14 +55,14 @@ def ConjectureTwo : Prop :=
 def Disproof : Prop := ¬ ConjectureTwo
 ```
 
-| Declaration | Content |
-|---|---|
-| [`SA1.disproof`](../../lean/sampling-clique-divisibility/SA1/Main.lean#L18) | `Disproof` |
-| [`SA1.idem_isCircularIdempotent`](../../lean/sampling-clique-divisibility/SA1/Idem.lean) | the inverse transform of any indicator is idempotent |
-| [`SA1.idem_mask_eq_zero_iff`](../../lean/sampling-clique-divisibility/SA1/Graph.lean) | the graph at 1800 as divisibility conditions |
-| [`SA1.base_card_le`](../../lean/sampling-clique-divisibility/SA1/Count.lean) | the bound 26 modulo 900 |
-| [`SA1.witness_isMaximum`](../../lean/sampling-clique-divisibility/SA1/Main.lean), [`SA1.maximum_card`](../../lean/sampling-clique-divisibility/SA1/Main.lean) | the largest cliques have 52 vertices |
-| [`SA1.family`](../../lean/sampling-clique-divisibility/SA1/Family.lean#L6) | the statement for every `m ≥ 1` |
+</details>
+
+- [`SA1.disproof`](../../lean/sampling-clique-divisibility/SA1/Main.lean#L18) · `Disproof`
+- [`SA1.idem_isCircularIdempotent`](../../lean/sampling-clique-divisibility/SA1/Idem.lean) · the inverse transform of any indicator is idempotent
+- [`SA1.idem_mask_eq_zero_iff`](../../lean/sampling-clique-divisibility/SA1/Graph.lean) · the graph at 1800 as divisibility conditions
+- [`SA1.base_card_le`](../../lean/sampling-clique-divisibility/SA1/Count.lean) · the bound 26 modulo 900
+- [`SA1.witness_isMaximum`](../../lean/sampling-clique-divisibility/SA1/Main.lean), [`SA1.maximum_card`](../../lean/sampling-clique-divisibility/SA1/Main.lean) · the largest cliques have 52 vertices
+- [`SA1.family`](../../lean/sampling-clique-divisibility/SA1/Family.lean#L6) · the statement for every `m ≥ 1`
 
 All of them depend only on `propext`, `Classical.choice` and `Quot.sound`. Finite checks use `decide +kernel`, which adds no axiom. The project pins Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Run these commands from the repository root.
 
@@ -62,8 +75,10 @@ lake env lean Verify.lean
 
 [Verification receipt](../../lean/sampling-clique-divisibility/verification.txt)
 
-## Sources and contributions
+## Credits and history
 
-Siripuram, Wu and Osgood posed the conjecture. The 60 frequencies are exactly the [60 residues](../../lean/weak-tiling-4-2/WeakTiling.problem_4_2.lean#L538) in Pietro Bogani’s [5 December 2026 submission to Left to Solve](https://lefttosolve.com/r/31280) (Rome time). The [cyclic pd-tiling paper](../cyclic-pd-tiling/) describes their construction. Here the exact clique size of 52 gives the divisibility counterexample, and lifting the frequency set gives the infinite family.
+[Original entry](https://github.com/pietrobogani/solved-conjectures/commit/554f9db2e753107bd2775143623fa783d091f32f) · 23 December 2026
 
 Pietro Bogani initiated and directed the project. OpenAI Codex (GPT-6.3 Astra) developed and reviewed the paper proof. Claude Code (Opus 5.6 and Sonnet 5.6) and OpenAI Batch (GPT-6.2 Sol) wrote the Lean proof.
+
+**The mathematical proof and the Lean proof are AI-generated.** This result has not been peer reviewed.

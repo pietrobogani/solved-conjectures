@@ -1,8 +1,12 @@
+[← All results](../../README.md) · Operator algebras and quantum information
+
 # The sharp radius for completely positive circulant matrices
 
-**An exact finite formula for every dimension d ≥ 5.** The formula gives a radius that works even on the boundary. Every larger radius fails. The mathematical argument and Lean proof were generated with AI and have not undergone journal peer review.
+**An exact finite formula for every dimension d ≥ 5.** The formula gives a radius that works even on the boundary. Every larger radius fails.
 
-## The question
+[Original source](https://arxiv.org/pdf/2501.04786v2#page=23) · [Lean project](../../lean/circulant-cp-radius/) · [Verification receipt](../../lean/circulant-cp-radius/verification.txt)
+
+## Question
 
 Aabhas Gulati, Ion Nechita and Satvik Singh proved that a small enough ball around the all-ones vector has the property below. They asked how large it can be as a function of dimension. See [*Entanglement in cyclic sign invariant quantum states*, J. Math. Phys. 66, 122202 (2025)](https://doi.org/10.1063/5.0285294), specifically [Theorem V.14 and Remark V.15, pp. 23–24 of arXiv v2](https://arxiv.org/pdf/2501.04786v2#page=23).
 
@@ -18,13 +22,9 @@ For d ≥ 5, let L<sub>d</sub> be the finite maximum defined below. Then the lar
 
 If ‖a − <b>1</b>‖<sub>2</sub> ≤ R<sub>d</sub>, the matrix is completely positive. For every s > R<sub>d</sub> there is a doubly nonnegative example within distance <i>s</i> that fails complete positivity. This is [`QI1.solves_rho`](../../lean/circulant-cp-radius/QI1/Main.lean#L10). For d ≤ 4 the two cones already agree by [Gulati, Nechita and Singh, Proposition V.6](https://arxiv.org/pdf/2501.04786v2#page=18), so every radius works.
 
-### Earlier results and the contribution here
+## Proof idea
 
-Yitzchak Shmalo, [*How far the all-ones circulant is from the boundary of the completely positive cone*](https://zenodo.org/records/24774886) (3 December 2026), obtained exact values through dimension 16 and the limit R<sub>d</sub>/√d → 1/3. His Proposition 2.3 describes the convex hull of power spectra. Lemma 3.1 uses tangency to test lower bounds. Lemma 6.1 checks a convex quadratic at vertices on the critical face in dimension 16, and §9 explicitly proposes vertex enumeration on each face in general. See also his [paper and certificate code](https://github.com/yspennstate/circulant-completely-positive-ball/tree/fb4d8ae92d8232f5b6809fe0b5430540ed581944).
-
-The contribution here is a **specific pair of finite selections and a proof that they suffice in every dimension**. The second selection recovers the supporting inequality at the critical distance. The rule can require exponentially many supports. It leaves open Shmalo's separate questions about a simple closed form in large dimensions and the sharp asymptotic correction.
-
-## The finite formula
+### The finite formula
 
 The [Lean definitions](../../lean/circulant-cp-radius/QI1/Formula.lean) use classical choice to specify unique solutions of linear systems. The following three steps describe the same finite rule.
 
@@ -36,7 +36,7 @@ The [Lean definitions](../../lean/circulant-cp-radius/QI1/Formula.lean) use clas
 
 **3. Take the maximum.** Let L<sub>d</sub> be the largest recorded <i>D</i> over all the supports and selections. A single frequency of order <i>d</i> guarantees that the list is nonempty.
 
-## Why this gives the exact answer
+### Why the formula is sharp
 
 The [Fourier transform](../../lean/circulant-cp-radius/QI1/Fourier.lean) turns the row into a symmetric probability distribution. Group opposite frequencies and write x<sub>i</sub> for their combined masses away from zero. The squared distance becomes dQ(x) with
 
@@ -47,7 +47,13 @@ Complete positivity corresponds to mixtures of normalized power spectra of nonne
 * **Inside the ball.** The proof considers a closest separating inequality and minimizes the support in case of ties. Tangency and the distance bound force every active b<sub>i</sub> to exceed one. Strict convexity forces the tight factors to be vertices, and enough independent tight rows exist to recover the inequality in step 2. A failure inside the claimed ball would therefore give a record larger than L<sub>d</sub>. See [`QI1.A_admissible`](../../lean/circulant-cp-radius/QI1/Lower.lean#L224).
 * **Sharpness.** A winning record gives the contact masses x<sub>i</sub> = m<sub>i</sub>(b<sub>i</sub> − λ)/L<sub>d</sub> on its support. Increasing them slightly in the same proportions preserves double nonnegativity and violates the supporting inequality. This produces examples arbitrarily close outside the ball. See [`QI1.U_sharp`](../../lean/circulant-cp-radius/QI1/Upper.lean#L96).
 
-## Lean verification and contributions
+## Prior work
+
+Yitzchak Shmalo, [*How far the all-ones circulant is from the boundary of the completely positive cone*](https://zenodo.org/records/24774886) (3 December 2026), obtained exact values through dimension 16 and the limit R<sub>d</sub>/√d → 1/3. His Proposition 2.3 describes the convex hull of power spectra. Lemma 3.1 uses tangency to test lower bounds. Lemma 6.1 checks a convex quadratic at vertices on the critical face in dimension 16, and §9 explicitly proposes vertex enumeration on each face in general. See also his [paper and certificate code](https://github.com/yspennstate/circulant-completely-positive-ball/tree/fb4d8ae92d8232f5b6809fe0b5430540ed581944).
+
+The contribution here is a **specific pair of finite selections and a proof that they suffice in every dimension**. The second selection recovers the supporting inequality at the critical distance. The rule can require exponentially many supports. It leaves open Shmalo's separate questions about a simple closed form in large dimensions and the sharp asymptotic correction.
+
+## Lean verification
 
 Compare [the hypotheses and the two conclusions](../../lean/circulant-cp-radius/QI1/Statement.lean#L29) with [the theorem](../../lean/circulant-cp-radius/QI1/Main.lean#L10). The formalization uses the nonnegative Fourier and autocorrelation descriptions in [Gulati, Nechita and Singh, §V](https://arxiv.org/pdf/2501.04786v2#page=16). The verified result is a mathematical formula. The Lean definitions are noncomputable.
 
@@ -62,4 +68,10 @@ lake env lean Verify.lean
 
 [Verification receipt](../../lean/circulant-cp-radius/verification.txt). The proof uses only `propext`, `Classical.choice` and `Quot.sound`.
 
+## Credits and history
+
+[Original entry](https://github.com/pietrobogani/solved-conjectures/commit/fec1b547614c62e25e06e2fc01497e2d8d57e190) · 23 December 2026
+
 Pietro Bogani initiated and directed the project. OpenAI Codex developed the mathematical argument. Claude Code formalized and checked it in Lean using Mathlib.
+
+The mathematical argument and Lean proof were generated with AI and have not undergone journal peer review.

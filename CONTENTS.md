@@ -1,13 +1,17 @@
-# Proof catalogue
+# Proof index
 
-| Result | Paper | Lean proof | Left to Solve |
-| --- | --- | --- | --- |
-| [Weak Tiling Problem 4.2 — counterexample with 60 unit intervals](results/weak-tiling-4-2/) | [First version (AI-generated)](results/weak-tiling-4-2/paper/weak-tiling.pdf) | [AI-generated, Lean-verified disproof](lean/weak-tiling-4-2/WeakTiling.problem_4_2.lean#L1011) | [Accepted refutation](https://lefttosolve.com/p/WeakTiling.problem_4_2) |
-| [Cyclic pd-tiling — counterexamples to Problems 1.1 and 1.2](results/cyclic-pd-tiling/) | [First version (AI-generated)](results/cyclic-pd-tiling/paper/cyclic-pd-tiling.pdf) | [AI-generated, Lean-verified disproofs](lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean) | — |
-| [Identifying-code equality in triangle-free cubic graphs](results/identifying-code-equality/) | — | [AI-assisted, Lean-verified proof](lean/identifying-code-equality/src/ICE/Iff.lean) | — |
-| [Discrete sampling — counterexamples to Conjecture 2 of Siripuram, Wu and Osgood as printed](results/sampling-clique-divisibility/) | — | AI-generated, Lean-verified [disproof](lean/sampling-clique-divisibility/SA1/Main.lean#L18) and [infinite family](lean/sampling-clique-divisibility/SA1/Family.lean#L6) | — |
-| [Circulant complete positivity — Gulati, Nechita and Singh, Remark V.15](results/circulant-cp-radius/) | — | [AI-generated, Lean-verified proof](lean/circulant-cp-radius/QI1/Main.lean#L10) | — |
-| [Real projection unigroup — Harding, Jager and Smith, Question 2](results/real-projection-unigroup/) | — | [AI-generated, Lean-verified disproof](lean/real-projection-unigroup/HJS/NotQuestion.lean#L523) | — |
-| [Johnson graphs — Schmidt’s question on quantum symmetry](results/johnson-quantum-symmetry/) | [Proof outline](results/johnson-quantum-symmetry/paper/johnson-quantum-symmetry.pdf) | [AI-generated, Lean-verified proof](lean/johnson-quantum-symmetry/JohnsonQuantum/Main.lean#L36) | — |
-| [Complete directed hypergraphs — Faross, Question 6.1](results/complete-hypergraph-symmetry/) | [Proof outline](results/complete-hypergraph-symmetry/paper/complete-hypergraph-symmetry.pdf) | [AI-generated, Lean-verified proof](lean/complete-hypergraph-symmetry/Faross/Main.lean#L21) | — |
-| [Synchronous game ideals — Helton, Meyer, Paulsen and Satriano, Problem 3.14](results/synchronous-game-ideals/) | [Proof outline](results/synchronous-game-ideals/paper/synchronous-game-ideals.pdf) | AI-generated, Lean-verified disproofs · [Eight questions](lean/synchronous-game-ideals/Hmps/Small/Main.lean#L70) · [Graph](lean/synchronous-game-ideals/Hmps/Main.lean#L96) | — |
+[All results](README.md) · [Verification guide](docs/verification.md)
+
+<!-- Generated from README.md. Edit the homepage and regenerate. -->
+
+| Result | Proofs and references |
+| --- | --- |
+| [Weak tiling on the line](results/weak-tiling-4-2/) | [Lean](lean/weak-tiling-4-2/WeakTiling.problem_4_2.lean#L1011) · [Paper](results/weak-tiling-4-2/paper/weak-tiling.pdf) · [Left to Solve](https://lefttosolve.com/p/WeakTiling.problem_4_2) |
+| [Cyclic pd-tiling](results/cyclic-pd-tiling/) | [Lean 1.1](lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean#L17) · [Lean 1.2](lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean#L23) · [Paper](results/cyclic-pd-tiling/paper/cyclic-pd-tiling.pdf) |
+| [Discrete sampling](results/sampling-clique-divisibility/) | [Lean](lean/sampling-clique-divisibility/SA1/Main.lean#L18) · [Family](lean/sampling-clique-divisibility/SA1/Family.lean#L6) |
+| [Identifying codes](results/identifying-code-equality/) | [Lean](lean/identifying-code-equality/src/ICE/Iff.lean#L54) |
+| [Johnson graphs](results/johnson-quantum-symmetry/) | [Lean](lean/johnson-quantum-symmetry/JohnsonQuantum/Main.lean#L36) · [Outline](results/johnson-quantum-symmetry/paper/johnson-quantum-symmetry.pdf) |
+| [Directed hypergraphs](results/complete-hypergraph-symmetry/) | [Lean](lean/complete-hypergraph-symmetry/Faross/Main.lean#L21) · [Outline](results/complete-hypergraph-symmetry/paper/complete-hypergraph-symmetry.pdf) |
+| [Circulant matrices](results/circulant-cp-radius/) | [Lean](lean/circulant-cp-radius/QI1/Main.lean#L10) |
+| [Real projections](results/real-projection-unigroup/) | [Lean](lean/real-projection-unigroup/HJS/NotQuestion.lean#L523) |
+| [Synchronous games](results/synchronous-game-ideals/) | [Lean game](lean/synchronous-game-ideals/Hmps/Small/Main.lean#L70) · [Graph](lean/synchronous-game-ideals/Hmps/Main.lean#L96) · [Outline](results/synchronous-game-ideals/paper/synchronous-game-ideals.pdf) |

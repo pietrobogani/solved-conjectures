@@ -1,25 +1,54 @@
+[← All results](../../README.md) · Tiling and harmonic analysis
+
 # Counterexamples to two cyclic pd-tiling conjectures
 
-**The paper, mathematical proof, and Lean proof are AI-generated.** Pietro Bogani initiated the project and published the results. OpenAI Codex developed the construction and argument and wrote the manuscript and Lean formalization, with OpenAI Batch assistance for the proof of failure of (T1).
+**Both answers are negative.** The same 60 points settle both questions.
 
-**First version · 8 December 2026.** This note is unrefereed. The proof links in the paper point to a fixed revision of the verified Lean source.
+[Original source](https://arxiv.org/html/2411.03854v3#S1.SS2) · [Paper (PDF)](paper/cyclic-pd-tiling.pdf) · [LaTeX source](paper/cyclic-pd-tiling.tex) · [Paper-to-Lean links](paper/literature-links.jsonl) · [Lean project](../../lean/cyclic-pd-tiling/)
 
-## Question and theorem
+## Question
 
-Kiss, Londner, Matolcsi and Somlai ask whether pd-tiling implies proper cyclic tiling (Problem 1.1) and whether a set and its pd-tiling complement must both satisfy the Coven–Meyerowitz conditions (Problem 1.2). A single 60-point set in `ZMod 1800` has a pd-tiling complement and fails (T1). It has no proper tiling complement. [Original questions, §1.2](https://arxiv.org/html/2411.03854v3#S1.SS2)
+Kiss, Londner, Matolcsi and Somlai ask whether pd-tiling implies proper cyclic tiling (Problem 1.1) and whether a set and its pd-tiling complement must both satisfy the Coven–Meyerowitz conditions (Problem 1.2). [Original questions, §1.2](https://arxiv.org/html/2411.03854v3#S1.SS2)
 
-## Proof
+## Answer
+
+A single 60-point set in `ZMod 1800` has a pd-tiling complement and fails (T1). It has no proper tiling complement.
+
+## Proof idea
 
 Interleave two 30-point Chinese remainder constructions on even and odd sites. A shared rational covering weight has nonnegative Fourier transform, as verified by a finite Ramanujan-sum table. The set's mask lacks the ternary prime-power factors that (T1) would require, and PaperLib's necessity theorem rules out proper tiling.
 
-[Paper (PDF)](paper/cyclic-pd-tiling.pdf) · [LaTeX source](paper/cyclic-pd-tiling.tex) · [Paper-to-Lean links](paper/literature-links.jsonl)
+## Prior work
+
+The construction comes from Pietro Bogani's AI-assisted Weak Tiling project and uses the same set as the [Weak Tiling Problem 4.2 counterexample](../weak-tiling-4-2/).
+
+The original paper's authors supplied the questions and definitions. The proof uses Mathlib, PaperLib, and the Coven–Meyerowitz necessary condition for proper tiling.
 
 ## Lean verification
 
 The [Lean module](../../lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean) proves `not_PdTilingImpliesProperTilingProblem` and `not_PdTilingCovenMeyerowitzProblem` in namespace `Papers.arxiv_2411_03854.CyclicPdCounterexample`. Both use only `propext`, `Classical.choice`, and `Quot.sound`.
 
-In `lean/cyclic-pd-tiling`, run `lake exe cache get` and then `lake build +Papers.arxiv_2411_03854.CyclicPdCounterexample`. The project pins Lean 4.36.0 and exact Mathlib and PaperLib revisions. The included `Defs.lean` is from Google DeepMind's Formal Papers at commit `8c34f76dd2f3b34eb1690de3e4c723a8941a48f1`. The covering and Fourier certificates run inside Lean. [Verification receipt](../../lean/cyclic-pd-tiling/verification.txt)
+[Problem 1.1](../../lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean#L17) · [Problem 1.2](../../lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean#L23)
 
-## Prior work and contributions
+From the repository root, run the following commands.
 
-The construction comes from Pietro Bogani's AI-assisted Weak Tiling project and uses the same set as the [Weak Tiling Problem 4.2 counterexample](../weak-tiling-4-2/). OpenAI Codex and OpenAI Batch assisted with the mathematical work, Lean implementation, and exposition. The original paper's authors supplied the questions and definitions. The proof uses Mathlib, PaperLib, and the Coven–Meyerowitz necessary condition for proper tiling.
+<details>
+<summary>Show verification commands</summary>
+
+```sh
+cd lean/cyclic-pd-tiling
+lake exe cache get
+lake build +Papers.arxiv_2411_03854.CyclicPdCounterexample
+```
+
+</details>
+
+The project pins Lean 4.36.0 and exact Mathlib and PaperLib revisions. The included `Defs.lean` is from Google DeepMind's Formal Papers at commit `8c34f76dd2f3b34eb1690de3e4c723a8941a48f1`. The covering and Fourier certificates run inside Lean. [Verification receipt](../../lean/cyclic-pd-tiling/verification.txt)
+
+## Credits and history
+
+[Original entry](https://github.com/pietrobogani/solved-conjectures/commit/f1a4b3d8665934e1459f13babfd5063ecebb5f4e) · 8 December 2026
+
+**The paper, mathematical proof, and Lean proof are AI-generated.** Pietro Bogani initiated the project and published the results. OpenAI Codex developed the construction and argument and wrote the manuscript and Lean formalization, with OpenAI Batch assistance for the proof of failure of (T1).
+
+**First version · 8 December 2026.** This note is unrefereed. The proof links in the paper point to a fixed revision of the verified Lean source.

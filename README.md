@@ -1,17 +1,44 @@
-# Solved conjectures
+![Solved Conjectures · Pietro Bogani · Mathematical results with proofs verified in Lean](docs/cover.svg)
 
-A collection of mathematical results curated by Pietro Bogani. Each entry gives the original question, the precise result, and instructions for checking the Lean formalization. Entries with an accompanying paper or a Left to Solve submission link to it.
+A collection of proofs and counterexamples to questions in the mathematical literature, curated by Pietro Bogani. Each entry explains the argument, cites earlier work and describes how AI contributed.
 
-[Browse the catalogue](CONTENTS.md) · [Verification guide](docs/verification.md)
+[Verify a proof](docs/verification.md) · [Proof index](CONTENTS.md) · [About](#about-the-collection)
 
-| Result | Verification |
-| --- | --- |
-| [Weak Tiling Problem 4.2](results/weak-tiling-4-2/) — 60 separated unit intervals weakly tile their complement and admit no proper tiling by real translates. | AI-generated paper and Lean proof. First version, with a revised paper to follow. [Lean proof](lean/weak-tiling-4-2/WeakTiling.problem_4_2.lean#L1011) · [Paper with Lean links](results/weak-tiling-4-2/paper/weak-tiling.pdf) |
-| [Cyclic pd-tiling Problems 1.1 and 1.2](results/cyclic-pd-tiling/) — a 60-point set in the cyclic group of order 1800 has a pd-tiling complement, fails (T1), and has no proper tiling complement. | AI-generated paper and Lean proofs. Unrefereed first version. [Lean proofs](lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean#L17) · [Paper with Lean links](results/cyclic-pd-tiling/paper/cyclic-pd-tiling.pdf) |
-| [Identifying-code equality](results/identifying-code-equality/) — among connected triangle-free cubic graphs, only \(K_{3,3}\) has minimum identifying-code size \(2n/3\). | [AI-assisted, Lean-verified proof](lean/identifying-code-equality/src/ICE/Iff.lean) |
-| [Clique divisibility in discrete sampling](results/sampling-clique-divisibility/) — counterexamples to Conjecture 2 of Siripuram, Wu and Osgood as printed. The maximum clique size is 52 at order 1800 and 52m at order 1800m for every positive integer m. | AI-generated, Lean-verified [disproof](lean/sampling-clique-divisibility/SA1/Main.lean#L18) and [infinite family](lean/sampling-clique-divisibility/SA1/Family.lean#L6) |
-| [Sharp radius for completely positive circulants](results/circulant-cp-radius/) — an exact finite formula in every dimension from five, answering Gulati, Nechita and Singh’s radius question. | [AI-generated, Lean-verified proof](lean/circulant-cp-radius/QI1/Main.lean#L10) |
-| [Real projections and the unigroup](results/real-projection-unigroup/) — a counterexample in real dimension three to Harding, Jager and Smith’s Question 2. | [AI-generated, Lean-verified disproof](lean/real-projection-unigroup/HJS/NotQuestion.lean#L523) |
-| [Quantum symmetry of Johnson graphs](results/johnson-quantum-symmetry/) — only complete graphs on at least four vertices and the octahedron have quantum symmetry. | [AI-generated, Lean-verified proof](lean/johnson-quantum-symmetry/JohnsonQuantum/Main.lean#L36) · [Proof outline](results/johnson-quantum-symmetry/paper/johnson-quantum-symmetry.pdf) |
-| [Complete directed hypergraphs](results/complete-hypergraph-symmetry/) — the quantum automorphism group is the ordinary symmetric group. | [AI-generated, Lean-verified proof](lean/complete-hypergraph-symmetry/Faross/Main.lean#L21) · [Proof outline](results/complete-hypergraph-symmetry/paper/complete-hypergraph-symmetry.pdf) |
-| [Synchronous game ideals](results/synchronous-game-ideals/) — two counterexamples to HMPS Problem 3.14, one with eight questions and one from graph 3-colouring. | AI-generated, Lean-verified disproofs · [Eight questions](lean/synchronous-game-ideals/Hmps/Small/Main.lean#L70) · [Graph](lean/synchronous-game-ideals/Hmps/Main.lean#L96) · [Proof outline](results/synchronous-game-ideals/paper/synchronous-game-ideals.pdf) |
+## Tiling and harmonic analysis
+
+**[Weak tiling on the line](results/weak-tiling-4-2/)**  ·  [Lean](lean/weak-tiling-4-2/WeakTiling.problem_4_2.lean#L1011) · [Paper](results/weak-tiling-4-2/paper/weak-tiling.pdf) · [Left to Solve](https://lefttosolve.com/p/WeakTiling.problem_4_2)<br>
+60 unit intervals weakly tile their complement but cannot tile the line.
+
+**[Cyclic pd-tiling](results/cyclic-pd-tiling/)**  ·  [Lean 1.1](lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean#L17) · [Lean 1.2](lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean#L23) · [Paper](results/cyclic-pd-tiling/paper/cyclic-pd-tiling.pdf)<br>
+A 60-point set admits a positive-definite tiling but no ordinary tiling. It also fails condition (T1).
+
+**[Discrete sampling](results/sampling-clique-divisibility/)**  ·  [Lean](lean/sampling-clique-divisibility/SA1/Main.lean#L18) · [Family](lean/sampling-clique-divisibility/SA1/Family.lean#L6)<br>
+The largest clique has size 52. Since 52 does not divide 1,800, Conjecture 2 fails as printed.
+
+## Graphs and symmetry
+
+**[Identifying codes](results/identifying-code-equality/)**  ·  [Lean](lean/identifying-code-equality/src/ICE/Iff.lean#L54)<br>
+Only K<sub>3,3</sub> attains the bound of 2n/3 among connected triangle-free cubic graphs.
+
+**[Johnson graphs](results/johnson-quantum-symmetry/)**  ·  [Lean](lean/johnson-quantum-symmetry/JohnsonQuantum/Main.lean#L36) · [Outline](results/johnson-quantum-symmetry/paper/johnson-quantum-symmetry.pdf)<br>
+Only complete graphs on at least four vertices and the octahedron have quantum symmetry.
+
+**[Directed hypergraphs](results/complete-hypergraph-symmetry/)**  ·  [Lean](lean/complete-hypergraph-symmetry/Faross/Main.lean#L21) · [Outline](results/complete-hypergraph-symmetry/paper/complete-hypergraph-symmetry.pdf)<br>
+Every quantum symmetry of the complete directed hypergraph comes from a vertex permutation.
+
+## Operator algebras and quantum information
+
+**[Circulant matrices](results/circulant-cp-radius/)**  ·  [Lean](lean/circulant-cp-radius/QI1/Main.lean#L10)<br>
+An exact formula gives the sharp radius for complete positivity in every dimension from five.
+
+**[Real projections](results/real-projection-unigroup/)**  ·  [Lean](lean/real-projection-unigroup/HJS/NotQuestion.lean#L523)<br>
+Two lists of six lines in three dimensions disprove the proposed isomorphism.
+
+**[Synchronous games](results/synchronous-game-ideals/)**  ·  [Lean game](lean/synchronous-game-ideals/Hmps/Small/Main.lean#L70) · [Graph](lean/synchronous-game-ideals/Hmps/Main.lean#L96) · [Outline](results/synchronous-game-ideals/paper/synchronous-game-ideals.pdf)<br>
+An eight-question game and a graph with 99 vertices both disprove equality of the two ideals.
+
+## About the collection
+
+**Lean** checks the formal statements. Each result page explains how those statements answer the published question. The papers and shorter outlines are reading aids. The entries give the review status, credits and any limits on claims of originality.
+
+The two rings above mark the even and odd positions of the [60-point counterexample](results/cyclic-pd-tiling/) on a circle of 1,800 positions. The connecting lines are decorative.

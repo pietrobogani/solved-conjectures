@@ -1,16 +1,20 @@
+[← All results](../../README.md) · Graphs and symmetry
+
 # Which Johnson graphs have quantum symmetry?
 
 **Only the complete graphs on at least four vertices and the octahedron.** In particular, J(6, 3) has no quantum symmetry.
 
-[Proof outline (PDF)](paper/johnson-quantum-symmetry.pdf) · [LaTeX source](paper/johnson-quantum-symmetry.tex) · [Full Lean proof](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Main.lean#L36) · [Verification receipt](../../lean/johnson-quantum-symmetry/verification.txt)
+[Original source](https://d-nb.info/1216104816/34#page=142) · [Proof outline (PDF)](paper/johnson-quantum-symmetry.pdf) · [LaTeX source](paper/johnson-quantum-symmetry.tex) · [Full Lean proof](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Main.lean#L36) · [Verification receipt](../../lean/johnson-quantum-symmetry/verification.txt)
 
-## Question and theorem
+## Question
 
 Imagine all the teams of size *k* you can form from *n* people. Connect two teams if one can be obtained from the other by swapping one member. The resulting graph is the **Johnson graph J(n, k)**. For example, J(6, 3) has 20 vertices, one for each three-person team drawn from six people.
 
 An ordinary symmetry permutes the teams while preserving who is connected to whom. A quantum symmetry allows projections in place of the zeros and ones of a permutation matrix. Can this freedom produce genuinely new symmetries?
 
 Simon Schmidt proved the two-member case for n ≥ 5 and raised the question for larger teams in [*On the quantum symmetry of distance-transitive graphs* (2020)](https://doi.org/10.1016/j.aim.2020.107150), [§4.3 of the preprint](https://arxiv.org/pdf/1906.06537#page=20). His [thesis, §8.2(ii)](https://d-nb.info/1216104816/34#page=142) asks about J(6, 3) and the general family explicitly. Moritz Weber also lists J(6, 3) in [*Quantum Permutation Matrices*, §3.3, before Problem 3.8](https://link.springer.com/article/10.1007/s11785-023-01335-x). The other graphs there are separate questions.
+
+## Answer
 
 **Classification for 1 ≤ k ≤ n − 1**
 
@@ -22,7 +26,7 @@ Simon Schmidt proved the two-member case for n ≥ 5 and raised the question for
 
 A **magic unitary** is a square matrix of projections in a unital C∗-algebra in which each row and column sums to the identity. A graph with adjacency matrix A has quantum symmetry if some magic unitary u satisfies uA = Au and has two entries that do not commute. The Lean proof uses this characterization for arbitrary unital C∗-algebras. This is [Banica’s graph model](https://arxiv.org/abs/math/0311402), with the terminology of Banica and Bichon as in [Schmidt, Definitions 2.16 and 2.18](https://arxiv.org/pdf/1906.06537#page=8).
 
-## Proof outline
+## Proof idea
 
 The hard direction is to prove that every pair of entries commutes when n ≥ 5 and 2 ≤ k ≤ n − 2. Here is the route used in the [formal proof](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Core.lean).
 
@@ -39,9 +43,18 @@ For n ≥ 5 and 2 ≤ r ≤ n − 2, consider a graph on the r-element subsets w
 
 The proof checks the eigenvalue condition for Kneser graphs K(n, r) with n > 2r ≥ 4. These graphs and their complements have no quantum symmetry. The Johnson classification bypasses the eigenvalue condition entirely. The ordinary automorphism group theorems use that condition. The formalization does not construct the compact quantum group itself.
 
+## Prior work
+
+* **Earlier cases.** [Schmidt, §§4.1 and 4.3](https://arxiv.org/pdf/1906.06537) treats Johnson and Kneser graphs on pairs for n ≥ 5 and the odd graphs K(2k − 1, k − 1). The positive criterion using disjoint automorphisms is [Schmidt’s Theorem 2.2](https://arxiv.org/pdf/1810.11284#page=5). For complete graphs the threshold follows from [Shuzhou Wang’s quantum permutation groups](https://arxiv.org/pdf/math/9807091#page=9).
+* **The special case J(6, 3).** Z. He, [*Quantum rigidity of the Johnson graph J(6,3)*, version 1.0, Zenodo (2026)](https://doi.org/10.5281/zenodo.24699582), claimed this case earlier. Zenodo removed the record. We could verify its bibliographic details but could not inspect the proof. We make no priority claim for this case.
+* **Contribution here.** The result covers the full family, including every balanced case n = 2k. The formalization produced a shorter proof of the balanced case that avoids the original moment calculations. Our literature review was partial.
+
 ## Lean verification
 
 The [reviewed statement](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Statement.lean) fixes the classification. The excerpt below omits the symmetry and looplessness proofs in the graph definition.
+
+<details>
+<summary>Read the Lean statement</summary>
 
 ```lean
 structure IsMagicUnitary {V B : Type*} [Fintype V] [CStarAlgebra B] (u : Matrix V V B) : Prop where
@@ -62,20 +75,20 @@ def Classification : Prop :=
     (HasQuantumSymmetry.{w} (johnson n k) ↔ (4 ≤ n ∧ (k = 1 ∨ k + 1 = n)) ∨ (n = 4 ∧ k = 2))
 ```
 
+</details>
+
 The proof holds for C∗-algebras in every universe `Type w`.
 
-| Declaration | Content |
-|---|---|
-| [`JohnsonQuantum.classification`](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Main.lean#L36) | `Classification` |
-| [`JohnsonQuantum.hasQuantumSymmetry_johnson_iff`](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Main.lean#L19) | the same equivalence for all `n` and `k` |
-| [`JohnsonQuantum.not_hasQuantumSymmetry_johnson_six_three`](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Main.lean#L39) | the case `J(6, 3)` |
-| [`JohnsonQuantum.theorem_E`](../../lean/johnson-quantum-symmetry/JohnsonQuantum/TheoremE.lean#L445) | the general form |
-| [`JohnsonQuantum.automorphism_iff`](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Automorphism.lean#L485) | its automorphisms |
-| [`JohnsonQuantum.aut_mulEquiv`](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Automorphism.lean#L539), [`JohnsonQuantum.aut_mulEquiv_balanced`](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Automorphism.lean#L549) | its automorphism group, with the natural map |
-| [`JohnsonQuantum.not_hasQuantumSymmetry_kneser`](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Kneser.lean#L131) | the Kneser graphs |
-| [`JohnsonQuantum.hasQuantumSymmetry_compl_iff`](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Kneser.lean#L178) | complements |
-| [`JohnsonQuantum.commute_of_loc_inter`](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Core.lean#L69) | preservation of intersection sizes forces commuting entries |
-| [`JohnsonQuantum.hasQuantumSymmetry_of_disjoint_involutions`](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Examples.lean#L75) | the positive criterion |
+- [`JohnsonQuantum.classification`](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Main.lean#L36) · `Classification`
+- [`JohnsonQuantum.hasQuantumSymmetry_johnson_iff`](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Main.lean#L19) · the same equivalence for all `n` and `k`
+- [`JohnsonQuantum.not_hasQuantumSymmetry_johnson_six_three`](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Main.lean#L39) · the case `J(6, 3)`
+- [`JohnsonQuantum.theorem_E`](../../lean/johnson-quantum-symmetry/JohnsonQuantum/TheoremE.lean#L445) · the general form
+- [`JohnsonQuantum.automorphism_iff`](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Automorphism.lean#L485) · its automorphisms
+- [`JohnsonQuantum.aut_mulEquiv`](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Automorphism.lean#L539), [`JohnsonQuantum.aut_mulEquiv_balanced`](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Automorphism.lean#L549) · its automorphism group, with the natural map
+- [`JohnsonQuantum.not_hasQuantumSymmetry_kneser`](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Kneser.lean#L131) · the Kneser graphs
+- [`JohnsonQuantum.hasQuantumSymmetry_compl_iff`](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Kneser.lean#L178) · complements
+- [`JohnsonQuantum.commute_of_loc_inter`](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Core.lean#L69) · preservation of intersection sizes forces commuting entries
+- [`JohnsonQuantum.hasQuantumSymmetry_of_disjoint_involutions`](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Examples.lean#L75) · the positive criterion
 
 The identities in the balanced case are checked inside Lean. The generation scripts mentioned in the source comments are unnecessary for replay.
 
@@ -90,10 +103,8 @@ lake env lean Verify.lean
 
 The [verification receipt](../../lean/johnson-quantum-symmetry/verification.txt) records the source hashes, axiom checks and kernel replay.
 
-## Prior work and contributions
+## Credits and history
 
-* **Earlier cases.** [Schmidt, §§4.1 and 4.3](https://arxiv.org/pdf/1906.06537) treats Johnson and Kneser graphs on pairs for n ≥ 5 and the odd graphs K(2k − 1, k − 1). The positive criterion using disjoint automorphisms is [Schmidt’s Theorem 2.2](https://arxiv.org/pdf/1810.11284#page=5). For complete graphs the threshold follows from [Shuzhou Wang’s quantum permutation groups](https://arxiv.org/pdf/math/9807091#page=9).
-* **The special case J(6, 3).** Z. He, [*Quantum rigidity of the Johnson graph J(6,3)*, version 1.0, Zenodo (2026)](https://doi.org/10.5281/zenodo.24699582), claimed this case earlier. Zenodo removed the record. We could verify its bibliographic details but could not inspect the proof. We make no priority claim for this case.
-* **Contribution here.** The result covers the full family, including every balanced case n = 2k. The formalization produced a shorter proof of the balanced case that avoids the original moment calculations. Our literature review was partial.
+[Original entry](https://github.com/pietrobogani/solved-conjectures/commit/76e9d2d463272083686e1ea1362a02dfadecf4a7) · 23 December 2026
 
 Pietro Bogani initiated and directed the project. Claude Code (Opus 5.6) developed the original mathematical argument, which GPT-6.3 Astra reviewed. Claude Code (Opus 5.6 and Sonnet 5.6) found the shorter route and wrote the Lean proof. The argument and formal proof are AI-generated and have not undergone journal peer review.
