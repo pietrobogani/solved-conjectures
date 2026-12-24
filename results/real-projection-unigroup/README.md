@@ -1,10 +1,12 @@
 [← All results](../../README.md) · Operator algebras and quantum information
 
-# A counterexample to Harding, Jager and Smith’s Question 2
+# Real projections and Harding–Jager–Smith’s Question 2
 
 **The answer is no, already in real dimension three.** Two lists of six lines have the same sum of orthogonal projection matrices. The rules for adding perpendicular subspaces do not imply this equality.
 
-[Original source](https://math.nmsu.edu/people/personal-pages/files/2005-Group-valued-measures.pdf#page=8) · [Lean project](../../lean/real-projection-unigroup/) · [Verification receipt](../../lean/real-projection-unigroup/verification.txt)
+[Original question](https://math.nmsu.edu/people/personal-pages/files/2005-Group-valued-measures.pdf#page=8) · [Lean proof](../../lean/real-projection-unigroup/HJS/NotQuestion.lean#L523) · [Verification](../../lean/real-projection-unigroup/verification.txt)
+
+**On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
 ## Question
 
@@ -51,6 +53,8 @@ The difference of the totals for A and B is the class of 4/5. The pairs with thi
 * This entry makes no claim of historical priority. [Dvurečenskij and Janda, pp. 7–8](https://arxiv.org/pdf/1407.5968#page=7) cite Sherstnev (1974, *On a notion of a charge in the noncommutative scheme of measure theory*, pp. 68–72) and [Dvurečenskij (1993), Proposition 3.2.4](https://doi.org/10.1007/978-94-015-8222-3_4) for finite-dimensional unboundedness. See also [Dorofeev and Sherstnev (1990), pp. 23–24 and reference 2](https://www.mathnet.ru/php/archive.phtml?jrnid=ivm&option_lang=eng&paperid=5352&wshow=paper). The review did not have the full 1974 text, the proof of that proposition or the section on Gleason's theorem in [Rätz (2001)](https://doi.org/10.1007/PL00000359).
 
 ## Lean verification
+
+[Lean project](../../lean/real-projection-unigroup/)
 
 The [formal question](../../lean/real-projection-unigroup/HJS/NotQuestion.lean#L78) asserts injectivity for every real Hilbert space of dimension at least three. The [theorem `HJS.not_question`](../../lean/real-projection-unigroup/HJS/NotQuestion.lean#L523) refutes it with the example above. This entry makes no minimality claim.
 

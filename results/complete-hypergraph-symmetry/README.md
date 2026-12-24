@@ -1,10 +1,12 @@
 [← All results](../../README.md) · Graphs and symmetry
 
-# Quantum symmetry of the complete directed hypergraph
+# Quantum symmetry of complete directed hypergraphs
 
 **Every symmetry comes from an ordinary permutation of the vertices.** The quantum automorphism group is the symmetric group S<sub>V</sub> for every finite vertex set V.
 
-[Original source](https://www.cambridge.org/core/journals/canadian-mathematical-communications/article/quantum-automorphism-groups-of-hypergraphs/449522C093620D1D7046B6CC81EC6CC6) · [Proof outline (PDF)](paper/complete-hypergraph-symmetry.pdf) · [LaTeX source](paper/complete-hypergraph-symmetry.tex) · [Full Lean proof](../../lean/complete-hypergraph-symmetry/Faross/Main.lean#L21) · [Verification receipt](../../lean/complete-hypergraph-symmetry/verification.txt)
+[Original question](https://www.cambridge.org/core/journals/canadian-mathematical-communications/article/quantum-automorphism-groups-of-hypergraphs/449522C093620D1D7046B6CC81EC6CC6) · [Proof outline (PDF)](paper/complete-hypergraph-symmetry.pdf) · [Lean proof](../../lean/complete-hypergraph-symmetry/Faross/Main.lean#L21) · [Verification](../../lean/complete-hypergraph-symmetry/verification.txt)
+
+**On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
 ## Question
 
@@ -36,6 +38,8 @@ A magic unitary is a square matrix of projections in a unital C∗-algebra whose
 * **Contribution here.** Applying the same-column argument to singleton pairs settles the complete hypergraph question and gives the general statement above. The Lean proof also constructs the universal algebra. The [PaperLib contributors’ work on simple graphs](https://github.com/google-deepmind/formal-papers/blob/bad099820035dac0f20e8ee86ef297a3174c1c3e/PaperLib/Combinatorics/SimpleGraph/QuantumAutomorphism.lean) was consulted as related work. No code was taken from it.
 
 ## Lean verification
+
+[LaTeX source](paper/complete-hypergraph-symmetry.tex)
 
 The [reviewed target](../../lean/complete-hypergraph-symmetry/Faross/Statement.lean) uses the [two incidence relations](../../lean/complete-hypergraph-symmetry/Faross/Defs.lean).
 

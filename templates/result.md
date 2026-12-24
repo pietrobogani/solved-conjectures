@@ -1,10 +1,14 @@
 [← All results](../../README.md) · {{Field}}
 
-# {{Title}}
+# {{Same descriptive title as on the homepage}}
 
 **{{Answer in one sentence}}** {{Scope or example.}}
 
-{{Link the original problem, any reviewed PDF and source, the Lean project and its verification record.}}
+<!-- Omit the PDF link when absent. Label a sketch “Proof outline (PDF)”. Link each main theorem separately. Use #lean-verification if there is no receipt. -->
+
+[Original question]({{source-url}}) · [Paper (PDF)]({{pdf-path}}) · [Lean proof]({{declaration-with-line-number}}) · [Verification]({{verification-link}})
+
+**On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
 ## Question
 
@@ -24,7 +28,7 @@
 
 ## Lean verification
 
-{{Link the fully qualified declarations to their exact lines. Give the working directory, pinned versions, commands in a fenced block, checked axioms and evidence. For an upstream target include its ID, revision, verdict and submission status.}}
+{{Link the editable source if present and the Lean project. Link the fully qualified declarations to their exact lines. Give the working directory, pinned versions, commands in a fenced block, checked axioms and evidence. For an upstream target include its ID, revision, verdict and submission status.}}
 
 ## Credits and history
 

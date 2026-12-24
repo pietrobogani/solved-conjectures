@@ -4,7 +4,9 @@
 
 **The two ideals can differ.** An eight-question game and a graph with 99 vertices give independent counterexamples. Lean verifies both.
 
-[Original problem](https://nyjm.albany.edu/j/2019/25-16p.pdf#page=14) · [Proof outline (PDF)](paper/synchronous-game-ideals.pdf) · [LaTeX](paper/synchronous-game-ideals.tex) · [Lean project](../../lean/synchronous-game-ideals/) · [Verification record](../../lean/synchronous-game-ideals/verification.txt)
+[Original question](https://nyjm.albany.edu/j/2019/25-16p.pdf#page=14) · [Proof outline (PDF)](paper/synchronous-game-ideals.pdf) · [Lean game](../../lean/synchronous-game-ideals/Hmps/Small/Main.lean#L70) · [Lean graph](../../lean/synchronous-game-ideals/Hmps/Main.lean#L96) · [Verification](../../lean/synchronous-game-ideals/verification.txt)
+
+**On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
 ## Question
 
@@ -40,6 +42,8 @@ The [outline](paper/synchronous-game-ideals.pdf) gives the full eight-question t
 For general star ideals, [Cimprič, Helton, McCullough and Nelson, Proposition 1.7 and §3.2](https://arxiv.org/pdf/1302.4722#page=5), building on Popovych, give a related failure of separation by representations. The contribution here is to realize a failure with the specific relations of finite synchronous games. The graph proof uses triangular-prism commutation, as in [Ji, Lemma 4](https://arxiv.org/pdf/1310.3794#page=12) and [Harris, Proposition 3.9](https://arxiv.org/pdf/2305.18116#page=11). No claim of minimality or absolute priority is made.
 
 ## Lean verification
+
+[LaTeX source](paper/synchronous-game-ideals.tex) · [Lean project](../../lean/synchronous-game-ideals/)
 
 The [definitions of the two ideals](../../lean/synchronous-game-ideals/Hmps/Defs.lean#L418) are shared. The formal results hold for Hilbert spaces in every Lean universe.
 

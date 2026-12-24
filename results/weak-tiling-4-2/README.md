@@ -1,10 +1,12 @@
 [← All results](../../README.md) · Tiling and harmonic analysis
 
-# Weak Tiling Problem 4.2
+# A counterexample to weak tiling Problem 4.2
 
 **Sixty separated unit intervals weakly tile their complement but cannot tile the line.**
 
-[Original source](https://arxiv.org/html/2506.23631v2#S4.SS2) · [Paper](paper/weak-tiling.pdf) · [Editable source](paper/weak-tiling.tex) · [Lean proof](../../lean/weak-tiling-4-2/WeakTiling.problem_4_2.lean#L1011)
+[Original question](https://arxiv.org/html/2506.23631v2#S4.SS2) · [Paper (PDF)](paper/weak-tiling.pdf) · [Lean proof](../../lean/weak-tiling-4-2/WeakTiling.problem_4_2.lean#L1011) · [Verification](https://lefttosolve.com/p/WeakTiling.problem_4_2)
+
+**On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
 ## Question
 
@@ -27,6 +29,8 @@ Two 30-point subsets of the integers admit the same periodic fractional covering
 - **Background for the search.** The investigation drew on work on functional tilings by Gergely Kiss, Itay Londner, Máté Matolcsi and Gábor Somlai, and on examples of nonnegative rational weak complements by Gergely Kiss, Caleb Marshall, Máté Matolcsi and Gábor Somlai. [Functional tilings](https://arxiv.org/abs/2411.03854) · [Nonnegative weak tilings](https://arxiv.org/abs/2611.13593)
 
 ## Lean verification
+
+[LaTeX source](paper/weak-tiling.tex)
 
 The arithmetic check uses Python 3 and its standard library. Run `python3 results/weak-tiling-4-2/verify_witness.py` from the catalogue root to reproduce the covering equations and the residue counts in the paper. The Lean proof also covers the passage to real translates. [Certificate checker](verify_witness.py)
 

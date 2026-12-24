@@ -1,10 +1,12 @@
 [← All results](../../README.md) · Tiling and harmonic analysis
 
-# Counterexamples to two cyclic pd-tiling conjectures
+# Cyclic pd-tiling counterexamples to Problems 1.1 and 1.2
 
 **Both answers are negative.** The same 60 points settle both questions.
 
-[Original source](https://arxiv.org/html/2411.03854v3#S1.SS2) · [Paper (PDF)](paper/cyclic-pd-tiling.pdf) · [LaTeX source](paper/cyclic-pd-tiling.tex) · [Paper-to-Lean links](paper/literature-links.jsonl) · [Lean project](../../lean/cyclic-pd-tiling/)
+[Original question](https://arxiv.org/html/2411.03854v3#S1.SS2) · [Paper (PDF)](paper/cyclic-pd-tiling.pdf) · [Lean 1.1](../../lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean#L17) · [Lean 1.2](../../lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean#L23) · [Verification](../../lean/cyclic-pd-tiling/verification.txt)
+
+**On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
 ## Question
 
@@ -25,6 +27,8 @@ The construction comes from Pietro Bogani's AI-assisted Weak Tiling project and 
 The original paper's authors supplied the questions and definitions. The proof uses Mathlib, PaperLib, and the Coven–Meyerowitz necessary condition for proper tiling.
 
 ## Lean verification
+
+[LaTeX source](paper/cyclic-pd-tiling.tex) · [Paper-to-Lean links](paper/literature-links.jsonl) · [Lean project](../../lean/cyclic-pd-tiling/)
 
 The [Lean module](../../lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean) proves `not_PdTilingImpliesProperTilingProblem` and `not_PdTilingCovenMeyerowitzProblem` in namespace `Papers.arxiv_2411_03854.CyclicPdCounterexample`. Both use only `propext`, `Classical.choice`, and `Quot.sound`.
 

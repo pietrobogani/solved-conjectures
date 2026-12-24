@@ -4,7 +4,9 @@
 
 **An exact finite formula for every dimension d ≥ 5.** The formula gives a radius that works even on the boundary. Every larger radius fails.
 
-[Original source](https://arxiv.org/pdf/2501.04786v2#page=23) · [Lean project](../../lean/circulant-cp-radius/) · [Verification receipt](../../lean/circulant-cp-radius/verification.txt)
+[Original question](https://arxiv.org/pdf/2501.04786v2#page=23) · [Lean proof](../../lean/circulant-cp-radius/QI1/Main.lean#L10) · [Verification](../../lean/circulant-cp-radius/verification.txt)
+
+**On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
 ## Question
 
@@ -54,6 +56,8 @@ Yitzchak Shmalo, [*How far the all-ones circulant is from the boundary of the co
 The contribution here is a **specific pair of finite selections and a proof that they suffice in every dimension**. The second selection recovers the supporting inequality at the critical distance. The rule can require exponentially many supports. It leaves open Shmalo's separate questions about a simple closed form in large dimensions and the sharp asymptotic correction.
 
 ## Lean verification
+
+[Lean project](../../lean/circulant-cp-radius/)
 
 Compare [the hypotheses and the two conclusions](../../lean/circulant-cp-radius/QI1/Statement.lean#L29) with [the theorem](../../lean/circulant-cp-radius/QI1/Main.lean#L10). The formalization uses the nonnegative Fourier and autocorrelation descriptions in [Gulati, Nechita and Singh, §V](https://arxiv.org/pdf/2501.04786v2#page=16). The verified result is a mathematical formula. The Lean definitions are noncomputable.
 

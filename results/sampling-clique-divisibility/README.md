@@ -1,10 +1,12 @@
 [← All results](../../README.md) · Tiling and harmonic analysis
 
-# A counterexample to a clique divisibility conjecture in discrete sampling
+# A counterexample to the clique divisibility conjecture
 
 **A maximum clique can have 52 vertices in a group of order 1,800.** The same construction gives infinitely many counterexamples.
 
-[Original source](https://arxiv.org/pdf/1411.7086#page=16) · [Lean project](../../lean/sampling-clique-divisibility/) · [Verification receipt](../../lean/sampling-clique-divisibility/verification.txt)
+[Original question](https://arxiv.org/pdf/1411.7086#page=16) · [Lean proof](../../lean/sampling-clique-divisibility/SA1/Main.lean#L18) · [Lean family](../../lean/sampling-clique-divisibility/SA1/Family.lean#L6) · [Verification](../../lean/sampling-clique-divisibility/verification.txt)
+
+**On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
 ## Question
 
@@ -32,6 +34,8 @@ Under the Chinese remainder theorem write `ZMod 900` as a product of cyclic grou
 Siripuram, Wu and Osgood posed the conjecture. The 60 frequencies are exactly the [60 residues](../../lean/weak-tiling-4-2/WeakTiling.problem_4_2.lean#L538) in Pietro Bogani’s [5 December 2026 submission to Left to Solve](https://lefttosolve.com/r/31280) (Rome time). The [cyclic pd-tiling paper](../cyclic-pd-tiling/) describes their construction. Here the exact clique size of 52 gives the divisibility counterexample, and lifting the frequency set gives the infinite family.
 
 ## Lean verification
+
+[Lean project](../../lean/sampling-clique-divisibility/)
 
 The formal statement and its definitions are given in Lean ([Statement.lean](../../lean/sampling-clique-divisibility/SA1/Statement.lean)):
 

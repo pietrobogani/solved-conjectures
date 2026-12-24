@@ -1,10 +1,12 @@
 [← All results](../../README.md) · Graphs and symmetry
 
-# Which Johnson graphs have quantum symmetry?
+# Complete classification of quantum symmetry in Johnson graphs
 
 **Only the complete graphs on at least four vertices and the octahedron.** In particular, J(6, 3) has no quantum symmetry.
 
-[Original source](https://d-nb.info/1216104816/34#page=142) · [Proof outline (PDF)](paper/johnson-quantum-symmetry.pdf) · [LaTeX source](paper/johnson-quantum-symmetry.tex) · [Full Lean proof](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Main.lean#L36) · [Verification receipt](../../lean/johnson-quantum-symmetry/verification.txt)
+[Original question](https://d-nb.info/1216104816/34#page=142) · [Proof outline (PDF)](paper/johnson-quantum-symmetry.pdf) · [Lean proof](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Main.lean#L36) · [Verification](../../lean/johnson-quantum-symmetry/verification.txt)
+
+**On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
 ## Question
 
@@ -50,6 +52,8 @@ The proof checks the eigenvalue condition for Kneser graphs K(n, r) with n > 2r 
 * **Contribution here.** The result covers the full family, including every balanced case n = 2k. The formalization produced a shorter proof of the balanced case that avoids the original moment calculations. Our literature review was partial.
 
 ## Lean verification
+
+[LaTeX source](paper/johnson-quantum-symmetry.tex)
 
 The [reviewed statement](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Statement.lean) fixes the classification. The excerpt below omits the symmetry and looplessness proofs in the graph definition.
 

@@ -1,10 +1,12 @@
 [← All results](../../README.md) · Graphs and symmetry
 
-# Identifying-code equality in triangle-free cubic graphs
+# Equality in the identifying-code bound for triangle-free cubic graphs
 
 **Only the complete bipartite graph K<sub>3,3</sub> attains the upper bound.**
 
-[Original source](https://arxiv.org/html/2403.17877v4#S5) · [Lean project](../../lean/identifying-code-equality/)
+[Original paper](https://arxiv.org/html/2403.17877v4#S5) · [Lean proof](../../lean/identifying-code-equality/src/ICE/Iff.lean#L54) · [Verification](#lean-verification)
+
+**On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
 ## Question
 
@@ -25,6 +27,8 @@ The proof uses a maximum cut to construct identifying codes on the two sides. It
 Chakraborty, Foucaud, Henning and Lehtilä established the original upper bound and identified K<sub>3,3</sub> as an equality example. The classification here rules out every other equality case in this class.
 
 ## Lean verification
+
+[Lean project](../../lean/identifying-code-equality/)
 
 The main declaration is [`IdentifyingCodeEquality.idNumber_eq_two_thirds_iff`](../../lean/identifying-code-equality/src/ICE/Iff.lean#L54). The build prints its axiom dependencies, which are `propext`, `Classical.choice`, and `Quot.sound`.
 
