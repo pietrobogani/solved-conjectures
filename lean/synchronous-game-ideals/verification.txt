@@ -1,0 +1,82 @@
+HMPS Problem 3.14 | Solved Conjectures | 24 December 2026
+Clean local checkout of Lean sources at 0eeea886249db48f84a1cc3107f17edba08a2ac7
+Working directory: lean/synchronous-game-ideals
+Lean 4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+The project was built from source with cached dependencies. All nine package
+revisions matched lake-manifest.json. The path overrides below pointed at
+those local copies. To reproduce using Lake's own package directory, use
+lake exe cache get and omit --packages=.lake/locked-overrides.json.
+
+Checks (all exited 0)
+python -B checks/gen_model.py
+  ModelData.lean unchanged. SHA-256 65ac31b982c2426332b557b7f73eaffdf472d2abf7f19ecc0d108f6261ed6a40
+lake --packages=.lake/locked-overrides.json build
+  Success with linter warnings.
+lake --packages=.lake/locked-overrides.json env lean Verify.lean
+lake --packages=.lake/locked-overrides.json env lean VerifySmall.lean
+lake --packages=.lake/locked-overrides.json env lean checks/Independence.lean
+  9 Hmps.Small and 8 Hmps.Published declarations independent of the other example.
+lake --packages=.lake/locked-overrides.json env leanchecker -v Hmps
+  15 modules replayed.
+
+Reported axioms (one row per distinct checked declaration)
+Hmps.Published.Ic_ne_Ih  [propext, Classical.choice, Quot.sound]
+Hmps.Published.exists_matrix_hom  [propext, Classical.choice, Quot.sound]
+Hmps.Published.ideals_proper  [propext, Classical.choice, Quot.sound]
+Hmps.Published.main  [propext, Classical.choice, Quot.sound]
+Hmps.Published.problem_3_14  [propext, Classical.choice, Quot.sound]
+Hmps.Published.star_w_not_realRadical  [propext, Classical.choice, Quot.sound]
+Hmps.Published.w_mul_star_w_mem  [propext, Classical.choice, Quot.sound]
+Hmps.Published.w_not_mem_hereditarySubspace  [propext, Classical.choice, Quot.sound]
+Hmps.Small.Ic_ne_Ih  [propext, Classical.choice, Quot.sound]
+Hmps.Small.exists_matrix_hom  [propext, Classical.choice, Quot.sound]
+Hmps.Small.ideals_proper  [propext, Classical.choice, Quot.sound]
+Hmps.Small.main  [propext, Classical.choice, Quot.sound]
+Hmps.Small.problem_3_14  [propext, Classical.choice, Quot.sound]
+Hmps.Small.star_w_not_realRadical  [propext, Classical.choice, Quot.sound]
+Hmps.Small.w_mul_star_w_mem  [propext, Classical.choice, Quot.sound]
+Hmps.Small.w_not_mem_hereditarySubspace  [propext, Classical.choice, Quot.sound]
+Hmps.Small.word_main  [propext, Classical.choice, Quot.sound]
+
+Modules replayed
+Hmps.Colouring
+Hmps.Core
+Hmps.Criterion
+Hmps.Defs
+Hmps.Dual
+Hmps.Graph
+Hmps.Main
+Hmps.Model
+Hmps.ModelData
+Hmps.Readout
+Hmps.Small.Game
+Hmps.Small.Main
+Hmps.Small.Model
+Hmps.Small.Readout
+Hmps.Universal
+
+SHA-256 of checked files
+4f9c1b9a7ae677a2dfad100caf730bc89172957375cb17a5472da12f82cf3707  checks/gen_model.py
+dc8a1b5d846f297dd6e25ae18ea49d5a0e69ee548a9ad25043d149006b211a12  checks/Independence.lean
+cb0a85b5581273ef66cd6d6dcc29f1d3130e07528dd2deb20dbca5ee594dce1e  checks/small_graph.json
+903ff8fd72b677084c72606cf10f7843fb5b5a0fb5662c05c8025e4d03da18c9  checks/small_graph.py
+9ce67b13ae2a57b41a2e6829147e6dbe4b65efacfd5b50430148c3973cf91ccf  Hmps/Colouring.lean
+4c2211659ef7491d1bfb32191169584909de76661bbc40934faaaea71262f985  Hmps/Core.lean
+ef2c4de535b5f2039f239bb0b48409da723d9fdd339f70e85b59b0f8d3376f61  Hmps/Criterion.lean
+740fc13abd6dd43983357be696dc152e5fe6600845f31f0aca631e21bd6d135e  Hmps/Defs.lean
+a6e7d924681f3fbd7b65817b16e06bd01f1de6a437bf36f21b0093cb32b6bd2f  Hmps/Dual.lean
+fef191e13b5951d6999c4ba847bade06adb5a583fd4d72b8082c3bedeef1f2a2  Hmps/Graph.lean
+a28dc21e63c70233734f8f0488a19c66cb2abfda25ea5d25923ad012668e268e  Hmps/Main.lean
+641d4b8e828aeaa302cb9dca92dd3a7bc37af942c81ce359a07cdd8a50ca59a6  Hmps/Model.lean
+65ac31b982c2426332b557b7f73eaffdf472d2abf7f19ecc0d108f6261ed6a40  Hmps/ModelData.lean
+3a02a1f9ee3f20033e3c1b19cdade2a7473de5eb76d5a47cfe2ad504d15f286e  Hmps/Readout.lean
+40b1dc273d82c823f3badb26823caca39d3a5ed5589bdbf2346aeb86c7408641  Hmps/Small/Game.lean
+dfb3a85f94c3e532092caff8a1f9489317b250a705bc1bb68486ce8d960c6b26  Hmps/Small/Main.lean
+f0c1214003ae2997ee8ec87b482be2e8e133fb128409d38b229a61561afb2fb1  Hmps/Small/Model.lean
+74ed579ac93a3d1ab0bb0d549a46c26f9703d6ca1eca71d947976bb9391f7b75  Hmps/Small/Readout.lean
+0a1e79986256fc10e0cb77a3bb2322948cbe1460f98f041c16885bf806f73619  Hmps/Universal.lean
+ae0c0735e26fd53507b7d962a3af788d626d41b33738b0dd4149b281d81db43a  lake-manifest.json
+9543c6ecc167f444877e09cda862c7c206ceae624f18f75bb8ec7bfe1563da61  lakefile.toml
+7bc3447cbd72d5618fae8359a8f2eb94d86b4ad25dde7ce79df2a283247262e3  lean-toolchain
+06e49da4fa20c11151bf204f84917c3ee5e1c2c22f113b765f8eca67f7e8251c  Verify.lean
+00d5693ef89e940e3c2c2d09aa0cb64b2bd5cfe9e8f478f1435ce83ca4e89aee  VerifySmall.lean
