@@ -12,7 +12,7 @@ Sixty unit intervals weakly tile their complement but cannot tile the line. This
 **[Cyclic pd-tiling counterexamples to Problems 1.1 and 1.2](results/cyclic-pd-tiling/)**  ·  [Lean 1.1](lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean#L17) · [Lean 1.2](lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean#L23) · [Paper](results/cyclic-pd-tiling/paper/cyclic-pd-tiling.pdf)<br>
 One 60-point set answers both questions of Kiss, Londner, Matolcsi and Somlai. It pd-tiles, fails (T1) and cannot tile.
 
-**[A counterexample to the clique divisibility conjecture](results/sampling-clique-divisibility/)**  ·  [Lean](lean/sampling-clique-divisibility/SA1/Main.lean#L18) · [Family](lean/sampling-clique-divisibility/SA1/Family.lean#L6)<br>
+**[A counterexample to the clique divisibility conjecture](results/sampling-clique-divisibility/)**  ·  [Lean](lean/sampling-clique-divisibility/SA1/Main.lean#L18) · [Family](lean/sampling-clique-divisibility/SA1/Family.lean#L6) · [Outline](results/sampling-clique-divisibility/paper/sampling-clique-divisibility.pdf)<br>
 The largest clique has size 52, which does not divide 1,800. This disproves Conjecture 2 of Siripuram, Wu and Osgood on discrete sampling as printed.
 
 ## Graphs and symmetry
@@ -31,8 +31,8 @@ Every symmetry comes from a vertex permutation, answering Faross’s Question 6.
 **[The sharp radius for completely positive circulant matrices](results/circulant-cp-radius/)**  ·  [Lean](lean/circulant-cp-radius/QI1/Main.lean#L10)<br>
 An exact formula in every dimension from five answers the question of Gulati, Nechita and Singh in Remark V.15.
 
-**[Real projections and Harding–Jager–Smith’s Question 2](results/real-projection-unigroup/)**  ·  [Lean](lean/real-projection-unigroup/HJS/NotQuestion.lean#L523)<br>
-Two lists of six lines in three dimensions disprove the proposed isomorphism for the unigroup.
+**[Real projections and Harding–Jager–Smith’s Question 2](results/real-projection-unigroup/)**  ·  [Six lines](lean/real-projection-unigroup/SixRays/Main.lean#L19) · [Minimum](lean/real-projection-unigroup/SixRays/Main.lean#L50) · [Original proof](lean/real-projection-unigroup/HJS/NotQuestion.lean#L523) · [Outline](results/real-projection-unigroup/paper/real-projection-unigroup.pdf)<br>
+Two triples of lines have equal projection sums in three dimensions. Six terms are necessary and sufficient for this failure of injectivity.
 
 **[Two counterexamples to HMPS Problem 3.14](results/synchronous-game-ideals/)**  ·  [Lean game](lean/synchronous-game-ideals/Hmps/Small/Main.lean#L70) · [Graph](lean/synchronous-game-ideals/Hmps/Main.lean#L96) · [Outline](results/synchronous-game-ideals/paper/synchronous-game-ideals.pdf)<br>
 An eight-question game and a 99-vertex graph disprove equality of the two synchronous game ideals studied by Helton, Meyer, Paulsen and Satriano.

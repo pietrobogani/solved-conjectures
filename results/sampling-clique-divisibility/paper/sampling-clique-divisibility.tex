@@ -1,0 +1,216 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\repo}{https://github.com/pietrobogani/solved-conjectures/blob/8c13d06cebdcd44f7962e60184ce6bcfc1ab5768}
+\newcommand{\project}{\repo/lean/sampling-clique-divisibility}
+\newcommand{\lean}[3]{\href{\project/SA1/#1.lean\#L#2}{\texttt{SA1.#3}}}
+\title{A counterexample to the clique divisibility conjecture}
+\date{25 December 2026}
+\thanks{Project curated by Pietro Bogani. OpenAI Codex (GPT-6.3 Astra) developed
+and reviewed the mathematical proof and wrote this note. Claude Code (Opus 5.6
+and Sonnet 5.6) and OpenAI Batch (GPT-6.2 Sol) wrote the Lean proof.
+Both proofs are AI-generated. This work has had no journal peer review.}
+\begin{document}
+\begin{abstract}
+Conjecture~2 of Siripuram, Wu and Osgood asks whether the maximum
+clique size in the difference graph of a convolution idempotent
+always divides the group order. We give a counterexample of order
+$1800$ with maximum clique size $52$. The key is that within a clique,
+each residue modulo $6$ occurs in at most one class modulo $5$.
+Lifting the frequency
+set gives maximum clique size $52m$ at order $1800m$ for every positive
+integer $m$.
+\end{abstract}
+\maketitle
+
+\section{The sampling question}
+Fix a nonempty set $J$ of columns of the Fourier matrix of order $N$.
+How many mutually orthogonal rows can we keep after restricting to
+these columns? Write $\Z_N=\Z/N\Z$ and $e_N(t)=\exp(2\pi it/N)$.
+We use the positive sign and take the inner product linear in its first argument.
+The rows $(e_N(ax))_{a\in J}$ indexed by $x,y\in\Z_N$ have inner
+product $Nh_J(x-y)$, where
+\[
+ h_J(t)=\frac1N\sum_{a\in J}e_N(at).
+\]
+This is a circular convolution idempotent, meaning that
+$\sum_{y\in\Z_N}h_J(y)h_J(t-y)=h_J(t)$.
+Indeed, expanding the left side gives a factor $\sum_y e_N((a-b)y)$
+for frequencies $a,b$. This is $N$ if $a=b$ and zero otherwise.
+
+The \emph{difference graph} $G(h)$ of an idempotent $h$ joins distinct
+$x,y\in\Z_N$ when $h(x-y)=0$. Since $h_J(-t)=\overline{h_J(t)}$,
+this condition is symmetric for $h_J$. By the inner product formula,
+cliques in $G(h_J)$ correspond exactly to sets of pairwise orthogonal
+restricted rows.
+
+Write $\mu(G)$ for the size of a largest clique. Siripuram, Wu and Osgood
+\cite[\S VII.A, p.~8128, Conjecture~2]{SWO} ask whether
+$\mu(G(h))\mid N$ for every such $h$. The conjecture as printed
+requires only idempotence.
+
+\begin{theorem}\label{thm:main}
+The sixty-element set $J\subset\Z_{1800}$ of Section~2 satisfies
+$\mu(G(h_J))=52$. For each integer $m\ge1$, let $J_m$ be the full
+inverse image of $J$ under reduction modulo $1800$ from $\Z_{1800m}$.
+Then $\mu(G(h_{J_m}))=52m$, which does not divide $1800m$.
+\end{theorem}
+
+By \cite[Lemma~1]{SWO}, a set of indices is a full orthogonal sampling
+set for the frequencies $J$ if and only if it is a clique of size $|J|$
+in $G(h_J)$. The earlier question \cite[\S III.C, p.~8]{early} asks
+whether $|J|$ divides $N$ when such a set exists. Our examples fail
+this hypothesis since $52m<|J_m|=60m$ for all $m\ge1$.
+
+Why only $52$ rows in dimension $60$? Splitting $J$ by parity gives two
+tests on row differences that limit the size of each class modulo~$5$.
+
+\section{The two zero tests}
+We use the sixty residues from Pietro Bogani's submission \cite{LTS}.
+In Chinese remainder coordinates $\Z_{900}\simeq
+\Z_4\times\Z_9\times\Z_{25}$, write $F,E$ for the boxes $A,B$
+of \cite[\S2]{cyclic}, respectively. Thus
+\[
+\begin{aligned}
+ F&=\{0,1\}\times\{0,1,2\}\times\{0,5,10,15,20\},\\
+ E&=\{0,2\}\times\{0,3,6\}\times\{0,1,2,3,4\}.
+\end{aligned}
+\]
+Take $J=2F\cup(1+2E)$ in $\Z_{1800}$. Each parity contributes $30$
+frequencies. Put $S_D(t)=\sum_{a\in D}e_{900}(at)$ for $D=F,E$.
+Then
+\[
+ 1800h_J(t)=S_F(t)+e_{1800}(t)S_E(t).
+\]
+
+\begin{lemma}\label{lem:zeros}
+We have $h_J(t)=0$ exactly when $t=900$ in $\Z_{1800}$ or both
+$S_F(t)$ and $S_E(t)$ vanish. Their zero tests are
+\[
+\begin{aligned}
+ S_F(t)=0&\iff 2\parallel t\ \text{ or }\ 3\parallel t\ \text{ or }\ 5\nmid t,\\
+ S_E(t)=0&\iff 2\nmid t\ \text{ or }\ 3\nmid t\ \text{ or }\ 5\parallel t,
+\end{aligned}
+\]
+where $p\parallel t$ means $p\mid t$ and $p^2\nmid t$.
+\end{lemma}
+
+\begin{proof}
+Each box sum factors into three geometric sums. On the factor
+$\Z_{p^2}$ the character is $x\mapsto e_{p^2}(btx)$ for a unit $b$,
+since the Chinese remainder embedding sends $1$ to a multiple of
+$900/p^2$ by a unit modulo $p^2$. For $x=0,\ldots,p-1$ the sum
+vanishes exactly when the ratio is a nontrivial $p$th root of unity,
+that is, when $p\parallel t$. For $x=0,p,\ldots,(p-1)p$ the ratio is
+$e_p(bt)$, giving the condition $p\nmid t$. This proves both tests.
+
+If $900\nmid t$, some $p^2$ among $4,9,25$ fails to divide $t$.
+That prime forces at least one sum to vanish, so their phased sum
+vanishes precisely when both do. At $0$ and $900$ both sums are
+$30$, and the phase is $1$ and $-1$, respectively.
+\end{proof}
+
+Let $X$ join distinct residues modulo $900$ when their difference
+passes both tests. By Lemma~\ref{lem:zeros}, the two lifts of each
+vertex are adjacent, and all four pairs above an edge are adjacent.
+Conversely, a clique reduces to a clique in $X$ after repetitions
+are removed. Thus $\mu(G(h_J))=2\mu(X)$.
+
+\section{The sharp count}
+\begin{lemma}\label{lem:count}
+Every clique in $X$ has at most $26$ vertices.
+\end{lemma}
+
+\begin{proof}
+Write the three coordinates of a vertex as
+\[
+ (u+2i,\ v+3j,\ w+5k),
+ \qquad 0\le u,i<2,\quad 0\le v,j<3,\quad 0\le w,k<5.
+\]
+Group the vertices of a clique by their residue $w$ modulo $5$.
+Label each vertex by its residue modulo $6$, written as the pair $(u,v)$.
+For vertices in different groups the difference is prime to $5$, so the
+$E$ test forces different labels. Each label occurs in at most one group.
+
+Within one group the test for $F$ requires equal $u$ and different
+$i$, or equal $v$ and different $j$. Thus the pairs $(i,j)$ are
+distinct, giving at most six vertices. If the group uses just one
+label, the test for $E$ forces distinct $k$, giving at most five.
+
+Consequently a group using $c$ labels has at most $4+c$ vertices.
+This holds even for an empty group. Summing gives $5\cdot4+6=26$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+To attain the bound, give four groups one label each and the fifth
+group two. For $w=0,1,2,3$ use the respective labels
+\[
+ (0,2),\quad (1,0),\quad (1,1),\quad (1,2).
+\]
+In each of these groups set $3i+j=k$ for $k=0,\ldots,4$.
+The distinct pairs $(i,j)$ give the $F$ zero and the distinct $k$
+give the $E$ zero.
+
+For $w=4$ take all six pairs $(i,j)$ and set
+\[
+ (u,v)=(0,i),\qquad k\equiv 3i+j\pmod 5.
+\]
+Within either label, $j$ and $k$ both vary without repetition.
+Across the two labels, $u$ agrees and $i$ differs, while $v$ differs.
+Thus both tests hold even for the two points with $k=0$.
+Between groups, $w$ and the label both change, again giving both zeros.
+
+This constructs a clique of size $4\cdot5+6=26$ in $X$.
+Taking both lifts of each point gives a clique of size $52$ in $G(h_J)$,
+and Lemma~\ref{lem:count} rules out a larger one.
+
+For the family, each $a\in J$ has lifts $a+1800s$ for $0\le s<m$.
+Their contribution to $1800m\,h_{J_m}(t)$ is
+$e_{1800m}(at)\sum_{s=0}^{m-1}e_m(st)$. Hence
+\[
+ h_{J_m}(t)=
+ \begin{cases}
+ h_J(t/m)&\text{if }m\mid t,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+In each residue class $r$ modulo $m$, the map $x\mapsto r+mx$
+identifies $G(h_J)$ with the induced graph on that class.
+Vertices in different classes are always adjacent. A clique therefore
+takes at most $52$ vertices per class and can take $52$ in every class
+simultaneously. Finally $1800=34\cdot52+32$, so cancellation of $m$
+rules out $52m\mid1800m$.
+\end{proof}
+
+\section{Formal verification}
+Lean checks the zero criterion in
+\lean{Graph}{154}{idem\_mask\_eq\_zero\_iff} and the bound modulo $900$
+in \lean{Count}{141}{base\_card\_le}. For attainment,
+\lean{Main}{9}{witness\_isMaximum} uses an
+\href{\project/SA1/Clique.lean\#L86}{explicit list} of the same points.
+The exact size follows from \lean{Main}{12}{maximum\_card}.
+The declaration \lean{Main}{18}{disproof} refutes the
+\href{\project/SA1/Statement.lean}{formal conjecture}, and
+\lean{Family}{6}{family} covers every $m\ge1$.
+The \href{\project/verification.txt}{verification receipt}
+records Lean 4.33.1 and only the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The sampling
+interpretation comes from \cite{SWO} and lies outside these checks.
+
+\begin{thebibliography}{9}
+\bibitem{LTS} P. Bogani, \href{https://lefttosolve.com/r/31280}{Left to Solve
+submission 31280}, 5 December 2026 (Rome time).
+See the \href{\repo/lean/weak-tiling-4-2/WeakTiling.problem_4_2.lean\#L538}{list of sixty residues}.
+\bibitem{cyclic} \href{\repo/results/cyclic-pd-tiling/paper/cyclic-pd-tiling.pdf}{\emph{Counterexamples to two cyclic pd-tiling conjectures}}, 8 December 2026.
+\bibitem{SWO} A. Siripuram, W. D. Wu and B. Osgood,
+\href{https://doi.org/10.1109/TIT.2019.2934688}{\emph{Discrete sampling: A graph theoretic approach to orthogonal interpolation}},
+IEEE Trans. Inform. Theory \textbf{65} (2019), 8119--8130.
+See also \href{https://arxiv.org/pdf/1411.7086v3\#page=16}{arXiv:1411.7086v3}, p.~16.
+\bibitem{early} A. Siripuram, W. Wu and B. Osgood,
+\emph{Discrete sampling and interpolation: Orthogonal interpolation for discrete bandlimited signals},
+\href{https://arxiv.org/pdf/1411.7086v1\#page=8}{arXiv:1411.7086v1} (2014).
+\end{thebibliography}
+\end{document}

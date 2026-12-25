@@ -1,3 +1,45 @@
+Harding, Jager and Smith, Question 2 | 25 December 2026
+Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Source revision 7311c42e99a114406267fe04bd950e7a86376f51
+
+The original twelve-line counterexample is unchanged. The new proof imports
+that module and exhibits two triples of lines with equal projection sums.
+It also proves that the least number of signed terms is six, even allowing
+lines or planes with an arbitrary integer multiple of the whole space.
+
+The combined project built from source using locally cached copies of
+the pinned dependencies. Both Verify.lean and VerifySix.lean passed.
+See the entry README for the reproduction commands. These checks cover
+the Lean declarations. Historical priority remains a separate question.
+
+'HJS.not_question' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HJS.naturalMap_kk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HJS.mu_kk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HJS.SixRays.theoremC_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HJS.SixRays.theoremC_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HJS.SixRays.theoremC_b_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HJS.SixRays.lemma_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HJS.SixRays.lemma_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HJS.SixRays.min_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HJS.SixRays.min_lines_planes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Combined project files (SHA-256)
+f2c6ab16ca19ffef3586d7002b748cd95ad66a81e1d956690b141d74440733a3  HJS/NotQuestion.lean
+9bb055af4ec9e77d85a99ae4db201de2bbdc6ae6c541f5146046e634f30a99b2  SixRays/Counterexample.lean
+962a999c656c30a7037adffa4b41e4461b8acec5da7204d232180ee030e43c52  SixRays/FourLines.lean
+aae6bd9b563131ae3c54367bb9ad66a5f5e2f9a6c088c533e7cc3e758d8b6f4e  SixRays/Gram.lean
+1de78e7eb26883f78a5a832099d486db0f875a7324592a53c7fadbed561a76d1  SixRays/Lines.lean
+8b1b303c1506502046576bd2efbba3963af5398d67532b39de125b435e5816ba  SixRays/Main.lean
+ee9d6d7e794b99e81f750cff7c839c9b35956f7d084cbb23738bc76c1a2d3179  SixRays/Optimal.lean
+1afababb332b386569b1ac2237ff596e4ba6d7759c53c24313f29c7edf9edf8c  SixRays/Statement.lean
+32779feb339259dd5d9d9ee02a749fac45dc70334d2df85fa308ba2b0c575ac6  Verify.lean
+fc6445f302a6b2ce6f01e214a0deb9690a84d312d22226cf388b74e75d504425  VerifySix.lean
+22c66cd1c8782e6cdcddb6b6a105f6154f5d3f0c42d129305b8e13c5a806993d  lake-manifest.json
+b45fde7bc1c3915df8248002415419dd2d6141d6b297a7be09d80197b745f6ba  lakefile.toml
+7bc3447cbd72d5618fae8359a8f2eb94d86b4ad25dde7ce79df2a283247262e3  lean-toolchain
+
+Original release record (historical hashes follow)
+
 HJS.not_question  |  22 December 2026
 Lean checked the source file with exit code 0. Its hash was unchanged during the check.
 Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474

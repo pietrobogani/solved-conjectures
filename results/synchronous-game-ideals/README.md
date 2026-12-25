@@ -43,7 +43,7 @@ For general star ideals, [Cimprič, Helton, McCullough and Nelson, Proposition 1
 
 ## Lean verification
 
-[LaTeX source](paper/synchronous-game-ideals.tex) · [Lean project](../../lean/synchronous-game-ideals/)
+[LaTeX source](paper/synchronous-game-ideals.tex) · [Proof-to-Lean map](paper/literature-links.jsonl) · [Lean project](../../lean/synchronous-game-ideals/)
 
 The [definitions of the two ideals](../../lean/synchronous-game-ideals/Hmps/Defs.lean#L418) are shared. The formal results hold for Hilbert spaces in every Lean universe.
 

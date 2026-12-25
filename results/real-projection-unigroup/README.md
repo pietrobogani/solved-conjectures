@@ -2,9 +2,9 @@
 
 # Real projections and Harding–Jager–Smith’s Question 2
 
-**The answer is no, already in real dimension three.** Two lists of six lines have the same sum of orthogonal projection matrices. The rules for adding perpendicular subspaces do not imply this equality.
+**The answer is no, and six lines suffice.** Two triples of lines in real three-dimensional space give the same sum of projection matrices. The rules for adding perpendicular subspaces cannot explain this equality. No shorter signed sum gives a counterexample.
 
-[Original question](https://math.nmsu.edu/people/personal-pages/files/2005-Group-valued-measures.pdf#page=8) · [Lean proof](../../lean/real-projection-unigroup/HJS/NotQuestion.lean#L523) · [Verification](../../lean/real-projection-unigroup/verification.txt)
+[Original question](https://math.nmsu.edu/people/personal-pages/files/2005-Group-valued-measures.pdf#page=8) · [Proof outline (PDF)](paper/real-projection-unigroup.pdf) · [Six lines](../../lean/real-projection-unigroup/SixRays/Main.lean#L19) · [Minimum](../../lean/real-projection-unigroup/SixRays/Main.lean#L50) · [Original proof](../../lean/real-projection-unigroup/HJS/NotQuestion.lean#L523) · [Verification](../../lean/real-projection-unigroup/verification.txt)
 
 **On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
@@ -20,6 +20,28 @@ This defines an abelian group, the **unigroup**. Sending [S] to the orthogonal p
 
 ## Answer
 
+Each vector below specifies the line it spans. Compare the three lines in row A with the three in row B.
+
+| List | First line | Second line | Third line |
+| --- | --- | --- | --- |
+| A | (2, √11, 2√3) | (2, √11, −2√3) | (4, −√11, 0) |
+| B | (2, −√11, 2√3) | (2, −√11, −2√3) | (4, √11, 0) |
+
+The two rows have equal sums of projection matrices and different sums of formal symbols. Their [signed difference](../../lean/real-projection-unigroup/SixRays/Statement.lean#L49) is therefore a nonzero element of the kernel.
+
+**What the minimum counts.** Count each line or plane once for each occurrence, with sign +1 or −1. Even allowing any integer multiple of the whole space at no cost, [five or fewer terms](../../lean/real-projection-unigroup/SixRays/Main.lean#L21) cannot give a nonzero element of this kernel. This sharp bound concerns dimension three.
+
+## Proof idea
+
+**The matrices agree.** Each vector has squared length 27. In each row, summing the three outer products cancels every off-diagonal entry. Dividing by 27 gives [the same matrix](../../lean/real-projection-unigroup/SixRays/Counterexample.lean#L165) on both sides, with diagonal entries 8/9, 11/9 and 8/9.
+
+**The formal sums differ.** A second way of assigning values to lines respects every perpendicular sum. The [valuation ring](../../lean/real-projection-unigroup/SixRays/Counterexample.lean#L12) contains i√11 and excludes 1/3. In the additive quotient of the complex numbers by this ring, the two totals differ by [the nonzero class of 1/3](../../lean/real-projection-unigroup/SixRays/Counterexample.lean#L84). Every equality deduced from the perpendicular-sum rule would give equal totals.
+
+**Why fewer terms cannot work.** Replace each plane by the whole space minus its perpendicular line. Taking traces leaves only a few cases. With equal numbers of plus and minus signs, at most two lines occur on each side. [Equality of two projection pairs](../../lean/real-projection-unigroup/SixRays/Main.lean#L25) already forces equality of their formal sums. Otherwise, up to reversing signs, three lines sum to the identity or four sum to the identity plus a line projection. In the first case the three lines form an orthonormal basis. In the [four-line case](../../lean/real-projection-unigroup/SixRays/Main.lean#L35) the perpendicular-sum rule again gives the equality.
+
+<details>
+<summary>Original twelve-line counterexample and proof</summary>
+
 Write [x, y, z] for the symbol of the line through the nonzero vector (x, y, z). In each row of the table, take both signs in every triple. Let t = √(95/6).
 
 | List | First pair | Second pair | Third pair |
@@ -29,13 +51,11 @@ Write [x, y, z] for the symbol of the line through the nonzero vector (x, y, z).
 
 Let <i>k</i> be the sum of the six symbols in A minus the sum of the six in B. The proof checks two facts about [this same element](../../lean/real-projection-unigroup/HJS/NotQuestion.lean#L411).
 
-## Proof idea
-
-**The matrices agree.** The projection onto the line of <i>v</i> is vv<sup>T</sup>/(v<sup>T</sup>v). Summing a pair cancels the terms mixing the last coordinate with the first two. Substitution gives diag(16, 16, 118)/25 on both sides, so [the natural map sends this difference to zero](../../lean/real-projection-unigroup/HJS/NotQuestion.lean#L429).
+**The original matrices agree.** The projection onto the line of <i>v</i> is vv<sup>T</sup>/(v<sup>T</sup>v). Summing a pair cancels the terms mixing the last coordinate with the first two. Substitution gives diag(16, 16, 118)/25 on both sides, so [the natural map sends this difference to zero](../../lean/real-projection-unigroup/HJS/NotQuestion.lean#L429).
 
 **The formal sums differ.** Assign values to lines so that every orthonormal triple has total zero. In three dimensions this gives an additive value on subspaces. For example, the value of a plane is the negative of the value of its perpendicular line, regardless of which orthonormal pair spans the plane. Any equality obtained from the defining rule must preserve these values. The assignment below gives the two lists different totals.
 
-### The separating assignment
+#### The separating assignment for the original example
 
 The proof [chooses a valuation ring](../../lean/real-projection-unigroup/HJS/NotQuestion.lean#L222) <i>O</i> in the complex numbers that contains <i>i</i> and excludes 1/(2 + i). For every nonzero complex number, either the number or its inverse belongs to <i>O</i>. Values are taken in the **additive** quotient ℂ/O.
 
@@ -44,6 +64,8 @@ For a **unit** vector p = (x, y, z) put c = x + iy. If c ≠ 0 and z/c ∈ O, as
 For an orthonormal triple the three values of c² sum to zero before the test, by orthogonality of the coordinate rows. If one vector passes the test with a nonzero class, [the orthogonality calculation](../../lean/real-projection-unigroup/HJS/NotQuestion.lean#L152) shows that every other vector with c² ∉ O also passes. The test therefore preserves the zero sum. If no such vector passes, all values are zero.
 
 The difference of the totals for A and B is the class of 4/5. The pairs with third coordinate ±t or ±10 contribute zero. The first pair in A contributes 2/5 and the first pair in B contributes −2/5, modulo <i>O</i>. The difference is nonzero, since 4/5 ∈ O would imply 1/5 = 4(4/5) − 3 ∈ O and then (2 − i)/5 = 1/(2 + i) ∈ O. Thus [the assignment detects the difference](../../lean/real-projection-unigroup/HJS/NotQuestion.lean#L457), proving noninjectivity. The complex numbers are used for this assignment. All twelve lines lie in real three-dimensional space.
+
+</details>
 
 ## Prior work
 
@@ -54,9 +76,9 @@ The difference of the totals for A and B is the class of 4/5. The pairs with thi
 
 ## Lean verification
 
-[Lean project](../../lean/real-projection-unigroup/)
+[LaTeX source](paper/real-projection-unigroup.tex) · [Proof-to-Lean map](paper/literature-links.jsonl) · [Lean project](../../lean/real-projection-unigroup/)
 
-The [formal question](../../lean/real-projection-unigroup/HJS/NotQuestion.lean#L78) asserts injectivity for every real Hilbert space of dimension at least three. The [theorem `HJS.not_question`](../../lean/real-projection-unigroup/HJS/NotQuestion.lean#L523) refutes it with the example above. This entry makes no minimality claim.
+The [formal question](../../lean/real-projection-unigroup/HJS/NotQuestion.lean#L78) asserts injectivity for every real Hilbert space of dimension at least three. The [theorem `HJS.not_question`](../../lean/real-projection-unigroup/HJS/NotQuestion.lean#L523) refutes it with the original twelve-line example. The [six-line theorem](../../lean/real-projection-unigroup/SixRays/Main.lean#L19) gives the shorter example. The minimum is verified [for lines](../../lean/real-projection-unigroup/SixRays/Main.lean#L48) and [for lines or planes](../../lean/real-projection-unigroup/SixRays/Main.lean#L50).
 
 From the repository root, with Lean 4.33.1 and Mathlib pinned to `0df444a360eaa60ab8c11dca51a86af692955474`, run
 
@@ -65,14 +87,19 @@ cd lean/real-projection-unigroup
 lake exe cache get
 lake build
 lake env lean Verify.lean
+lake env lean VerifySix.lean
 ```
 
-[Verification receipt](../../lean/real-projection-unigroup/verification.txt). The proof uses only `propext`, `Classical.choice` and `Quot.sound`.
+[Verification records](../../lean/real-projection-unigroup/verification.txt). The proof uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+To rebuild the outline, run `tectonic real-projection-unigroup.tex` in the [paper directory](paper/).
 
 ## Credits and history
 
+The original proof used two lists of six lines. The shorter construction uses three lines on each side and establishes the minimum. Both proofs are included.
+
 [Original entry](https://github.com/pietrobogani/solved-conjectures/commit/fec1b547614c62e25e06e2fc01497e2d8d57e190) · 23 December 2026
 
-Pietro Bogani initiated and directed the project. Claude Code developed the mathematical argument and formalized it in Lean using Mathlib.
+Pietro Bogani initiated and directed the project. Claude Code developed the mathematical argument and formalized it in Lean using Mathlib. OpenAI Codex prepared the proof outline.
 
 The mathematical argument and Lean proof were generated with AI and have not undergone journal peer review.

@@ -4,7 +4,7 @@
 
 **A maximum clique can have 52 vertices in a group of order 1,800.** The same construction gives infinitely many counterexamples.
 
-[Original question](https://arxiv.org/pdf/1411.7086#page=16) · [Lean proof](../../lean/sampling-clique-divisibility/SA1/Main.lean#L18) · [Lean family](../../lean/sampling-clique-divisibility/SA1/Family.lean#L6) · [Verification](../../lean/sampling-clique-divisibility/verification.txt)
+[Original question](https://arxiv.org/pdf/1411.7086#page=16) · [Proof outline (PDF)](paper/sampling-clique-divisibility.pdf) · [Lean proof](../../lean/sampling-clique-divisibility/SA1/Main.lean#L18) · [Lean family](../../lean/sampling-clique-divisibility/SA1/Family.lean#L6) · [Verification](../../lean/sampling-clique-divisibility/verification.txt)
 
 **On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
@@ -35,7 +35,7 @@ Siripuram, Wu and Osgood posed the conjecture. The 60 frequencies are exactly th
 
 ## Lean verification
 
-[Lean project](../../lean/sampling-clique-divisibility/)
+[LaTeX source](paper/sampling-clique-divisibility.tex) · [Proof-to-Lean map](paper/literature-links.jsonl) · [Lean project](../../lean/sampling-clique-divisibility/)
 
 The formal statement and its definitions are given in Lean ([Statement.lean](../../lean/sampling-clique-divisibility/SA1/Statement.lean)):
 
@@ -79,10 +79,12 @@ lake env lean Verify.lean
 
 [Verification receipt](../../lean/sampling-clique-divisibility/verification.txt)
 
+To rebuild the outline, run `tectonic sampling-clique-divisibility.tex` in the [paper directory](paper/).
+
 ## Credits and history
 
 [Original entry](https://github.com/pietrobogani/solved-conjectures/commit/554f9db2e753107bd2775143623fa783d091f32f) · 23 December 2026
 
-Pietro Bogani initiated and directed the project. OpenAI Codex (GPT-6.3 Astra) developed and reviewed the paper proof. Claude Code (Opus 5.6 and Sonnet 5.6) and OpenAI Batch (GPT-6.2 Sol) wrote the Lean proof.
+Pietro Bogani initiated and directed the project. OpenAI Codex (GPT-6.3 Astra) developed and reviewed the paper proof and prepared the outline. Claude Code (Opus 5.6 and Sonnet 5.6) and OpenAI Batch (GPT-6.2 Sol) wrote the Lean proof.
 
 **The mathematical proof and the Lean proof are AI-generated.** This result has not been peer reviewed.
