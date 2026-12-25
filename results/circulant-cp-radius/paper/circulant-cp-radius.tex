@@ -1,0 +1,367 @@
+\documentclass{amsart}
+\usepackage[textwidth=5.55in,textheight=8.65in,centering]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The sharp radius for completely positive circulant matrices},pdfauthor={}}
+\setlength{\footskip}{23pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\repo}{https://github.com/pietrobogani/solved-conjectures/blob/9526dde2854c8aa80f766891c74d3e04f5ecb38f}
+\newcommand{\project}{\repo/lean/circulant-cp-radius}
+\newcommand{\lean}[3]{\href{\project/QI1/#1.lean\#L#2}{\texttt{QI1.#3}}}
+\title[The sharp radius for CP circulants]{The sharp radius for completely\\ positive circulant matrices}
+\date{26 December 2026}
+\thanks{Project initiated and directed by Pietro Bogani. OpenAI Codex developed the argument and wrote this note. Claude Code formalized the proof in Lean using Mathlib. This AI-generated work has not undergone journal peer review.}
+\begin{document}
+\begin{abstract}
+How close must the first row of a doubly nonnegative circulant matrix
+with unit diagonal be to the all-ones vector to ensure complete
+positivity? We give an exact finite formula for the largest Euclidean
+radius in every dimension $d\ge5$, including the boundary.
+We solve linear systems in two stages. First we find the vertices
+of a polytope of nonnegative vectors with prescribed mean and allowed
+Fourier modes. Then we recover supporting hyperplanes from their powers.
+\end{abstract}
+\maketitle
+
+\section{The radius problem}
+
+The all-ones matrix is the Gram matrix of $d$ identical nonnegative
+unit vectors. How far can its first row move while a nonnegative Gram representation is guaranteed?
+
+Write $A_{ij}=a_{j-i}$ with indices modulo $d$, and fix $a_0=1$.
+Assume $A$ is \emph{doubly nonnegative} (DNN), meaning real symmetric,
+positive semidefinite and entrywise nonnegative. It is
+\emph{completely positive} (CP) if $A=BB^\top$ for some entrywise
+nonnegative matrix $B$ with any finite number of columns.
+Gulati, Nechita and Singh \cite[Theorem V.14 and Remark V.15]{GNS}
+showed that CP is guaranteed in a sufficiently small ball and asked
+for its maximum radius $R_d$ as a function of $d$. The distance is
+\[
+  \|a-\one\|_2=\left(\sum_{j=0}^{d-1}(a_j-1)^2\right)^{1/2}.
+\]
+Both members of a pair of opposite lags count. For $d\le4$ every
+DNN matrix is CP \cite[Proposition V.6 and its proof]{GNS}.
+
+A \emph{frequency face} specifies which nonconstant Fourier modes may
+occur in the row. Cyclic averaging lets us study one nonnegative
+column of $B$ at a time. We call a nonzero column rescaled to mean
+one a \emph{factor}. On a fixed face the allowed factors form a
+polytope. Their Fourier powers, divided by the total power including
+the constant term, give the spectral weights of the corresponding rows.
+
+Shmalo \cite[Theorem 1.1]{S} obtained
+\[
+ R_d=\frac{\sqrt{3d/2}}{2+\cos(2\pi/d)}\quad(5\le d\le15),
+ \qquad \lim_{d\to\infty}R_d/\sqrt d=1/3 .
+\]
+He also determined $R_{16}$, where two modes give a smaller radius
+than any single mode. On the face of modes $1$ and $6$, he tested
+a quadratic inequality at factor vertices \cite[Lemma 6.1]{S}.
+He proposed enumerating such vertices on each face \cite[\S9]{S}.
+
+Which inequality should one test? The map to normalized powers is
+nonlinear, yet the convex hull of the origin and the normalized vertex images
+suffices for the radius.
+At a closest contact we recover the inequality from as many independent
+power vectors as there are active modes. This gives a finite rule
+$R_d=\sqrt{d/L_d}$ for $d\ge5$. It visits exponentially many supports
+and leaves aside the search for a simpler formula and the sharp
+asymptotic correction.
+
+\section{Spectral weights and the finite formula}
+
+Fix $d\ge5$. Following Shmalo \cite[Lemma 2.1]{S}, group the nonzero
+frequencies in opposite pairs. Index the modes by
+$K=\{1,\ldots,\lfloor d/2\rfloor\}$ and write $m_i=2$ except that
+$m_i=1$ if $2i=d$. Put $\theta_{ij}=2\pi ij/d$.
+The Fourier characters diagonalize $A$. Its eigenvalues are nonnegative,
+sum to $d$ and agree at opposite frequencies. Denote the sum in mode
+$i$, divided by $d$, by $x_i$. Fourier inversion gives
+\begin{equation}\label{eq:row}
+ a_j=1-t+\sum_{i\in K}x_i\cos\theta_{ij},\qquad
+ t=\sum_{i\in K}x_i .
+\end{equation}
+Conversely $x\ge0$ and $t\le1$ give a positive semidefinite circulant
+with $a_0=1$. If $t\le1/2$, then $a_j\ge1-2t\ge0$ as well.
+The constant and cosines are orthogonal with squared norms $d$ and
+$d/m_i$, respectively. Thus
+\begin{equation}\label{eq:distance}
+ \|a-\one\|_2^2=dQ(x),\qquad
+ Q(x)=t^2+\sum_{i\in K}x_i^2/m_i .
+\end{equation}
+
+\subsection*{From factors to powers}
+We recall the power fractions of \cite[Proposition 2.3]{S}.
+Averaging $uu^\top$ over simultaneous cyclic shifts of its rows
+and columns gives a circulant with first row
+\[
+ r_j(u)=d^{-1}\sum_{\ell=0}^{d-1}u_\ell u_{\ell+j}.
+\]
+If $u\ge0$ this average is CP. Conversely, average each term in a CP
+decomposition of $A$ this way. Their sum is unchanged since $A$ is
+circulant. Dropping zero terms, we obtain a convex combination of
+$r(u)/r_0(u)$ with weights $r_0(u)$ summing to $a_0=1$.
+
+Normalize each nonzero $u\ge0$ to have mean one, which preserves
+$r(u)/r_0(u)$. For a nonempty set $S\subseteq K$ of allowed modes,
+a factor using only these modes and the constant term has the form $u=\one+B_S z$, where $B_S$ has the columns
+$(\cos\theta_{ij})_j$ and $(\sin\theta_{ij})_j$ for $i\in S$,
+omitting the sine when $m_i=1$. Let $z_i$ be the corresponding block
+of $m_i$ coefficients. Put
+\[
+ P_S=\{z:\one+B_S z\ge0\},\qquad e_i(z)=\|z_i\|_2^2/m_i.
+\]
+Orthogonality gives $r_j(u)=1+\sum_{i\in S}e_i(z)\cos\theta_{ij}$.
+Indeed shifting a sine and cosine pair rotates its coefficients through
+angle $\theta_{ij}$ up to sign, and the alternating mode acquires
+the factor $(-1)^j$. Hence the weights of the normalized row are
+\[
+             v(e)=\frac{e}{1+\sum_{i\in S} e_i}.
+\]
+A CP row with weights supported in $S$ can use only factors from
+$P_S$, since nonnegative powers cannot cancel. Thus the CP weights on
+this face are precisely the convex combinations of these $v(e(z))$.
+
+\subsection*{Two selections}
+To test $b\cdot x\le1$ on all CP weights on this face, it suffices to check
+$b\cdot v(e(z))\le1$ for every $z\in P_S$. Clearing the denominator gives
+\begin{equation}\label{eq:shift}
+   b\cdot v(e(z))\le1
+   \quad\Longleftrightarrow\quad
+   (b-\one)\cdot e(z)\le1.
+\end{equation}
+The quadratic form on the right is strictly convex in $z$ when $b_i>1$
+for all $i$. This suggests the following rule for each nonempty $S$.
+
+\smallskip
+\noindent\emph{First selection.}
+Put $n=\sum_{i\in S}m_i$. Choose any $n$ independent rows of $B_S$,
+with index set $I$, and solve $(B_S)_I z=-\one$.
+Keep $e(z)$ if $z\in P_S$. Call the set obtained from all such
+choices $E_S$.
+
+\smallskip
+\noindent\emph{Second selection.}
+Choose $|S|$ linearly independent vectors $e$ in $E_S$ and solve
+$e\cdot w=1$ for these rows. Require $w>0$ coordinatewise and
+$e\cdot w\le1$ for every $e\in E_S$. The vector $y$ below points toward the closest point of the plane
+$b\cdot x=1$ in the metric of \eqref{eq:distance}. Put
+\[
+ b=\one+w,\qquad \lambda=\frac{\sum_{i\in S}m_i b_i}{1+n},
+ \qquad y_i=m_i(b_i-\lambda).
+\]
+If $y>0$ coordinatewise, record
+\[
+ D=b\cdot y=\sum_{i\in S}m_i b_i^2-
+              \frac{(\sum_{i\in S}m_i b_i)^2}{1+n}.
+\]
+
+\begin{theorem}\label{thm:radius}
+For $d\ge5$ the list is nonempty. Let $L_d$ be the largest $D$
+over all supports and both selections. The sharp radius is
+\[
+                       R_d=\sqrt{d/L_d}.
+\]
+Every DNN circulant with first row $a$, $a_0=1$ and
+$\|a-\one\|_2\le R_d$ is CP. For every $s>R_d$ there exists a
+DNN circulant with $a_0=1$ and $\|a-\one\|_2\le s$ that is not CP.
+\end{theorem}
+
+\section{Testing a candidate inequality}
+
+\begin{lemma}\label{lem:vertex}
+Let $w>0$ on $S$. If $w\cdot e\le1$ throughout $E_S$, then
+$w\cdot e(z)\le1$ throughout $P_S$, with equality only if $e(z)\in E_S$.
+\end{lemma}
+
+\begin{proof}
+The polytope $P_S$ is compact. Its samples lie in $[0,d]$ since
+they have mean one, and $B_S$ has full column rank by orthogonality.
+At a vertex the rows corresponding to zero samples must span
+$\mathbb R^n$. Otherwise a small perturbation in either direction
+orthogonal to them keeps all samples nonnegative. Conversely $n$
+independent equalities fix the point uniquely, so it is a vertex.
+Thus the first selection lists exactly the vertex powers.
+The strictly convex function $\sum_i w_i\|z_i\|_2^2/m_i$ can attain
+its maximum only at vertices, proving both assertions.
+\end{proof}
+
+For $d=16$ Shmalo projected the origin onto a supporting line in
+the spectral metric and moved just beyond it
+\cite[\S6, proof of Theorem 1.1(b)]{S}. To make the same calculation
+on any support, write
+$M_S=\one\one^\top+\operatorname{diag}(1/m_i)_{i\in S}$,
+so $Q(x)=x^\top M_S x$ on this support. Since $\sum_i y_i=\lambda$,
+we have $M_S y=b$ and $Q(y)=D$. The closest point of $b\cdot x=1$
+to zero in this metric is $y/D$, by Cauchy--Schwarz in the
+$M_S$ inner product. Indeed, on the hyperplane,
+\[
+  1=(y^\top M_S x)^2\le Q(y)Q(x)=D Q(x),
+\]
+with equality at $x=y/D$. The test $y>0$ ensures that this point is positive on every
+coordinate of $S$.
+
+\begin{lemma}\label{lem:margin}
+The list is nonempty and
+\[
+ L_d\ge \tfrac23(1+2\cos^2(\pi/d))^2>4(d-1)/d.
+\]
+In particular, $x\ge0$ and $Q(x)\le 1/L_d$ imply $t<1/2$.
+\end{lemma}
+
+\begin{proof}
+Take $S=\{1\}$. As in \cite[Proposition 2.4]{S}, write the factor as
+$1+c\cos(2\pi j/d+\phi)$ with $c\ge0$. Some sample is within $\pi/d$
+of the trough in phase, so $c\le\sec(\pi/d)$. Placing the trough
+halfway between consecutive samples attains the bound. The largest
+power $c^2/2$ occurs at a vertex. Selecting it gives
+$w_1=2\cos^2(\pi/d)$, $y_1=2b_1/3>0$ and $D=2b_1^2/3$.
+Consequently this selection alone gives the candidate
+\[
+  \sqrt{d/D}=\frac{\sqrt{3d/2}}{2+\cos(2\pi/d)},
+\]
+the one-mode value in Shmalo's theorem.
+
+For $d\ge6$ the recorded $D$ is at least $25/6>4$. For $d=5$ use
+$\cos(\pi/5)=(1+\sqrt5)/4$ to obtain $D>16/5$.
+Finally $\sum_{i\in K}m_i=d-1$, so Cauchy--Schwarz gives
+$t^2\le(d-1)\sum_i x_i^2/m_i$ and hence
+$t^2\le (d-1)Q(x)/d<1/4$ under the stated bound.
+\end{proof}
+
+\section{Why the list suffices}
+
+We use a finite subset of the power fractions. Put
+\[
+ \mathcal V=\bigcup_{\varnothing\ne S\subseteq K}
+      \{v(e): e\in E_S\},\qquad H=\operatorname{conv}(\{0\}\cup\mathcal V),
+\]
+extending each vector by zeros. By the shift calculation every point
+of $H$ gives a CP row. The advantage of this smaller hull is that we
+can perturb a linear inequality while keeping track of just finitely
+many constraints.
+
+\begin{lemma}\label{lem:hull}
+If $x\ge0$ and $Q(x)\le1/L_d$, then $x\in H$.
+\end{lemma}
+
+\begin{proof}
+Suppose such a point $u$ lies outside $H$. Strict separation gives
+a vector $b$ with $b\cdot g\le1$ for every $g\in\mathcal V$ and
+$b\cdot u>1$. Indeed the maximum on $H$ is nonnegative since $0\in H$,
+so we can divide by a positive number strictly between that maximum
+and the value at $u$.
+
+\smallskip
+\noindent\emph{Choosing the support.}
+For each nonempty $S\subseteq K$ consider pairs $x,b\in\mathbb R^S$
+such that
+\begin{equation}\label{eq:pairs}
+ x\ge0,\quad b\ge0,\quad b\cdot x\ge1,\qquad
+ b\cdot g\le1\quad(g\in\mathcal V,\ \operatorname{supp}g\subseteq S).
+\end{equation}
+Only generators supported in $S$ occur in this test.
+Thus we may replace $u$ by $u/(b\cdot u)$ and then delete from both
+vectors all coordinates where the separating $b$ is nonpositive.
+Every retained generator has unchanged pairing with $b$.
+The product with the scaled $u$ cannot decrease, and $Q$ cannot
+increase. Scaling has already decreased $Q$ strictly, so some pair
+satisfies \eqref{eq:pairs} with $Q(x)<1/L_d$.
+
+Minimize $Q(x)$ over all these pairs and supports. The minimum exists.
+Indeed, each axis contains a positive multiple of its unit vector in
+$\mathcal V$, since a single cosine with small nonzero coefficient is
+feasible and its power attains a positive maximum at a vertex.
+The axis tests bound $b$ above coordinatewise. We can bound $x$ by
+restricting to $Q(x)\le1/L_d$, leaving finitely many compact sets.
+Among minimizers take one with $|S|$ least. Both $x$ and $b$ are
+strictly positive on $S$, since a zero in either allows deletion of
+that coordinate. Also $b\cdot x=1$, by scaling down $x$ if necessary.
+
+\smallskip
+\noindent\emph{Determining the normal.}
+For every $h$ with $b\cdot h=0$, both signs of a sufficiently small
+perturbation $x+\varepsilon h$ are allowed. The linear term
+$2\varepsilon h^\top M_S x$ in $Q(x+\varepsilon h)$ must vanish.
+Thus $M_S x$ is proportional to $b$. Pairing with $x$ gives
+\[
+ b=\frac{M_S x}{Q(x)},\qquad b_i=\frac{t+x_i/m_i}{Q(x)},
+ \qquad t=\sum_{i\in S}x_i .
+\]
+In particular $x$ determines $b$ uniquely. Moreover $0<t<1/2$ by
+Lemma~\ref{lem:margin}, so $Q(x)\le 2t^2<t$. This is where we obtain
+the strict inequalities $b_i>1$ needed for the vertex test.
+
+\smallskip
+\noindent\emph{Recovering the second system.}
+The generators in \eqref{eq:pairs} with $b\cdot g=1$ must span
+$\mathbb R^S$. Otherwise choose a nonzero vector $h$ orthogonal to
+all of them, with sign chosen so that $h\cdot x\ge0$.
+Replacing $b$ by $b+\varepsilon h$ for small $\varepsilon>0$ preserves
+positivity, the tight equalities and, by finiteness, all the strict
+inequalities. The product with $x$ is still at least one.
+This gives a second minimizing normal at the same $x$, contradicting
+uniqueness.
+
+A tight generator $g$ might have been listed on a different set of
+modes. But every zero coordinate of $g$ forces the corresponding
+coefficient block of its factor to vanish. Hence that same factor
+belongs to $P_S$ after omitting zero blocks and inserting any missing
+zeros. With $w=b-\one>0$, the constraints on the generators from
+$E_S$ give $w\cdot e\le1$ on $E_S$. The factor giving $g$ attains
+equality, so Lemma~\ref{lem:vertex} puts its power vector in $E_S$.
+Choosing $|S|$ independent tight generators and clearing their positive
+denominators now gives $|S|$ independent rows of the second system.
+
+Finally $y=M_S^{-1}b=x/Q(x)>0$. Thus the selection passes the last
+test as well, and gives $D=b\cdot y=1/Q(x)>L_d$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:radius}]
+Lemma~\ref{lem:margin} supplies a nonempty list with positive maximum. By
+\eqref{eq:distance}, the closed ball in the theorem gives
+$Q(x)\le 1/L_d$, so Lemma~\ref{lem:hull} proves complete positivity.
+
+Take a selection giving $D=L_d$ and extend $x=y/L_d$ by zeros.
+Then $Q(x)=1/L_d$ and $b\cdot x=1$ on its support $S$.
+By Lemma~\ref{lem:margin} its total mass $t$ is strictly less than
+$1/2$. For any $s>R_d$ choose $\alpha>1$ close enough to one that
+$\alpha t<1/2$ and $\alpha R_d<s$. Formula~\eqref{eq:row} with
+weights $\alpha x$ now gives a DNN circulant at distance
+$\alpha R_d$. But $b\cdot(\alpha x)=\alpha>1$, whereas
+Lemma~\ref{lem:vertex} and \eqref{eq:shift} give $b\cdot x'\le1$
+for every CP weight vector $x'$ supported in $S$.
+\end{proof}
+
+\subsection*{Formal verification}
+The Lean theorem \lean{Main}{10}{solves\_rho} proves
+\lean{Statement}{29}{Solves} for \lean{Formula}{115}{rho},
+the radius $R_d$ above. The statement uses real nonnegative Fourier
+eigenvalues together with entrywise nonnegativity for DNN. It expresses
+CP by sums of cyclic autocorrelations, as in \cite[\S V]{GNS}.
+The shift average above proves the matrix interpretation, with the
+factor $1/d$ absorbed by rescaling each vector by $1/\sqrt d$.
+The \href{\project/QI1/Formula.lean\#L64}{finite selections} use
+classical choice for unique solutions of linear systems.
+The proofs of \lean{Lower}{224}{A\_admissible} and
+\lean{Upper}{96}{U\_sharp} are symbolic. They require no numerical
+enumeration. At revision \texttt{9526dde2854c}, the \href{\repo/results/circulant-cp-radius/README.md}{collection entry}
+links to the project and its
+\href{\project/verification.txt}{verification record}.
+
+\begin{thebibliography}{GNS}
+\bibitem[GNS]{GNS}
+A. Gulati, I. Nechita and S. Singh,
+\emph{Entanglement in cyclic sign invariant quantum states},
+\href{https://doi.org/10.1063/5.0285294}{J. Math. Phys. \textbf{66} (2025), 122202}.
+Numbering follows \href{https://arxiv.org/pdf/2501.04786v2\#page=23}{arXiv:2501.04786v2}.
+\bibitem[S]{S}
+Y. Shmalo,
+\emph{How far the all-ones circulant is from the boundary of the
+completely positive cone}, preprint, 3 December 2026,
+\href{https://zenodo.org/records/24774886}{Zenodo 24774886}.
+\href{https://github.com/yspennstate/circulant-completely-positive-ball/tree/fb4d8ae92d8232f5b6809fe0b5430540ed581944}{Revised text and certificates}.
+\end{thebibliography}
+\end{document}

@@ -4,7 +4,7 @@
 
 **Only the complete bipartite graph K<sub>3,3</sub> attains the upper bound.**
 
-[Original paper](https://arxiv.org/html/2403.17877v4#S5) · [Lean proof](../../lean/identifying-code-equality/src/ICE/Iff.lean#L54) · [Verification](#lean-verification)
+[Original paper](https://arxiv.org/html/2403.17877v4#S5) · [Proof outline (PDF)](paper/identifying-code-equality.pdf) · [Lean proof](../../lean/identifying-code-equality/src/ICE/Iff.lean#L54) · [Verification](#lean-verification)
 
 **On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
@@ -24,11 +24,11 @@ The proof uses a maximum cut to construct identifying codes on the two sides. It
 
 ## Prior work
 
-Chakraborty, Foucaud, Henning and Lehtilä established the original upper bound and identified K<sub>3,3</sub> as an equality example. The classification here rules out every other equality case in this class.
+Chakraborty, Foucaud, Henning and Lehtilä established the original upper bound and identified K<sub>3,3</sub> as an equality example. The classification here rules out every other equality case in this class. The maximum-cut argument uses [Büyükçolak and Yetgin, Lemma 5](https://arxiv.org/abs/2611.39474v1).
 
 ## Lean verification
 
-[Lean project](../../lean/identifying-code-equality/)
+[LaTeX source](paper/identifying-code-equality.tex) · [Proof-to-Lean map](paper/literature-links.jsonl) · [Lean project](../../lean/identifying-code-equality/)
 
 The main declaration is [`IdentifyingCodeEquality.idNumber_eq_two_thirds_iff`](../../lean/identifying-code-equality/src/ICE/Iff.lean#L54). The build prints its axiom dependencies, which are `propext`, `Classical.choice`, and `Quot.sound`.
 
@@ -40,8 +40,12 @@ lake exe cache get
 lake build +ICE.Iff:olean
 ```
 
+To rebuild the outline, run `tectonic identifying-code-equality.tex` in the [paper directory](paper/).
+
 ## Credits and history
 
 [Original entry](https://github.com/pietrobogani/solved-conjectures/commit/2e629b31ba04941f86997dd103437dca2f16fc4a) · 12 December 2026
 
 Pietro Bogani selected the problem, directed the work and reviewed the result for this collection. The paper argument was developed with Claude Code and GPT-6.3 Astra. Claude Code specialists formalized it in Lean, including the final equivalence.
+
+OpenAI Codex prepared the proof outline. The mathematical argument and Lean proof were generated with AI and have not undergone journal peer review.

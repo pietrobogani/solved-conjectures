@@ -17,7 +17,7 @@ The largest clique has size 52, which does not divide 1,800. This disproves Conj
 
 ## Graphs and symmetry
 
-**[Equality in the identifying-code bound for triangle-free cubic graphs](results/identifying-code-equality/)**  ·  [Lean](lean/identifying-code-equality/src/ICE/Iff.lean#L54)<br>
+**[Equality in the identifying-code bound for triangle-free cubic graphs](results/identifying-code-equality/)**  ·  [Lean](lean/identifying-code-equality/src/ICE/Iff.lean#L54) · [Outline](results/identifying-code-equality/paper/identifying-code-equality.pdf)<br>
 Among connected graphs in this class, only K<sub>3,3</sub> attains the 2n/3 bound of Chakraborty, Foucaud, Henning and Lehtilä.
 
 **[Complete classification of quantum symmetry in Johnson graphs](results/johnson-quantum-symmetry/)**  ·  [Lean](lean/johnson-quantum-symmetry/JohnsonQuantum/Main.lean#L36) · [Outline](results/johnson-quantum-symmetry/paper/johnson-quantum-symmetry.pdf)<br>
@@ -28,7 +28,7 @@ Every symmetry comes from a vertex permutation, answering Faross’s Question 6.
 
 ## Operator algebras and quantum information
 
-**[The sharp radius for completely positive circulant matrices](results/circulant-cp-radius/)**  ·  [Lean](lean/circulant-cp-radius/QI1/Main.lean#L10)<br>
+**[The sharp radius for completely positive circulant matrices](results/circulant-cp-radius/)**  ·  [Lean](lean/circulant-cp-radius/QI1/Main.lean#L10) · [Outline](results/circulant-cp-radius/paper/circulant-cp-radius.pdf)<br>
 An exact formula in every dimension from five answers the question of Gulati, Nechita and Singh in Remark V.15.
 
 **[Real projections and Harding–Jager–Smith’s Question 2](results/real-projection-unigroup/)**  ·  [Six lines](lean/real-projection-unigroup/SixRays/Main.lean#L19) · [Minimum](lean/real-projection-unigroup/SixRays/Main.lean#L50) · [Original proof](lean/real-projection-unigroup/HJS/NotQuestion.lean#L523) · [Outline](results/real-projection-unigroup/paper/real-projection-unigroup.pdf)<br>

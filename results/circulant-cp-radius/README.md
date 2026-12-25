@@ -4,7 +4,7 @@
 
 **An exact finite formula for every dimension d ≥ 5.** The formula gives a radius that works even on the boundary. Every larger radius fails.
 
-[Original question](https://arxiv.org/pdf/2501.04786v2#page=23) · [Lean proof](../../lean/circulant-cp-radius/QI1/Main.lean#L10) · [Verification](../../lean/circulant-cp-radius/verification.txt)
+[Original question](https://arxiv.org/pdf/2501.04786v2#page=23) · [Proof outline (PDF)](paper/circulant-cp-radius.pdf) · [Lean proof](../../lean/circulant-cp-radius/QI1/Main.lean#L10) · [Verification](../../lean/circulant-cp-radius/verification.txt)
 
 **On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
@@ -57,7 +57,7 @@ The contribution here is a **specific pair of finite selections and a proof that
 
 ## Lean verification
 
-[Lean project](../../lean/circulant-cp-radius/)
+[LaTeX source](paper/circulant-cp-radius.tex) · [Proof-to-Lean map](paper/literature-links.jsonl) · [Lean project](../../lean/circulant-cp-radius/)
 
 Compare [the hypotheses and the two conclusions](../../lean/circulant-cp-radius/QI1/Statement.lean#L29) with [the theorem](../../lean/circulant-cp-radius/QI1/Main.lean#L10). The formalization uses the nonnegative Fourier and autocorrelation descriptions in [Gulati, Nechita and Singh, §V](https://arxiv.org/pdf/2501.04786v2#page=16). The verified result is a mathematical formula. The Lean definitions are noncomputable.
 
@@ -72,10 +72,12 @@ lake env lean Verify.lean
 
 [Verification receipt](../../lean/circulant-cp-radius/verification.txt). The proof uses only `propext`, `Classical.choice` and `Quot.sound`.
 
+To rebuild the outline, run `tectonic circulant-cp-radius.tex` in the [paper directory](paper/).
+
 ## Credits and history
 
 [Original entry](https://github.com/pietrobogani/solved-conjectures/commit/fec1b547614c62e25e06e2fc01497e2d8d57e190) · 23 December 2026
 
-Pietro Bogani initiated and directed the project. OpenAI Codex developed the mathematical argument. Claude Code formalized and checked it in Lean using Mathlib.
+Pietro Bogani initiated and directed the project. OpenAI Codex developed the mathematical argument and prepared the proof outline. Claude Code formalized and checked it in Lean using Mathlib.
 
 The mathematical argument and Lean proof were generated with AI and have not undergone journal peer review.

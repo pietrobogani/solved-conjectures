@@ -1,0 +1,370 @@
+\documentclass{amsart}
+\usepackage[textwidth=5.5in,textheight=8.5in,centering]{geometry}
+\setlength{\footskip}{23pt}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\id}{\gamma^{\mathrm{ID}}}
+\newcommand{\repo}{https://github.com/pietrobogani/solved-conjectures/blob/9526dde2854c8aa80f766891c74d3e04f5ecb38f}
+\newcommand{\lean}[3]{\href{\repo/lean/identifying-code-equality/src/ICE/#1.lean\#L#2}{\texttt{#3}}}
+\title[Equality in the identifying-code bound]{Equality in the identifying-code bound for triangle-free cubic graphs}
+\date{26 December 2026}
+\thanks{Project curated by Pietro Bogani. Claude Code and GPT-6.3 Astra
+developed the argument. Claude Code formalized it in Lean. OpenAI Codex
+wrote this note. The AI-generated proofs have not undergone journal peer review.}
+\begin{document}
+\begin{abstract}
+For connected triangle-free cubic graphs of order $n$, Chakraborty,
+Foucaud, Henning and Lehtil\"a bounded the identification number by
+$2n/3$. We show that their example $K_{3,3}$ is the only graph
+attaining equality. We construct two codes from opposite sides of a
+maximum cut. When two pairs of open twins together with their neighbors
+form a $K_{3,3}$ missing one edge, an exchange separates the twins
+without increasing either code size.
+\end{abstract}
+\maketitle
+
+\section{The equality question}
+
+How many vertices must we select in order to recognize each vertex
+by the selected vertices in its closed neighborhood?
+Write $N(v)$ for the neighbors of $v$ and $N[v]=N(v)\cup\{v\}$.
+A set $C$ is an \emph{identifying code} if the traces
+$I_C(v)=N[v]\cap C$ are nonempty and pairwise distinct.
+The least size of such a set is the \emph{identification number} $\id(G)$.
+
+Chakraborty, Foucaud, Henning and Lehtil\"a
+\cite[Corollary~15(a)]{CFHL} proved $\id(G)\le 2n/3$ for connected,
+identifiable, triangle-free cubic graphs. Identifiability is automatic
+here. Two vertices with equal closed neighborhoods would be adjacent
+and share another neighbor, forming a triangle.
+The authors observed that $\id(K_{3,3})=4$ and asked whether there
+are other tight examples \cite[\S5, pp.~333--334]{CFHL}.
+Within this triangle-free class the answer is no.
+
+\begin{theorem}\label{thm:main}
+For a finite connected simple triangle-free cubic graph $G$ of order $n>0$,
+\[
+             \id(G)=2n/3 \quad\Longleftrightarrow\quad G\cong K_{3,3}.
+\]
+\end{theorem}
+
+In $K_{3,3}$ two omitted vertices in the same part would have the same
+trace. Thus we need at least two vertices from each part. Selecting
+exactly two from each works. The omitted vertices see the two opposite
+selections, while each selected vertex sees both opposite selections
+and itself. These six traces are distinct.
+
+Henceforth assume $G\not\cong K_{3,3}$. We shall prove
+\begin{equation}\label{eq:strict}
+  \text{there is an identifying code } C \text{ with } 3|C|<2n.
+\end{equation}
+We start with the two sides $A,B$ of a maximum cut and turn them
+into codes $C_A,C_B$. Since
+$|A|+|B|=n$, it suffices to keep the total increase below $n/3$.
+Then the smaller code satisfies \eqref{eq:strict}. A maximum cut gives
+each vertex at least two neighbors across the cut, so both sides
+already dominate. Only separation needs work.
+
+\section{Where a side fails to separate}
+
+Choose $A,B$ to maximize the number of edges crossing between them.
+Call a vertex \emph{free} if all three incident edges cross and
+\emph{matched} otherwise. We use two properties of maximum cuts
+from B\"uy\"uk\c{c}olak and Yetgin \cite[Lemma~5]{BY}.
+
+\begin{lemma}\label{lem:cut}
+The edges internal to the sides form a matching. Every matched vertex
+has a free neighbor across the cut.
+\end{lemma}
+\begin{proof}
+Switching a set of vertices to the other side interchanges internal
+and crossing edges on its boundary. Switching one vertex shows that
+at most one incident edge is internal. If a matched vertex had two
+matched neighbors across the cut, these three would induce a path by
+triangle-freeness. Their boundary would have three internal edges and
+only two crossing edges, so switching them would improve the cut.
+\end{proof}
+
+Write $p(u)$ for the partner of a matched vertex $u$ on its internal
+edge. Let $W$ denote either side and $\bar W$ the other.
+Every trace on $W$ is nonempty. A vertex of $W$ sees just itself or
+itself and its partner. A vertex of $\bar W$ sees at least two
+vertices of $W$ and cannot see both ends of an edge. Thus no trace
+occurs on both sides. Within $W$ precisely the partners collide.
+Within $\bar W$ two vertices collide if they have the same neighbors
+across the cut. They are nonadjacent, since they share a neighbor.
+There are two possibilities.
+\begin{itemize}
+\item They have three common neighbors, so they are \emph{open twins},
+that is, distinct vertices with the same open neighborhood.
+\item They are matched and have two common neighbors across the cut.
+We call them a \emph{square pair}, since the four vertices form a
+$4$-cycle.
+\end{itemize}
+
+Adding a vertex that belongs to exactly one of two closed neighborhoods
+separates the pair permanently under further additions. In particular,
+an internal edge is repaired by adding any opposite neighbor of either
+end, by triangle-freeness. We now arrange for such additions to serve
+several purposes.
+
+\section{Open twins}
+
+Three open twins together with their neighbors would form a whole
+$K_{3,3}$ component by cubicity, contrary to our assumptions.
+Any twin pair lies on one side, since each twin needs at least two
+of the same three neighbors across the cut. All three common neighbors
+lie opposite the twins, for otherwise one would have two internal
+edges. In particular the twins are free.
+
+At most one of their common neighbors is matched. Indeed, switch the
+twins together with two matched common neighbors if they exist. The
+four vertices have two crossing and two internal boundary edges, so
+the new cut is also maximum. The third common neighbor now has two
+internal edges, contradicting Lemma~\ref{lem:cut}.
+
+A twin pair and its three neighbors form a \emph{single block} unless
+two of these neighbors are themselves twins. In that case include
+their third neighbor as well, forming a \emph{double block}. With
+the two sides labelled
+\[
+       \{x,a,b\}\subseteq W,\qquad \{y,c,e\}\subseteq\bar W,
+\]
+the twin pairs are $a,b$ and $c,e$, and all edges between the triples
+are present except $xy$. That edge would complete a $K_{3,3}$
+component. Only $x$ and $y$ have neighbors outside the block.
+
+These blocks are disjoint, counting a double block just once.
+Indeed, two distinct twin pairs are disjoint and cannot have a common
+neighbor, which would need degree at least four. If a neighbor of
+a twin pair is itself a twin, its mate must also neighbor that pair.
+This accounts for exactly the overlap incorporated in a double block.
+
+For a single block add one twin to the code starting on the opposite
+side. This separates the twins and repairs any internal edge incident
+with one of their common neighbors. For a double block do the same
+for each pair, adding $c$ to the set starting on $W$ and $a$ to
+the one starting on $\bar W$. Each addition can be offset by a
+deletion once all other repairs are complete.
+
+\begin{lemma}\label{lem:swap}
+Suppose an identifying code contains $x,a,b,c$ in a double block
+labelled as above. Deleting $b$ leaves an identifying code.
+\end{lemma}
+
+\begin{proof}
+After deleting $b$, restrict the traces to $\{x,a,c\}$.
+For $x,a,b,y,c,e$ respectively we obtain
+\[
+  \{x,c\},\quad\{a,c\},\quad\{c\},\quad\{a\},\quad
+  \{x,a,c\},\quad\{x,a\}.
+\]
+Thus the six vertices are distinguished regardless of the membership
+of $y$ and $e$. Each sees $a$ or $c$, and no vertex outside the block sees
+either. Outside traces are unchanged since $b$ has no outside neighbor.
+\end{proof}
+
+For the opposite side interchange $x\leftrightarrow y$,
+$a\leftrightarrow c$ and $b\leftrightarrow e$ in the lemma.
+In particular the two deletions are $b$ and $e$, one from each code.
+
+\section{Square pairs}
+
+Let $u,v$ be a square pair in $W$ with common neighbors $a,b$ across
+the cut. Call these four vertices a \emph{square}. We need to know
+which vertices can be shared by these configurations.
+
+\begin{lemma}\label{lem:squares}
+The vertices $a,b$ are free. The squares are mutually disjoint and
+avoid every twin block. The third neighbor of each of $a,b$ is free
+and belongs to no square.
+\end{lemma}
+
+\begin{proof}
+If $a$ were matched, its two neighbors across the cut would both be
+matched, contrary to Lemma~\ref{lem:cut}. The same holds for $b$.
+Switching the square preserves maximality, since the two internal
+edges at $u,v$ and the two crossing edges at $a,b$ form its boundary.
+
+Let $t$ be the third neighbor of $a$. If $t$ were matched, its
+partner could be neither $u$ nor $v$ by triangle-freeness.
+After the switch $t$ would have two internal edges, one to its
+partner and one to $a$. Thus $t$ is free, and similarly for the
+third neighbor of $b$.
+
+In particular no third matched vertex can have the same two crossing
+neighbors as $u,v$. Each free vertex of the square has exactly two
+matched neighbors, which determine the pair. This proves disjointness
+of the squares. A free vertex of a twin block has at most one matched
+neighbor, whether it is a twin or a common neighbor. A matched
+vertex of a block has the two twins as its crossing neighbors, so
+a square pair containing it would give them two matched common
+neighbors. This excludes all overlap with blocks.
+
+Finally, if $t$ belonged to a second square, its other two neighbors
+would be the matched pair of that square. Switching the first square
+makes $t$ matched to $a$, while those two neighbors remain matched
+across the cut from $t$. Indeed their partners cannot be $a,b$,
+which were free on their side before the switch.
+This contradicts Lemma~\ref{lem:cut} in the new maximum cut.
+\end{proof}
+
+A square pair $u,v$ creates two kinds of work.
+Adding $a$ to the set starting on $W$ repairs \emph{both} internal
+edges $up(u)$ and $vp(v)$. To separate $u,v$ in the set starting
+on $\bar W$, we may add $u,v,p(u)$ or $p(v)$, choosing just one.
+Each partner sees only its own endpoint of the pair, since the
+internal edges form a matching. Thus if $p(u)$ belongs to a second
+square pair, adding $u$ separates both pairs in the same set.
+
+Let $q$ count the square pairs and $t$ the internal edges with
+exactly one endpoint in such a pair. We have $4q$ square vertices
+and $t$ distinct outside endpoints, since internal edges form a matching.
+Our overall allowance is one addition per three vertices, so we aim
+to pay for these repairs from those $4q+t$ vertices alone.
+
+\begin{lemma}\label{lem:pairs}
+We can separate all these
+pairs and repair all internal edges touching them with at most
+$(4q+t)/3$ additions in total to the two sides. No addition here
+is an open twin.
+\end{lemma}
+
+\begin{proof}
+We prove the bound for any subfamily of pairs, counting $q,t$
+relative to it. An internal edge touching the subfamily is
+\emph{terminal} if counted by $t$, and a \emph{link} otherwise.
+A link joins two different pairs on the same side.
+We induct on $q$, starting with the empty family.
+
+If a pair has two terminal edges, use the two additions just
+described and remove that pair. The quantity $4q+t$ drops by six,
+as required. Otherwise choose a link $up(u)$ between pairs $P,Q$,
+with $u\in P$. Add $u$ on the opposite side to separate both pairs
+and remove $P,Q$ from the family. We need only repair edges no
+longer touching the smaller family, since induction covers the rest.
+
+If the same pairs have a second link, one common crossing neighbor
+of $P$, added on the side of $P$, repairs both links. Here $4q+t$
+drops by eight for two additions. Otherwise let $j$ be the number
+of terminal edges among the two other edges at $P,Q$. Each of the
+other $2-j$ edges becomes terminal in the smaller family, so $4q+t$
+drops by
+\[
+                        8+j-(2-j)=6+2j.
+\]
+Use one common crossing neighbor of the pair with a terminal edge
+(either pair if $j=0$). This repairs the link and any terminal edge
+at that pair. Only for $j=2$ do we need a common crossing neighbor
+of the other pair as well. The total is two additions for $j=0,1$
+and three for $j=2$, costing at most $6+2j$ when multiplied by three.
+All choices are square vertices, hence outside the twin blocks.
+\end{proof}
+
+\section{The remaining edges and the count}
+
+It remains to repair the internal edges meeting neither a square pair
+nor a common neighbor of open twins. For each such edge in $W$,
+take as candidates all free vertices across the cut adjacent to
+either end. Each end contributes at least one by Lemma~\ref{lem:cut},
+and no vertex serves both ends. We can save additions when candidate
+sets overlap.
+
+\begin{lemma}\label{lem:hit}
+For a finite indexed family of $m$ subsets of a finite set $U$,
+each of size at least two, some $R\subseteq U$ meets every member
+and satisfies $6|R|\le 4m+|U|$.
+\end{lemma}
+\begin{proof}
+If the sets are pairwise disjoint, take one element from each and
+use $2m\le |U|$. Otherwise pick an element in at least two sets
+and apply induction to the sets missing it, with the same $U$.
+The extra element costs six and the decrease in $4m$ is at least eight.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Apply Lemma~\ref{lem:hit} on each side with the union of its candidate
+sets as ground set. Write $U$ for the union of both ground sets,
+which lie on opposite sides, and $m$ for the total number of remaining
+edges. These repairs use at most $(4m+|U|)/6$ additions.
+No vertex in $U$ is a twin, since every neighbor of a twin is
+excluded as an endpoint of a remaining edge. Nor can it belong to
+a square, since the only matched neighbors of a free square vertex
+are its pair.
+
+Every initial collision has now been separated, so both enlarged
+sets are codes. Apply Lemma~\ref{lem:swap} successively in the disjoint
+double blocks, cancelling one addition per side in each block.
+This gives the promised codes $C_A,C_B$. If $s$ counts single
+blocks, the net increase satisfies
+\[
+  6\bigl(|C_A|+|C_B|-n\bigr)
+    \le 6s+8q+2t+4m+|U|.
+\]
+To see why the right side is strictly less than $2n$, distribute
+its units among vertices as follows.
+\begin{itemize}
+\item For each single block give two units to each twin and one
+to each of two free common neighbors.
+\item Give two to each of the four vertices of every square and
+two to the endpoint outside the pairs of each terminal edge.
+\item Give two to each endpoint of a remaining edge and one to
+each vertex of $U$.
+\end{itemize}
+No vertex receives more than two. Indeed, the terminal endpoints
+and remaining endpoints are distinct matched vertices outside the
+squares, by the matching property. The only overlap occurs when a
+free common neighbor chosen in a single block belongs to $U$.
+
+Suppose every vertex receives two units. If there is a square, take
+the third neighbor of one of its free vertices. By
+Lemma~\ref{lem:squares} this neighbor is free and outside all squares.
+It cannot be a twin, since then the square would meet a twin block.
+Thus to receive two units it must be a common neighbor in a single
+block and belong to $U$. But its neighbors are two free twins and
+the free square vertex, leaving no matched neighbor. This is impossible.
+
+Hence there are no squares and no terminal edges. A single block
+cannot have a matched common neighbor now. Its internal edge is
+excluded from the remaining edges by definition, so that neighbor
+would receive nothing. Yet if all three common neighbors are free, the one skipped
+in the first allocation receives at most one. Thus there are no
+single blocks either. Every free vertex now receives at most one,
+and at least one exists by nonemptiness and Lemma~\ref{lem:cut}.
+This final contradiction gives
+$6(|C_A|+|C_B|-n)<2n$, so $\min(|C_A|,|C_B|)<2n/3$ as required.
+\end{proof}
+
+\subsection*{Formal verification}
+{\small\raggedright
+The Lean declarations lie in the namespace \texttt{IdentifyingCodeEquality}.
+In \lean{Iff}{54}{idNumber\_eq\_two\_thirds\_iff}, equality means
+that a minimum code size $k$ exists with $3k=2n$.
+Statement \eqref{eq:strict} is
+\lean{Main}{25}{exists\_small\_identifying\_code}.
+For $K_{3,3}$, Lean checks the four chosen vertices and the lower
+bound over all subsets of the six vertices by \texttt{decide}
+in \lean{Lib}{1056}{K33\_exists\_code\_card\_four} and
+\lean{Lib}{1062}{K33\_code\_card\_ge\_four}, then transports codes
+along a graph isomorphism.
+
+The \href{\repo/results/identifying-code-equality/README.md}{replay instructions}
+are in \texttt{results/identifying-code-equality} at
+\href{\repo/results/identifying-code-equality/README.md}{\texttt{github.com/pietrobogani/solved-conjectures}}
+(commit \texttt{9526dde2854c}).\par}
+
+\begin{thebibliography}{9}
+\bibitem{BY}
+Y. B\"uy\"uk\c{c}olak and F. Yetgin,
+\emph{$K_{1,2}$-isolation in triangle-free cubic graphs},
+\href{https://arxiv.org/abs/2611.39474v1}{arXiv:2611.39474v1} (2026).
+\bibitem{CFHL}
+D. Chakraborty, F. Foucaud, M. A. Henning and T. Lehtil\"a,
+\emph{Identifying codes in triangle-free graphs of bounded maximum degree},
+\href{https://doi.org/10.1002/jgt.70025}{J. Graph Theory \textbf{112}
+(2026), 306--336}. See also
+\href{https://arxiv.org/abs/2403.17877v4}{arXiv:2403.17877v4}, \S5.
+\end{thebibliography}
+\end{document}
