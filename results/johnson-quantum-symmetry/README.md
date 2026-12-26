@@ -18,9 +18,9 @@ Simon Schmidt asks about J(6, 3) and the general family for k ≥ 3 [after Table
 
 ## Answer
 
-**Classification for 1 ≤ k ≤ n − 1**
+**Quantum symmetry for 1 ≤ k ≤ n − 1**
 
-| Parameters | Graph | Quantum symmetry |
+| Parameters | Graph | Result |
 | --- | --- | --- |
 | n ≥ 4 and either k = 1 or k = n − 1 | Complete graph on n vertices | Yes |
 | n = 4 and k = 2 | Octahedron, with six vertices | Yes |
@@ -56,6 +56,8 @@ The proof checks the eigenvalue condition for Kneser graphs K(n, r) with n > 2r 
 [LaTeX source](paper/johnson-quantum-symmetry.tex) · [Proof-to-Lean map](paper/literature-links.jsonl) · [Lean project](../../lean/johnson-quantum-symmetry/)
 
 The [reviewed statement](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Statement.lean) fixes the classification. The excerpt below omits the symmetry and looplessness proofs in the graph definition.
+
+**Source note.** The [comment in Statement.lean](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Statement.lean#L11) points to §4.3, where Schmidt [settles k = 2 for n ≥ 5](https://arxiv.org/pdf/1906.06537#page=21). He asks about J(6, 3) and the general case k ≥ 3 [after Table 2 on p. 5](https://arxiv.org/pdf/1906.06537#page=5).
 
 <details>
 <summary>Read the Lean statement</summary>
