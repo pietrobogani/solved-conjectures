@@ -4,17 +4,17 @@
 
 **An exact finite formula for every dimension d ≥ 5.** The formula gives a radius that works even on the boundary. Every larger radius fails.
 
-[Original question](https://arxiv.org/pdf/2501.04786v2#page=23) · [Proof outline (PDF)](paper/circulant-cp-radius.pdf) · [Lean proof](../../lean/circulant-cp-radius/QI1/Main.lean#L10) · [Verification](../../lean/circulant-cp-radius/verification.txt)
+[Remark V.15](https://arxiv.org/pdf/2501.04786v2#page=24) · [Proof outline (PDF)](paper/circulant-cp-radius.pdf) · [Lean proof](../../lean/circulant-cp-radius/QI1/Main.lean#L10) · [Verification](../../lean/circulant-cp-radius/verification.txt)
 
 **On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
 ## Question
 
-Aabhas Gulati, Ion Nechita and Satvik Singh proved that a small enough ball around the all-ones vector has the property below. They asked how large it can be as a function of dimension. See [*Entanglement in cyclic sign invariant quantum states*, J. Math. Phys. 66, 122202 (2025)](https://doi.org/10.1063/5.0285294), specifically [Theorem V.14 and Remark V.15, pp. 23–24 of arXiv v2](https://arxiv.org/pdf/2501.04786v2#page=23).
+Aabhas Gulati, Ion Nechita and Satvik Singh proved that a small enough ball around the all-ones vector has the property below. They asked how large it can be as a function of dimension. See [*Entanglement in cyclic sign invariant quantum states*, J. Math. Phys. 66, 122202 (2025)](https://doi.org/10.1063/5.0285294), specifically [Theorem V.14, p. 23](https://arxiv.org/pdf/2501.04786v2#page=23) and [Remark V.15, p. 24 of arXiv v2](https://arxiv.org/pdf/2501.04786v2#page=24).
 
-Take a real circulant matrix with first row a = (1, a<sub>1</sub>, …, a<sub>d−1</sub>). Each row is a cyclic shift of the previous row. Suppose the matrix is **doubly nonnegative** (positive semidefinite and entrywise nonnegative). How close must <i>a</i> be to <b>1</b> to guarantee that the matrix is **completely positive**, meaning it can be written as BB<sup>T</sup> with <i>B</i> entrywise nonnegative?
+Take a real circulant matrix with first row a = (1, a<sub>1</sub>, …, a<sub>d−1</sub>). Each row is a cyclic shift of the previous row. Suppose the matrix is **doubly nonnegative** (positive semidefinite and entrywise nonnegative). How close must <i>a</i> be to <b>1</b> to guarantee that the matrix is **completely positive**, meaning it can be written as XX<sup>T</sup> with <i>X</i> entrywise nonnegative?
 
-The distance here is the Euclidean distance of the entire first row. The center, the fixed diagonal and the restriction to doubly nonnegative circulants all matter. In the quantum setting of the paper, the guarantee certifies separability for the corresponding cyclic mixtures of Dicke states.
+We write <b>1</b> for the authors’ |e⟩. Following Theorem V.14, we use Euclidean distance on the entire first row, counting both entries of each pair of opposite lags. The remark itself does not repeat the norm. The center, the fixed diagonal and the restriction to doubly nonnegative circulants all matter. In the quantum setting of the paper, the guarantee certifies separability for the corresponding cyclic mixtures of Dicke states.
 
 ## Answer
 
@@ -26,9 +26,13 @@ If ‖a − <b>1</b>‖<sub>2</sub> ≤ R<sub>d</sub>, the matrix is completely 
 
 ## Proof idea
 
+Fix the set of frequencies a factor can use. The normalized nonnegative factors then form a polytope. The first selection lists its vertices and their powers. The second reconstructs supporting inequalities from the powers where equality holds. The key step is proving that these lists include an inequality that determines the sharp radius.
+
+For example, the single frequency S = {1} gives the candidate √(3d/2) / (2 + cos(2π/d)) in [Lemma 3.2 of the outline](paper/circulant-cp-radius.pdf#page=3). Other supports can yield a smaller radius.
+
 ### The finite formula
 
-The [Lean definitions](../../lean/circulant-cp-radius/QI1/Formula.lean) use classical choice to specify unique solutions of linear systems. The following three steps describe the same finite rule.
+The three steps below specify a finite rule, although the number of supports can grow exponentially.
 
 **1. List the possible factor vertices.** Take each nonempty subset <i>S</i> of the frequencies 1, …, ⌊d/2⌋. Give each frequency multiplicity m<sub>i</sub> = 2, except m<sub>i</sub> = 1 when 2i = d. Write n = ∑<sub>i ∈ S</sub> m<sub>i</sub>. Form the d × n matrix <i>B</i> whose columns for <i>i</i> are cos(2πij/d) and sin(2πij/d) for j = 0, …, d − 1, omitting the sine when m<sub>i</sub> = 1. For each invertible selection of <i>n</i> rows <i>I</i>, solve B<sub>I</sub> z = −<b>1</b>. Keep the solutions with <b>1</b> + Bz ≥ 0. For each, put e<sub>i</sub> = ‖z<sub>i</sub>‖²/m<sub>i</sub>, where z<sub>i</sub> is the block of coefficients for frequency <i>i</i>. Call the resulting list of power vectors E<sub>S</sub>.
 
@@ -59,7 +63,7 @@ The contribution here is a **specific pair of finite selections and a proof that
 
 [LaTeX source](paper/circulant-cp-radius.tex) · [Proof-to-Lean map](paper/literature-links.jsonl) · [Lean project](../../lean/circulant-cp-radius/)
 
-Compare [the hypotheses and the two conclusions](../../lean/circulant-cp-radius/QI1/Statement.lean#L29) with [the theorem](../../lean/circulant-cp-radius/QI1/Main.lean#L10). The formalization uses the nonnegative Fourier and autocorrelation descriptions in [Gulati, Nechita and Singh, §V](https://arxiv.org/pdf/2501.04786v2#page=16). The verified result is a mathematical formula. The Lean definitions are noncomputable.
+Compare [the hypotheses and the two conclusions](../../lean/circulant-cp-radius/QI1/Statement.lean#L29) with [the theorem](../../lean/circulant-cp-radius/QI1/Main.lean#L10). The formalization uses the nonnegative Fourier and autocorrelation descriptions in [Gulati, Nechita and Singh, §V](https://arxiv.org/pdf/2501.04786v2#page=16). The verified result is a mathematical formula. The [noncomputable Lean definitions](../../lean/circulant-cp-radius/QI1/Formula.lean) use classical choice to specify unique solutions of linear systems. Fourier diagonalization tests positive semidefiniteness. Averaging a nonnegative factorization over cyclic shifts expresses its first row as a sum of autocorrelations.
 
 From the repository root, with Lean 4.33.1 and Mathlib pinned to `0df444a360eaa60ab8c11dca51a86af692955474`, run
 

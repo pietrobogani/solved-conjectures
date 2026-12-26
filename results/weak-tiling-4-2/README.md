@@ -4,23 +4,27 @@
 
 **Sixty separated unit intervals weakly tile their complement but cannot tile the line.**
 
-[Original question](https://arxiv.org/html/2506.23631v2#S4.SS2) · [Paper (PDF)](paper/weak-tiling.pdf) · [Lean proof](../../lean/weak-tiling-4-2/WeakTiling.problem_4_2.lean#L1011) · [Verification](https://lefttosolve.com/p/WeakTiling.problem_4_2)
+[Problem 4.2](https://arxiv.org/html/2506.23631v2#S4.SS2) · [Paper (PDF)](paper/weak-tiling.pdf) · [Lean proof](../../lean/weak-tiling-4-2/WeakTiling.problem_4_2.lean#L1011) · [Verification](https://lefttosolve.com/p/WeakTiling.problem_4_2)
 
 **On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
 ## Question
 
-If a finite union of at least three intervals weakly tiles its complement, must it also tile properly?
+If a finite union of at least three intervals weakly tiles its complement, must it also tile properly? Theorem 3.11 of *Geometric implications of weak tiling* settles the case of two disjoint intervals.
 
-Mihail N. Kolountzakis, Nir Lev and Máté Matolcsi posed this as Problem 4.2. [Original question, §4.2](https://arxiv.org/html/2506.23631v2#S4.SS2) · [Journal publication](https://doi.org/10.1007/s10476-025-00121-5)
+Mihail N. Kolountzakis, Nir Lev and Máté Matolcsi posed this as [Problem 4.2, v2, §4.2](https://arxiv.org/html/2506.23631v2#S4.SS2) · [Journal publication](https://doi.org/10.1007/s10476-025-00121-5)
+
+For the union Ω, weak tiling means that a positive locally finite measure ν on translations covers the complement of Ω with weight one and Ω with weight zero, almost everywhere. In a proper tiling ν counts translation centres. Adding a copy of Ω at zero then tiles the line. Conversely, translate one tile of a line tiling to zero and remove it.
 
 ## Answer
 
-**No.** The counterexample consists of 60 strictly separated open intervals of length one. A positive, locally finite measure on the translation parameters covers their complement with total weight one almost everywhere. No set of real translation parameters gives an ordinary tiling, even up to a set of measure zero.
+**No.** The counterexample consists of 60 strictly separated open intervals of length one. A positive, locally finite measure on the translation parameters covers their complement with total weight one almost everywhere. No set of real translation parameters gives an ordinary tiling, even up to a set of measure zero. This example neither establishes a minimum number of intervals nor resolves the spectral-to-tiling implication mentioned after Problem 4.2.
 
 ## Proof idea
 
-Two 30-point subsets of the integers admit the same periodic fractional covering. Placing one on the even sites and the other on the odd sites gives a 60-point set with an explicit fractional covering. Its polynomial has no factor of order a positive power of three among the cyclotomic polynomials. Since three divides 60, this rules out every possible period of an ordinary translational tiling of the integers. Doubling each site and replacing it by a unit interval gives the real example. Sampling a hypothetical real tiling at a common offset in each unit cell would recover the impossible integer tiling.
+1. **Build the cover.** Two 30-point sets share a periodic fractional cover. Interleaving them on even and odd sites gives the [cyclic set C](../cyclic-pd-tiling/). Replace each c in C by the interval (2c, 2c + 1) and give shifts 2j and 2j + 1 the original weight at j for every integer j. Both parities of unit cells now have weight one. Removing the unit mass at zero covers the complement.
+2. **Exclude every integer period.** The mask polynomial of C has no cyclotomic factor of order a positive power of three. Since three divides 60, the necessary condition below excludes an integer tiling of any period.
+3. **Return to the line.** A supposed tiling by real translates can be sampled at one common offset in each unit cell. Avoiding the countably many exceptional null sets gives an integer tiling by the doubled sites. Restricting to even integers and dividing by two would tile the integers by C.
 
 ## Prior work
 
@@ -56,7 +60,7 @@ bash tools/oma.sh check WeakTiling.problem_4_2
 
 </details>
 
-Left to Solve merged the refutation on 6 December 2026 and credited it to @pietrobogani. On 7 December its independent statement review was pending. [Merged submission](https://github.com/lefttosolve2/open-math-agents/pull/209630) · [Live result and review status](https://lefttosolve.com/p/WeakTiling.problem_4_2)
+Left to Solve merged the refutation on 6 December 2026 and credited it to @pietrobogani. On 7 December its independent statement review was pending. As of 26 December 2026, Left to Solve reports that reviewers confirmed the formal statement matches the problem. That review concerns the statement. The paper remains unrefereed. [Merged submission](https://github.com/lefttosolve2/open-math-agents/pull/209630) · [Live result and review status](https://lefttosolve.com/p/WeakTiling.problem_4_2)
 
 ## Credits and history
 

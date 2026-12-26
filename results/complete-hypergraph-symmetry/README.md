@@ -4,7 +4,7 @@
 
 **Every symmetry comes from an ordinary permutation of the vertices.** The quantum automorphism group is the symmetric group S<sub>V</sub> for every finite vertex set V.
 
-[Original question](https://www.cambridge.org/core/journals/canadian-mathematical-communications/article/quantum-automorphism-groups-of-hypergraphs/449522C093620D1D7046B6CC81EC6CC6) · [Proof outline (PDF)](paper/complete-hypergraph-symmetry.pdf) · [Lean proof](../../lean/complete-hypergraph-symmetry/Faross/Main.lean#L21) · [Verification](../../lean/complete-hypergraph-symmetry/verification.txt)
+[Question 6.1](https://www.cambridge.org/core/journals/canadian-mathematical-communications/article/quantum-automorphism-groups-of-hypergraphs/449522C093620D1D7046B6CC81EC6CC6#question1) · [Proof outline (PDF)](paper/complete-hypergraph-symmetry.pdf) · [Lean proof](../../lean/complete-hypergraph-symmetry/Faross/Main.lean#L21) · [Verification](../../lean/complete-hypergraph-symmetry/verification.txt)
 
 **On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
@@ -12,7 +12,7 @@
 
 A directed edge usually joins one vertex to another. Here an edge can go from **any subset of vertices to any other subset**, including the empty set and the source itself. The complete directed hypergraph has exactly one edge (X, Y) for every ordered pair of subsets of V.
 
-Nicolas Faross asked which quantum symmetries this structure admits in [*Quantum automorphism groups of hypergraphs*, Canadian Mathematical Communications, Question 6.1 (2026)](https://www.cambridge.org/core/journals/canadian-mathematical-communications/article/quantum-automorphism-groups-of-hypergraphs/449522C093620D1D7046B6CC81EC6CC6). The same question appears as [Question 6.2 in arXiv v2](https://arxiv.org/pdf/2405.09894v2#page=46) and [Question 9.1.2 in his dissertation](https://publikationen.sulb.uni-saarland.de/bitstream/20.500.11880/40196/1/dissertation.pdf#page=119).
+Nicolas Faross asked which quantum symmetries this structure admits in [*Quantum automorphism groups of hypergraphs*, Canadian Mathematical Communications, Question 6.1 (2026)](https://www.cambridge.org/core/journals/canadian-mathematical-communications/article/quantum-automorphism-groups-of-hypergraphs/449522C093620D1D7046B6CC81EC6CC6#question1). The same question appears as [Question 6.2 in arXiv v2](https://arxiv.org/pdf/2405.09894v2#page=46) and [Question 9.1.2 in his dissertation](https://publikationen.sulb.uni-saarland.de/bitstream/20.500.11880/40196/1/dissertation.pdf#page=119).
 
 ## Answer
 
@@ -22,11 +22,11 @@ The same argument gives a general result. If no two edges have the same ordered 
 
 ## Proof idea
 
-A magic unitary is a square matrix of projections in a unital C∗-algebra whose rows and columns each sum to the identity. Faross uses two such matrices, u for vertices and v for edges. The incidence matrices A<sub>s</sub> and A<sub>r</sub> record membership in the source and range of each edge. The defining equations are
+A magic unitary is a square matrix of projections in a unital C∗-algebra whose rows and columns each sum to the identity. Write u and v for the vertex and edge matrices u<sub>V</sub> and u<sub>E</sub> of Faross’s Definition 3.4. The incidence matrices A<sub>s</sub> and A<sub>r</sub> record membership in the source and range of each edge. The defining equations are
 
 > A<sub>s</sub> v = u A<sub>s</sub> &nbsp; and &nbsp; A<sub>r</sub> v = u A<sub>r</sub>.
 
-1. **Use a single edge to compare any two vertex entries.** Choose x and y and take the edge f = ({x}, {y}). By the source equation, u<sub>ix</sub> is the sum of v<sub>gf</sub> over edges g whose source contains i. By the range equation, u<sub>jy</sub> is the sum over edges g whose range contains j. Both sums use the *same column* f. Entries in one column are pairwise orthogonal projections, so the two sums commute. This works for every i, j, x and y.
+1. **Use a single edge to compare any two vertex entries.** Choose x and y and take the edge f = ({x}, {y}). By the source equation, u<sub>ix</sub> is the sum of v<sub>gf</sub> over edges g whose source contains i. By the range equation, u<sub>jy</sub> is the sum over edges g whose range contains j. Both sums use the *same column* f. Entries in one column are pairwise orthogonal projections, so the two sums commute. This works for every i, j, x and y. This is the same-column argument of [Faross, Lemma 4.2](https://doi.org/10.4153/S2976859426100046), applied to the singleton edge.
 2. **Recover the edge action.** For a fixed column f, each vertex gives two membership tests, one for the source and one for the range. Each test is known from u. Multiply the tests that match an edge g and the complements of those that do not. This selects exactly v<sub>gf</sub>, since no other edge has the same source and range. Thus all generators commute.
 3. **Identify the group.** Every permutation of the vertices sends (X, Y) to the pair of their images. This gives all the classical symmetries. The [universal property](../../lean/complete-hypergraph-symmetry/Faross/Complete.lean) identifies the algebra with functions on the symmetric group, and the proof checks that the comultiplication agrees with its group law.
 4. **Compare with the quantum permutation group.** Magic unitaries of size at most three have commuting entries. From size four on, two noncommuting projections give a counterexample for the unrestricted quantum permutation group.
