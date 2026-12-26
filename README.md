@@ -41,4 +41,6 @@ An eight-question game and a 99-vertex graph disprove equality of the two synchr
 
 **Lean** checks the formal statements. Each result page explains how those statements answer the published question. The papers and shorter outlines are reading aids. The entries give the review status, credits and any limits on claims of originality.
 
+**Credits and corrections.** I’ve done my best to credit the people whose work contributed to these results. If I’ve missed a contribution or credited it incorrectly, please [open an issue](https://github.com/pietrobogani/solved-conjectures/issues/new) with a link to the entry and the relevant source. I’ll review it and correct the attribution.
+
 The two rings above mark the even and odd positions of the [60-point counterexample](results/cyclic-pd-tiling/) on a circle of 1,800 positions. The connecting lines are decorative.

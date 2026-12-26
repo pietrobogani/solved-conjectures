@@ -1,26 +1,24 @@
 \documentclass{amsart}
 \usepackage{amsmath,amssymb}
-\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\usepackage[hidelinks]{hyperref}
 \newcommand{\leanref}[2]{%
   \href{https://github.com/pietrobogani/solved-conjectures/blob/f96d7c6719f856284ad7bd7c1bd72df1f64bcf31/lean/weak-tiling-4-2/WeakTiling.problem_4_2.lean\##1}{#2}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \title[Weak tiling by sixty intervals]{Sixty unit intervals that weakly tile their complement but do not tile the line}
-\author{Project curated by Pietro Bogani}
-\date{First version, 7 December 2026. Revised exposition, 8 December 2026.}
+\date{First version, 7 December 2026. Revised exposition, 8 December 2026}
+\thanks{Retypeset for Solved Conjectures. Pietro Bogani initiated and curated the project and published the result. OpenAI Codex (GPT-6.2 Astra) found the counterexample and generated the mathematical proof, the Lean proof and this note. This AI-generated work has had no journal peer review. A fuller paper will follow.}
 \begin{document}
 \begin{abstract}
 We answer Problem 4.2 of Kolountzakis, Lev and Matolcsi in the negative. Our example consists of sixty separated open unit intervals that weakly tile their complement and fail to tile properly.
 \end{abstract}
 \maketitle
 
-\noindent\textbf{The paper, mathematical proof, and Lean proof are AI-generated.}
-Pietro Bogani initiated the project and published the result. Codex (GPT-6.2 Astra) found the counterexample, developed the proof, and wrote this manuscript and its Lean formalization, drawing on the sources credited below.
-
-\smallskip\noindent\textbf{First version.} This unrefereed note will be followed by a revised paper with a fuller explanation of the construction. The proof links open the corresponding Lean source at a fixed revision.
-
 \section{Introduction}\label{sec:question}
-Nir Lev and Máté Matolcsi introduced weak tiling of the complement in their work on convex domains \cite{LM}. Mihail N. Kolountzakis, Nir Lev and Máté Matolcsi subsequently posed the following question \cite[Problem 4.2]{KLM}.
+Nir Lev and Máté Matolcsi introduced weak tiling of the complement in their work on convex domains \cite{LM}.
+For a bounded measurable set $\Omega\subset\mathbb R$, this means that some nonnegative locally finite measure $\nu$ satisfies $\mathbf 1_\Omega * \nu=\mathbf 1_{\mathbb R\setminus\Omega}$ almost everywhere. In a proper tiling of the complement, $\nu$ is a sum of unit masses at the translation centers. Adjoining the copy at zero then gives a tiling of the line. Conversely, an ordinary tiling of the line can be translated to place one copy at zero, and deleting that copy tiles the complement.
+
+Mihail N. Kolountzakis, Nir Lev and Máté Matolcsi subsequently posed the following question \cite[Problem 4.2]{KLM}.
 \begin{quote}
 Let $\Omega\subset\mathbb R$ be a finite union of three or more intervals. If $\Omega$ weakly tiles its complement, must it also tile properly?
 \end{quote}
@@ -28,10 +26,7 @@ Let $\Omega\subset\mathbb R$ be a finite union of three or more intervals. If $\
 \begin{theorem}\label{thm:main}
 There exists a finite union $\Omega\subset\mathbb R$ of three or more intervals that weakly tiles its complement and does not tile properly.
 \end{theorem}
-\noindent\leanref{L1011-L1029}{Lean refutation}.
-
-Our witness consists of sixty strictly separated open unit intervals. For weak tiling we give a nonnegative locally finite measure $\nu$ satisfying $\mathbf 1_\Omega * \nu=\mathbf 1_{\mathbb R\setminus\Omega}$ almost everywhere. In the pinned Lean statement a proper tiling of the complement uses unit masses at the translation centers. Adjoining the copy at zero turns such a tiling into a tiling of the line. Conversely, an ordinary tiling of the line can be translated to place one copy at zero, and deleting that copy tiles the complement.
-
+Our witness consists of sixty strictly separated open unit intervals. The \leanref{L1011-L1029}{Lean refutation (\texttt{OMA.disproof})} uses the complement convention above.
 
 \subsection*{How the construction was found}
 The search drew on functional tilings studied by Kiss, Londner, Matolcsi and Somlai \cite{KLMS} and on rational weak complements constructed by Kiss, Marshall, Matolcsi and Somlai \cite{KMMS}. The example begins with two sets of thirty sites on a $900$-site clock. Each tiles the clock on its own. A common set of ordinary centers would force three equal integer counts to add up to ten. Fractional weights can assign $10/3$ to each class. A linear program found a shared covering with denominator $240$, and direct integer summation verified its equations. Interleaving the two sets preserves that covering. Ruling out ordinary translates of the combined set requires a separate argument, since translations can use either parity.
@@ -50,7 +45,7 @@ Each box has thirty points by the Chinese remainder theorem. The two boxes also 
 Now suppose a single set of centers could tile the clock separately with $A$ and with $B$. Let $t_r$ count its centers in residue $r$ modulo $9$. Each residue has $100$ sites. Since $A$ has ten sites in each of residues $0,1,2$, counting coverage gives $t_r+t_{r-1}+t_{r-2}=10$ for every $r$. Subtracting consecutive equations gives $t_r=t_{r-3}$. The same count for $B$ gives $t_r+t_{r-3}+t_{r-6}=10$, which would force $3t_r=10$. The fractional counts $t_r=10/3$ satisfy both sets of modulo-$9$ equations. This is the reason to look for a common fractional covering on the full cyclic group. Lean uses the \leanref{L538}{resulting list of sites}.
 
 \phantomsection\label{proof:weights}%
-Fractional weights can meet both requirements. Define $w$ on the integers, with period $900$, by the following table. Here $d=\gcd(x,900)$ and unlisted entries have weight zero. \leanref{L541-L544}{Weights in Lean}.
+Define $w$ on the integers, with period $900$, by the following table. Here $d=\gcd(x,900)$ and unlisted entries have weight zero. \leanref{L541-L544}{Weights in Lean}.
 \[
 \begin{array}{c|rrrrrrrrrrr}
 d&1&2&3&4&9&15&30&60&75&90&900\\ \hline
@@ -64,7 +59,7 @@ Now put $C=2A\cup(2B+1)$, using the representatives specified above. Define $V(2
 
 \section{Why no period works}\label{sec:period}
 \phantomsection\label{proof:ternary}%
-The prime-power condition of Coven and Meyerowitz \cite[Theorem B1]{CM} gives a convenient obstruction. We include the argument needed here. Let $P(X)=\sum_{c\in C}X^c$. If $P$ vanished at a primitive root of order $3m=3^j$, then for each $0\le r<m$ the counts in residues $r,r+m,r+2m$ modulo $3m$ would coincide. Indeed, first reduce modulo $X^{3m}-1$, then use $X^{2m}=-1-X^m$. The remainder has degree less than the degree $2m$ of the minimal polynomial, and its two coefficients for each $r$ are the differences from the third count. For $r=0$ the actual counts are
+The prime-power condition of Coven and Meyerowitz \cite[Theorem B1]{CM} gives a convenient obstruction. Let $P(X)=\sum_{c\in C}X^c$. Since $3$ divides $|C|=60$, an integer tiling would force $P$ to vanish at a root of unity of order a positive power of three. We first rule out these zeros and then prove the implication. If $P$ vanished at a primitive root of order $3m=3^j$, then for each $0\le r<m$ the counts in residues $r,r+m,r+2m$ modulo $3m$ would coincide. Indeed, first reduce modulo $X^{3m}-1$, then use $X^{2m}=-1-X^m$. The remainder has degree less than the degree $2m$ of the minimal polynomial, and its two coefficients for each $r$ are the differences from the third count. For $r=0$ the actual counts are
 \[
 \begin{array}{c|rrrrrrr}
 3^j&3&9&27&81&243&729&2187\\ \hline
@@ -108,7 +103,7 @@ Fix $t\in T$ and put $k_t=\lceil t-\theta\rceil$. Avoiding the endpoints ensures
 To undo the doubling, retain the even sample indices. Every element of $2C$ is even, so an even index can be covered only by a translate with even $k_t$. Those translates therefore partition $2\mathbb Z$. Dividing the sites and shifts by two gives a partition of $\mathbb Z$ by the translates $C+k_t/2$. This contradicts the integer non-tiling result of Section~\ref{sec:period} and proves the theorem. \leanref{L650-L655}{Even rows} and \leanref{L504-L530}{final contradiction in Lean}.
 
 \section*{Credits and formal verification}
-Silvère Gangloff contributed the Lean statements of the weak tiling problems to Google DeepMind's Formal Conjectures \cite{Gangloff}. The proof uses that project's definitions and the Lean community's Mathlib library. The construction of the weak tiling measure adapts Lean code from Kenta Kitamura's formalization of Problem 4.3 \cite{Kitamura}. The source preserves the attribution and the Formal Conjectures Authors' Apache 2.0 notice. Left to Solve accepted the formal refutation of Problem 4.2 on 6 December 2026 (pull request 209630).
+The proof links point to a fixed revision of the Lean source. Silvère Gangloff contributed the Lean statements of the weak tiling problems to Google DeepMind's Formal Conjectures \cite{Gangloff}. The proof uses that project's definitions and the Lean community's Mathlib library. The construction of the weak tiling measure adapts Lean code from Kenta Kitamura's formalization of Problem 4.3 \cite{Kitamura}. The source preserves the attribution and the Formal Conjectures Authors' Apache 2.0 notice. Left to Solve accepted the formal refutation of Problem 4.2 on 6 December 2026 (pull request 209630).
 \begin{thebibliography}{1}
 \bibitem{CM} Ethan M. Coven and Aaron D. Meyerowitz, \emph{Tiling the integers with translates of one finite set}, J. Algebra \textbf{212} (1999), 161--174. Lemma 1.2 and Theorem B1.
 \bibitem{Gangloff} Silvère Gangloff, \emph{Problems about weak tilings}, Google DeepMind Formal Conjectures, GitHub pull request 3930 (2026).

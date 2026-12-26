@@ -39,7 +39,7 @@ A magic unitary is a square matrix of projections in a unital C∗-algebra whose
 
 ## Lean verification
 
-[LaTeX source](paper/complete-hypergraph-symmetry.tex)
+[LaTeX source](paper/complete-hypergraph-symmetry.tex) · [Proof-to-Lean map](paper/literature-links.jsonl) · [Lean project](../../lean/complete-hypergraph-symmetry/)
 
 The [reviewed target](../../lean/complete-hypergraph-symmetry/Faross/Statement.lean) uses the [two incidence relations](../../lean/complete-hypergraph-symmetry/Faross/Defs.lean).
 
@@ -80,5 +80,7 @@ The [verification receipt](../../lean/complete-hypergraph-symmetry/verification.
 ## Credits and history
 
 [Original entry](https://github.com/pietrobogani/solved-conjectures/commit/76e9d2d463272083686e1ea1362a02dfadecf4a7) · 23 December 2026
+
+**26 December 2026.** The revised note explains how the vertex permutation determines the action on every directed edge. The Lean proof is unchanged.
 
 Pietro Bogani initiated and directed the project. OpenAI Codex (GPT-6.3 Astra) identified the application, and Claude Code (Opus 5.6) and Codex checked it. Claude Code (Opus 5.6 and Sonnet 5.6) and OpenAI Batch (GPT-6.2 Sol) wrote the Lean proof. The argument and formal proof are AI-generated and have not undergone journal peer review.

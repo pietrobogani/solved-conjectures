@@ -64,7 +64,7 @@ Left to Solve merged the refutation on 6 December 2026 and credited it to @pietr
 
 **The paper, mathematical proof, and Lean proof are AI-generated.** Pietro Bogani initiated the project and published the result. Codex (GPT-6.2 Astra) found the counterexample, developed the argument, generated the Lean proof using the credited sources below, and wrote the manuscript.
 
-**First version · 7 December 2026.** The 8 December revision expands the explanation of the construction and the passage from real translates to integer shifts. This note is unrefereed. A fuller paper will follow.
+**First version · 7 December 2026.** The 8 December revision expands the explanation of the construction and the passage from real translates to integer shifts. The PDF posted on 26 December 2026 retypesets the 8 December note and retains its original references. This note is unrefereed. A fuller paper will follow.
 
 **The Lean statement and reused code.** Silvère Gangloff contributed the weak tiling problem statements to Google DeepMind’s Formal Conjectures. The proof uses those definitions and the Lean community’s Mathlib library. Its construction of the weak tiling measure adapts code from Kenta Kitamura’s formalization of the neighboring Problem 4.3. The accepted file records the adaptation and the Formal Conjectures Authors’ Apache 2.0 notice. [Gangloff’s contribution](https://github.com/google-deepmind/formal-conjectures/pull/3930) · [Kitamura’s source](https://github.com/KitaKen1/weak-tiling-counterexample/blob/5bf93234cc51f02fd7681407d77dcebde592f3ac/formal-conjectures-v4.27.0/WeakTilingCounterexample.lean) · [Attribution in the accepted proof](../../lean/weak-tiling-4-2/WeakTiling.problem_4_2.lean#L682)
 

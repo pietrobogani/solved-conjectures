@@ -53,7 +53,7 @@ The proof checks the eigenvalue condition for Kneser graphs K(n, r) with n > 2r 
 
 ## Lean verification
 
-[LaTeX source](paper/johnson-quantum-symmetry.tex)
+[LaTeX source](paper/johnson-quantum-symmetry.tex) · [Proof-to-Lean map](paper/literature-links.jsonl) · [Lean project](../../lean/johnson-quantum-symmetry/)
 
 The [reviewed statement](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Statement.lean) fixes the classification. The excerpt below omits the symmetry and looplessness proofs in the graph definition.
 
@@ -110,5 +110,7 @@ The [verification receipt](../../lean/johnson-quantum-symmetry/verification.txt)
 ## Credits and history
 
 [Original entry](https://github.com/pietrobogani/solved-conjectures/commit/76e9d2d463272083686e1ea1362a02dfadecf4a7) · 23 December 2026
+
+**26 December 2026.** The revised note explains the two-row argument for teams of size n/2. The Lean proof is unchanged.
 
 Pietro Bogani initiated and directed the project. Claude Code (Opus 5.6) developed the original mathematical argument, which GPT-6.3 Astra reviewed. Claude Code (Opus 5.6 and Sonnet 5.6) found the shorter route and wrote the Lean proof. The argument and formal proof are AI-generated and have not undergone journal peer review.

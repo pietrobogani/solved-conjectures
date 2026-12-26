@@ -1,57 +1,331 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=23mm,top=21mm,bottom=20mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor,hyperref}
-\definecolor{ink}{HTML}{182940}
-\definecolor{sea}{HTML}{006B66}
-\definecolor{tint}{HTML}{E8F4F2}
-\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Quantum symmetry of Johnson graphs},pdfauthor={Solved Conjectures}}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\setlength{\emergencystretch}{1.2em}
-\newcommand{\sectiontitle}[1]{\par\medskip{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
-\newcommand{\answer}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par}
+\documentclass{amsart}
+\usepackage[textwidth=5.5in,textheight=8.5in,centering]{geometry}
+\setlength{\footskip}{23pt}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\repo}{https://github.com/pietrobogani/solved-conjectures/blob/4e9e7a8f42ab11bfedba6028c21ada5ee9645557}
+\newcommand{\lean}[3]{\href{\repo/lean/johnson-quantum-symmetry/JohnsonQuantum/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\Id}{\mathbf{1}}
+\title{Complete classification of quantum symmetry in Johnson graphs}
+\hypersetup{pdftitle={Complete classification of quantum symmetry in Johnson graphs}}
+\date{First version, 23 December 2026. Revised 26 December 2026}
+\thanks{Project curated by Pietro Bogani. Claude Code developed the proof and formalized it in Lean. OpenAI Codex reviewed the argument and wrote this note. The mathematics and proofs are AI-generated. No journal peer review.}
 \begin{document}
-\color{ink}
-{\sffamily\small\bfseries\color{sea}SOLVED CONJECTURES\hfill QUANTUM SYMMETRY \quad / \quad 23 DEC 2026}\par
-{\color{sea}\hrule height 0.8pt}\vspace{13pt}
-{\sffamily\bfseries\LARGE Quantum symmetry of Johnson graphs}\par
-{\sffamily\small Proof outline \quad\textbar\quad Curated by Pietro Bogani \quad\textbar\quad
-\href{https://github.com/pietrobogani/solved-conjectures/tree/main/results/johnson-quantum-symmetry}{Catalogue and full Lean proof}}\par
-\medskip
-A vertex of \(J(n,k)\) is a team of \(k\) people chosen from \(n\). Two teams are adjacent if one swap transforms one into the other. Schmidt asked whether teams of size three or more admit quantum symmetries. His example \(J(6,3)\) has 20 vertices.
+\begin{abstract}
+We give the classification of Johnson graphs with quantum
+symmetry. The only examples are complete graphs on at least four
+vertices and the octahedron. We pass from permutations of subsets
+to a matrix indexed by single elements. When the subsets have half
+the available size, an argument with squares replaces the usual
+projection argument. We derive the identity that makes this argument work by examining
+two rows at a time.
+\end{abstract}
+\maketitle
 
-\answer{\textbf{Classification.} For \(1\le k\le n-1\), quantum symmetry occurs precisely when
+\section{The question}
+
+There are twenty ways to choose a team of three from six people.
+Join two teams if one substitution turns one into the other.
+Relabelling the people and replacing each team by its complement
+are familiar symmetries of this graph, $J(6,3)$. Does allowing a
+quantum permutation produce any genuinely new symmetries?
+
+More generally, $J(n,k)$ has the $k$-subsets of $\{1,\ldots,n\}$ as
+vertices, with the same one-substitution rule. A \emph{magic unitary}
+is a square matrix of projections in a unital $C^*$-algebra whose
+rows and columns are partitions of the identity into orthogonal
+projections. A graph with adjacency matrix $A$ has \emph{quantum
+symmetry} if some magic unitary $u$ satisfies $uA=Au$ and has two
+entries that do not commute.
+
+Schmidt \cite[\S4.3, Theorem~4.13]{S} ruled out quantum symmetry for
+$k=2$ and $n\ge5$,
+which by complementation also settles $k=n-2$. He asked about
+larger teams and specifically $J(6,3)$ in his
+\href{https://d-nb.info/1216104816/34\#page=142}{thesis, \S8.2(ii)}.
+Weber~\cite[\S3.3]{We} also lists $J(6,3)$.
+
+\begin{theorem}\label{answer}
+For $1\le k<n$, the graph $J(n,k)$ has quantum symmetry exactly when
 \[
-  \bigl(n\ge4 \ \text{and}\ k\in\{1,n-1\}\bigr)
-  \quad\text{or}\quad (n,k)=(4,2).
+  \bigl(n\ge4 \text{ and } k\in\{1,n-1\}\bigr)
+   \quad\text{or}\quad (n,k)=(4,2).
 \]
-These graphs are the complete graphs on at least four vertices and the octahedron. In particular, \(J(6,3)\) has no quantum symmetry.}
+\end{theorem}
 
-\sectiontitle{Why swapping one person is enough}
-A magic unitary \(u\) is a matrix of projections in a unital \(C^*\)-algebra with each row and column summing to the identity. Quantum symmetry means that some such \(u\) commutes with the adjacency matrix and has two entries that fail to commute.
+\label{six}In particular, $J(6,3)$ has no quantum symmetry.
+Z.~He \cite{He} previously claimed this special case. The deposit
+was removed and we could not compare the proof. We make no priority
+claim for this case.
 
-\textbf{From teams to people.} Suppose \(n\ge5\) and \(2\le k\le n-2\). Preserving adjacency forces preservation of graph distances, hence of intersection sizes. This lets us compress the action to an \(n\times n\) matrix \(w\) of self-adjoint entries satisfying
+For $k=1$ or $n-1$ the graph is complete. For $(n,k)=(4,2)$ it is
+the octahedron, with complementary pairs opposite. In the first
+case with $n\ge4$ take two disjoint transpositions. In the second,
+swap within two different opposite pairs. Each gives a pair of
+nontrivial automorphisms with disjoint supports, so
+\cite[Theorem~2.2]{D} applies. Up to size three every magic unitary
+has commuting entries \cite[p.~9]{W}. It remains to rule out
+quantum symmetry for $n\ge5$ and $2\le k\le n-2$.
+
+\section{From teams to people}
+
+We first recover the size of an intersection by counting walks.
+Fix $u$ as above with $uA=Au$. For teams $x,x',y,y'$, multiply the
+$(y,x')$ entry of $uA^d=A^du$ on the left by $u_{yx}$ and on the
+right by $u_{y'x'}$. Orthogonality gives
 \[
-  \sum_{x\ni j}u_{yx}=\sum_{i\in y} w_{ij}.
+ ((A^d)_{xx'}-(A^d)_{yy'})u_{yx}u_{y'x'}=0.
 \]
-For fixed \(y\), the left sides are commuting projections. Comparing teams on the right gives quadratic identities for \(w\).
+The first nonzero walk count occurs at distance $k-|x\cap x'|$.
+A nonzero product therefore requires $|x\cap x'|=|y\cap y'|$,
+as in \cite[Lemma~3.2]{S}. Summing the resulting intersection
+identity over $x,y'$ shows that $u$ commutes with the matrix
+$M_{xx'}=|x\cap x'|$.
 
-\textbf{The balanced case.} For \(n\ne 2k\) these identities make the entries projections and force them to commute. For \(n=2k\), subtract \(1/n\) times the identity from each entry. With \(m=k-1\), two distinct positions \(p,q\) in one row or column of this centered matrix obey
+\subsection*{Membership tests}\label{compress}
+We want one index for each person instead of one for each team.
+For person $j$ and team $y$, put $q_j(y)=\sum_{x\ni j}u_{yx}$.
+These are commuting projections for fixed $y$. They satisfy
 \[
- m(pq+qp)+p^2+q^2=\tfrac1n I,\qquad
- (m^2-1)[p^2,q]=0.
+ q_j(y)=\sum_{i\in y} w_{ij},\qquad
+ w_{ij}=\frac{\displaystyle\sum_{t\ni i,\,x\ni j}u_{tx}
+               -\dbinom{n-2}{k-2}\Id}{\dbinom{n-2}{k-1}} .
 \]
-Here \(m^2-1\ne0\). Relations in small rectangular blocks and positivity then force all commutators to vanish. The membership tests on the left of the first formula recover every entry of \(u\) by products, so they give the desired conclusion.
+Indeed, sum the $(y,x')$ entry of $uM=Mu$ over $x'\ni j$.
+On the left, each person in $x$ occurs $\binom{n-2}{k-2}$
+times, with an extra $\binom{n-2}{k-1}$ occurrences for $j$ if
+$j\in x$. The right side sums the numerator's double sum over
+$i\in y$. Subtraction gives the formula. Its transpose applies
+to $u^{\mathsf T}$ and $w^{\mathsf T}$. The entries of $w$ are
+self-adjoint and its rows and columns sum to $\Id$ by counting.
 
-\textbf{Exceptions.} The coefficient vanishes at \(J(4,2)\). Two independent swaps of opposite vertices there allow noncommuting projections. Two disjoint swaps also work on complete graphs of order at least four. Up to order three all magic unitaries have commuting entries.
+\label{recover}Why pass to $w$? The product of $q_j(y)$ over
+$j\in x$ is $u_{yx}$, since $x$ is the only team containing
+all its members. Commutation of the entries of $w$ therefore suffices.
 
-\sectiontitle{Sources and scope}
-{\small \href{https://arxiv.org/pdf/1906.06537\#page=20}{Schmidt, \S4.3} and \href{https://d-nb.info/1216104816/34\#page=142}{thesis \S8.2(ii)} pose the question.
-See also \href{https://doi.org/10.1007/s11785-023-01335-x}{Weber, \S3.3},
-\href{https://arxiv.org/pdf/1810.11284\#page=5}{Schmidt, Theorem 2.2} on disjoint automorphisms, and \href{https://arxiv.org/pdf/math/9807091\#page=9}{Wang, p.~9} on quantum permutations.
-\href{https://doi.org/10.5281/zenodo.24699582}{Z.~He (2026)} previously claimed \(J(6,3)\). The deposit was removed and its proof was unavailable for comparison.}
-\vfill
-{\color{sea}\hrule height 0.6pt}\smallskip
-{\small\textsf{Lean 4.33.1 \quad / \quad \href{https://github.com/pietrobogani/solved-conjectures/blob/main/lean/johnson-quantum-symmetry/JohnsonQuantum/Main.lean}{\texttt{JohnsonQuantum.classification}} \hfill \href{https://github.com/pietrobogani/solved-conjectures/blob/main/lean/johnson-quantum-symmetry/verification.txt}{Verification receipt}}}\par
-{\footnotesize Claude Code developed the proof and wrote the Lean formalization. The proofs are AI-generated and have not undergone journal peer review.}
+\subsection*{Two relations}
+Put $m=k-1$, $[a,b]=ab-ba$ and $\{a,b\}=ab+ba$. Here is the
+coefficient comparison in \lean{Block}{76}{IsCompression.block}.
+If weights on unordered pairs sum to zero on every $k$-set, they
+are all zero. Indeed, compare adding $i$ or $l$ to the same
+$(k-1)$-set avoiding both. The differences $F_{it}-F_{lt}$ of the
+pair weights sum to zero on each such set. Exchanging one member
+shows that these differences are constant in $t$, hence zero
+($2\le k\le n-2$). All weights are therefore equal, and so vanish.
+
+Expand $q_j(y)^2-q_j(y)=0$ and $[q_j(y),q_l(y)]=0$, sharing
+each one-person term equally among the $m$ pairs containing that
+person in $y$. Set each pair coefficient to zero, multiply by $m$
+and repeat for the transpose.
+First, entries $a,b$ at different positions in one row or column satisfy
+\[
+ m\{a,b\}+a^2+b^2=a+b.
+\]
+Second, for a rectangle $\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$
+in distinct rows and columns we have
+\begin{align*}
+ m([a,d]+[c,b])+[a,b]+[c,d]&=0,\\
+ m([a,d]+[b,c])+[a,c]+[b,d]&=0 .
+\end{align*}
+Once the rows and columns commute internally, addition gives
+$2m[a,d]=0$. Thus it is enough to prove commutation along each line.
+
+\section{Commutation along a line}
+
+\subsection*{The unbalanced case}\label{uneven}
+Fix an entry $a$ and write $E$ for the sum of squares in its column.
+Sum the first relation over the other entries $b$ in that column.
+Since $\sum_{b\ne a}b=\Id-a$, with the sum taken over positions,
+\[
+ (2k-n)(a-a^2)=\Id-E .
+\]
+Summing over the positions of $a$ gives $E=\Id$ since $k<n$, even when $n=2k$.
+If $n\ne 2k$ every entry is therefore a projection. The first
+relation gives $ab+ba=0$, so $aba=0$ and hence $ab=ba=0$.
+This also works for rows. At $n=2k$ the coefficient vanishes.
+
+\subsection*{When half the people are selected}\label{even}
+Suppose $n=2k\ge6$. Put $v_{ij}=w_{ij}-\Id/n$.
+For entries $p,q$ at distinct positions in one column or row, the
+line relation now reads
+\[
+ R=m\{p,q\}+p^2+q^2=\Id/n.
+\]
+\label{square}Expanding $m[p,R]+[q,R]$ gives $(m^2-1)[p^2,q]=0$.
+Here $m>1$, so each \emph{square} commutes with its neighbours.
+We explain how this weaker conclusion suffices.
+
+\section{The calculation in two rows}
+
+Write $\kappa=1/n$, suppressing the identity in scalar terms.
+Our goal for two entries $a,c$ in a column is
+\[
+ \sigma^2=\omega\sigma,\qquad
+ \sigma=a^2+c^2-2\kappa^2,\qquad \omega=1-2\kappa.
+\]
+We will sum over the other columns. First we need to know which
+products can be reordered.
+
+\subsection*{Squares at opposite corners}\label{opposite}
+In a rectangle $\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$
+of $v$, put $x=a-d$, $y=a+d$, $B=b+c$. Adding the rectangle
+relations, unchanged by centring, gives
+\[
+ D_{ad}:=2m[a,d]+[x,B]=[x,my+B]=0 .
+\]
+Swapping columns gives $D_{bc}=0$. The line relations give
+$\{x,B\}=-\{x,y\}/m$ by subtraction. Consequently
+\[
+ -m[x^2,y]=[x^2,B]=[x,\{x,B\}]=-[x^2,y]/m.
+\]
+Thus $x^2$ commutes with $y$. Also $\{x,y\}=2(a^2-d^2)$
+commutes with $B$ by the line calculation, and with $x$ since
+$[x^2,y]=0$. It therefore commutes with $[x,B]=-m[x,y]$.
+Expanding yields
+\[
+ 0=[[x,y],\{x,y\}]=2(xy^2x-yx^2y)=2[x,y^2]x.
+\]
+Now $t=[x,a^2]=[x,y^2]/4$ satisfies $tx=0$, and $xt=0$ by
+taking adjoints. Hence $t^3=t[x,a^2]t=0$. Being skew-adjoint,
+$t$ is normal, so $t=0$. This proves $[a^2,d]=0$. Every square
+thus commutes with every entry. See \lean{Rect}{326}{IsRect.sq\_comm}
+for the formal argument.
+
+\subsection*{Products of three entries}\label{triple}
+Write $H(s,p,q)=\{s,[p,q]\}$. It vanishes on repeated entries
+of the rectangle by commutation of squares. It changes sign on
+exchanging the last two arguments, and also the first two if they
+share a line, since
+\[
+ H(s,p,q)+H(p,s,q)=[\{s,p\},q]=0
+\]
+in that case. Up to sign the remaining values are
+\[
+ \alpha=H(a,b,c),\quad\beta=H(b,a,d),\quad
+ \gamma=H(c,a,d),\quad\delta=H(d,b,c).
+\]
+Taking anticommutators of $D_{ad}$ and $D_{bc}$ with $a$ and
+then with $b$ gives, respectively,
+\[
+ \beta+\gamma=0,\quad 2m\alpha-\beta+\gamma=0,\quad
+ 2m\beta-\alpha+\delta=0,\quad -\alpha-\delta=0.
+\]
+Since $m>1$, all four vanish. Thus within a rectangle every
+anticommutator commutes with every entry. Expanding
+$[[p,q],s]=2[p,q]s$ now gives
+\[
+ [p,q]s=\{q,s\}p-\{p,s\}q .
+\]
+These identities extend by linearity to linear combinations
+of the four entries.
+
+\label{third}We also need $G=\{a,d\}+\{b,c\}$ to commute with the other
+entries of the two rows. Adjoin a third column
+$\left(\begin{smallmatrix}e\\f\end{smallmatrix}\right)$.
+Use $D_{pq}$ for the same rectangle expression with $p,q$
+as opposite corners. Expanding $\{D_{ad}+D_{bc},e\}=0$
+gives $H(e,a,d)+H(e,b,c)=0$, since the other terms are multiples
+of $H(e,a,c)$ and $H(e,b,d)$ within rectangles. Next expand
+$\{D_{ed},c\}+\{D_{ec},d\}=0$. The terms with factor $2m$
+cancel because $c,d$ share a line, as do the terms
+$H(c,d,f)+H(d,c,f)$. Discarding triples within rectangles
+leaves $H(c,e,b)+H(d,e,a)=0$. Consequently
+\begin{align*}
+ [G,e]&=H(a,d,e)+H(d,a,e)+H(b,c,e)+H(c,b,e)\\
+      &=H(e,a,d)+H(e,b,c)-H(d,e,a)-H(c,e,b)=0 .
+\end{align*}
+Interchanging the rows gives $[G,f]=0$ as well.
+
+\subsection*{An identity for each other column}\label{annihilate}
+Write $U=my+B$, $V=y+mB$. Since $[x,U]=0$, the preceding
+product identity gives $\{U,V\}x=\{x,V\}U=0$, using
+$\{x,B\}=-\{x,y\}/m$. Put
+\[
+ \theta=1-m^{-2},\quad S=(a-d)^2+(b-c)^2,\quad
+ M=\theta(a^2+b^2+c^2+d^2)+2\kappa(1+m^{-2}).
+\]
+Expanding with the four line relations gives
+$T=\{U,V\}/(2m)=M-S$. Thus $T(a-d)=0$, and swapping columns
+gives $T(b-c)=0$. As $S=a^2+b^2+c^2+d^2-G$, the element $T$
+commutes with both rows.
+
+\subsection*{Summing over columns}\label{pair}
+Keep the column $j$ of $a,c$ fixed. For each other column $q$
+with entries $b_q,d_q$ use the subscript $q$ on $T,S,M$.
+When multiplied by $T_q$, the entries $b_q,d_q$ can be replaced
+by $c,a$ respectively. Hence $S_qT_q=0$ and
+\[
+ T_q^2=M_qT_q=(2\theta\sigma+1/m)T_q .
+\]
+Both centred rows sum to zero and their squares sum to $1-\kappa$
+in each row. Thus, writing $A_0=a^2+c^2$,
+\begin{align*}
+ \sum_{q\ne j} M_q
+ &=\theta((n-2)A_0+2(1-\kappa))+2(n-1)\kappa(1+m^{-2}),\\
+ \sum_{q\ne j} S_q
+ &=nA_0+2(1-\kappa)-2(a-c)^2.
+\end{align*}
+The line relation gives $(a-c)^2=(1+1/m)\sigma$. Subtraction
+therefore yields $\sum_{q\ne j}T_q=\tau=2-1/m$.
+
+For distinct $q,r\ne j$, multiplication by $T_qT_r$ replaces
+both $d_q,d_r$ by $a$. Their line relation gives
+$T_qT_r((2m+2)a^2-\kappa)=0$, and likewise for $c$ using
+$b_q,b_r$. Thus $\sigma T_qT_r=0$. We conclude that
+\[
+ \sigma\tau^2=\sigma\sum_{q\ne j}T_q^2
+             =\tau\sigma(2\theta\sigma+1/m).
+\]
+Since $(\tau-1/m)/(2\theta)=\omega$, this proves the desired
+identity. The proofs in Lean use
+\lean{Strip}{141}{Strip.quad} and \lean{Even}{55}{Centred.strip}.
+
+\section{Positivity finishes the argument}
+
+Fix a column, write $p_i=v_{ij}$ and set $z_i=p_i^2-\kappa^2$.
+Then $\sum_i z_i=\omega\Id$ and
+$(z_i+z_l)^2=\omega(z_i+z_l)$ for $i\ne l$. Summing over unordered pairs gives
+\[
+ (n-2)\sum_i z_i^2+\omega^2\Id=(n-1)\omega^2\Id.
+\]
+Thus $\sum_i z_i^2=\omega^2\Id$. Moreover, for $i\ne l$, setting
+$\sigma=z_i+z_l$ gives $\{p_i,p_l\}= (2/n^2)\Id-\sigma/m$.
+Using commutation of squares, self-adjointness and $\sigma^2=\omega\sigma$,
+we obtain
+\[
+ [p_i,p_l]^*[p_i,p_l]
+   =4p_i^2p_l^2-\{p_i,p_l\}^2=4z_i z_l .
+\]
+The sum over ordered distinct pairs is therefore
+$4((\sum_i z_i)^2-\sum_i z_i^2)=0$. Each summand is positive,
+so every commutator vanishes. The transpose gives the same conclusion
+for rows. The rectangle relations now finish the proof as before.
+
+\newpage
+\begingroup\small\raggedright
+\noindent\textit{Formal verification.}\enspace
+The \href{\repo/results/johnson-quantum-symmetry/README.md}{Lean project}
+at revision \texttt{4e9e7a8} contains the full proof of
+\lean{Main}{36}{JohnsonQuantum.classification}, including
+\href{\repo/lean/johnson-quantum-symmetry/JohnsonQuantum/Main.lean\#L39}{$J(6,3)$}.
+See also
+\lean{Uneven}{51}{Block.commute\_of\_ne} and
+\lean{Even}{311}{Block.commute\_of\_eq}.
+
+\par\endgroup
+\begin{thebibliography}{9}
+\bibitem{He} Z. He, \emph{Quantum rigidity of the Johnson graph $J(6,3)$},
+\href{https://doi.org/10.5281/zenodo.24699582}{Zenodo, version 1.0 (2026), removed}.
+\bibitem{D} S. Schmidt, \emph{Quantum automorphisms of folded cube graphs},
+\href{https://arxiv.org/pdf/1810.11284\#page=5}{arXiv:1810.11284}.
+\bibitem{S} S. Schmidt, \emph{On the quantum symmetry of distance-transitive
+graphs}, \href{https://doi.org/10.1016/j.aim.2020.107150}{Adv. Math. 368 (2020), 107150}.
+See \href{https://arxiv.org/pdf/1906.06537\#page=20}{arXiv:1906.06537, \S4.3}.
+\bibitem{W} S. Wang, \emph{Quantum symmetry groups of finite spaces},
+\href{https://arxiv.org/pdf/math/9807091\#page=9}{arXiv:math/9807091}.
+\bibitem{We} M. Weber, \emph{Quantum permutation matrices},
+\href{https://doi.org/10.1007/s11785-023-01335-x}{\S3.3}.
+\end{thebibliography}
 \end{document}
