@@ -1,5 +1,7 @@
 ![Solved Conjectures · Pietro Bogani · Mathematical results with proofs verified in Lean](docs/cover.svg)
 
+[![Verify collection](https://github.com/pietrobogani/solved-conjectures/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/pietrobogani/solved-conjectures/actions/workflows/verify.yml)
+
 A collection of proofs and counterexamples to questions in the mathematical literature, curated by Pietro Bogani. Each entry explains the argument, cites earlier work and describes how AI contributed.
 
 [Verify a proof](docs/verification.md) · [Proof index](CONTENTS.md) · [About](#about-the-collection)
