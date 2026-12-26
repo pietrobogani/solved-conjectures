@@ -4,7 +4,7 @@
 
 **Only the complete graphs on at least four vertices and the octahedron.** In particular, J(6, 3) has no quantum symmetry.
 
-[Original question](https://d-nb.info/1216104816/34#page=142) · [Proof outline (PDF)](paper/johnson-quantum-symmetry.pdf) · [Lean proof](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Main.lean#L36) · [Verification](../../lean/johnson-quantum-symmetry/verification.txt)
+[Question after Table 2](https://arxiv.org/pdf/1906.06537#page=5) · [Proof outline (PDF)](paper/johnson-quantum-symmetry.pdf) · [Lean proof](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Main.lean#L36) · [Verification](../../lean/johnson-quantum-symmetry/verification.txt)
 
 **On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
@@ -14,7 +14,7 @@ Imagine all the teams of size *k* you can form from *n* people. Connect two team
 
 An ordinary symmetry permutes the teams while preserving who is connected to whom. A quantum symmetry allows projections in place of the zeros and ones of a permutation matrix. Can this freedom produce genuinely new symmetries?
 
-Simon Schmidt proved the two-member case for n ≥ 5 and raised the question for larger teams in [*On the quantum symmetry of distance-transitive graphs* (2020)](https://doi.org/10.1016/j.aim.2020.107150), [§4.3 of the preprint](https://arxiv.org/pdf/1906.06537#page=20). His [thesis, §8.2(ii)](https://d-nb.info/1216104816/34#page=142) asks about J(6, 3) and the general family explicitly. Moritz Weber also lists J(6, 3) in [*Quantum Permutation Matrices*, §3.3, before Problem 3.8](https://link.springer.com/article/10.1007/s11785-023-01335-x). The other graphs there are separate questions.
+Simon Schmidt asks about J(6, 3) and the general family for k ≥ 3 [after Table 2, p. 5](https://arxiv.org/pdf/1906.06537#page=5) of [*On the quantum symmetry of distance-transitive graphs* (2020)](https://doi.org/10.1016/j.aim.2020.107150) and in his [thesis, §8.2(ii), printed p. 132](https://d-nb.info/1216104816/34#page=142). His [Theorem 4.13, §4.3, p. 21](https://arxiv.org/pdf/1906.06537#page=21) settles k = 2 for n ≥ 5. Moritz Weber also lists J(6, 3) in [*Quantum Permutation Matrices*, §3.3, before Problem 3.8](https://link.springer.com/article/10.1007/s11785-023-01335-x). The other graphs there are separate questions.
 
 ## Answer
 
@@ -26,15 +26,15 @@ Simon Schmidt proved the two-member case for n ≥ 5 and raised the question for
 | n = 4 and k = 2 | Octahedron, with six vertices | Yes |
 | All other cases | Includes J(6, 3) | No |
 
-A **magic unitary** is a square matrix of projections in a unital C∗-algebra in which each row and column sums to the identity. A graph with adjacency matrix A has quantum symmetry if some magic unitary u satisfies uA = Au and has two entries that do not commute. The Lean proof uses this characterization for arbitrary unital C∗-algebras. This is [Banica’s graph model](https://arxiv.org/abs/math/0311402), with the terminology of Banica and Bichon as in [Schmidt, Definitions 2.16 and 2.18](https://arxiv.org/pdf/1906.06537#page=8).
+A **magic unitary** is a square matrix of projections in a unital C∗-algebra in which each row and column sums to the identity. Write A for Schmidt’s adjacency matrix ε. A graph with this matrix has quantum symmetry if some magic unitary u satisfies uA = Au and has two entries that do not commute. The Lean proof uses this characterization for arbitrary unital C∗-algebras. This is [Banica’s graph model](https://arxiv.org/abs/math/0311402), with the terminology of Banica and Bichon as in [Schmidt, Definitions 2.16 and 2.18](https://arxiv.org/pdf/1906.06537#page=8).
 
 ## Proof idea
 
 The hard direction is to prove that every pair of entries commutes when n ≥ 5 and 2 ≤ k ≤ n − 2. Here is the route used in the [formal proof](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Core.lean).
 
 1. **Recover intersections.** The distance between two teams is the number of people one must replace. A magic unitary preserving adjacency also preserves distances ([Schmidt, Lemma 3.2](https://arxiv.org/pdf/1906.06537#page=9)), so it preserves the size of every intersection.
-2. **Pass from teams to people.** The [compression argument](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Compress.lean) constructs an n × n matrix w of self-adjoint entries. For a fixed team y and person j, summing u<sub>yx</sub> over teams x containing j gives the sum of w<sub>ij</sub> over people i in y. For fixed y these sums are commuting projections. Comparing teams yields quadratic identities in w.
-3. **Prove commutativity.** When [n ≠ 2k](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Uneven.lean), those identities make the entries of w projections and force them to commute. When [n = 2k ≥ 6](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Even.lean), subtract 1/n times the identity from each entry. Relations in small rectangular blocks first force the squares to commute with every entry. A sum of positive terms built from commutators then vanishes, forcing the commutators themselves to vanish. A crucial factor is (k − 1)² − 1, which vanishes for the exceptional octahedron.
+2. **Pass from teams to people.** The [compression argument](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Compress.lean) constructs an n × n matrix w of self-adjoint entries. For a fixed team y and person j, let q<sub>j</sub>(y) be the sum of u<sub>yx</sub> over teams x containing j. This membership projection equals the sum of w<sub>ij</sub> over people i in y. For fixed y these sums are commuting projections. Comparing teams and summing the resulting identities gives (2k − n)(a − a²) = 0 for each entry a of w.
+3. **Prove commutativity.** When [n ≠ 2k](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Uneven.lean), this identity makes each entry a projection, and the other relations force commutation. When [n = 2k ≥ 6](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Even.lean), the coefficient vanishes. Instead, subtract 1/n times the identity from each entry. Relations in small rectangular blocks first force the squares to commute with every entry. A sum of positive terms built from commutators then vanishes, forcing the commutators themselves to vanish. A crucial factor is (k − 1)² − 1, which vanishes for the exceptional octahedron.
 4. **Recover the original entries.** Knowing which people belong to a team identifies it uniquely. Products of the corresponding membership projections and their complements recover each entry of u. They therefore commute.
 
 For the [positive cases](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Examples.lean), two symmetries that swap disjoint sets of vertices allow two noncommuting projections to be inserted into the matrix. On the octahedron, for example, interchange the ends of two different opposite pairs independently. [At most three vertices](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Small.lean) always force commuting entries.

@@ -4,13 +4,15 @@
 
 **A maximum clique can have 52 vertices in a group of order 1,800.** The same construction gives infinitely many counterexamples.
 
-[Original question](https://arxiv.org/pdf/1411.7086#page=16) · [Proof outline (PDF)](paper/sampling-clique-divisibility.pdf) · [Lean proof](../../lean/sampling-clique-divisibility/SA1/Main.lean#L18) · [Lean family](../../lean/sampling-clique-divisibility/SA1/Family.lean#L6) · [Verification](../../lean/sampling-clique-divisibility/verification.txt)
+[Conjecture 2 (v3)](https://arxiv.org/pdf/1411.7086v3#page=16) · [Proof outline (PDF)](paper/sampling-clique-divisibility.pdf) · [Lean proof](../../lean/sampling-clique-divisibility/SA1/Main.lean#L18) · [Lean family](../../lean/sampling-clique-divisibility/SA1/Family.lean#L6) · [Verification](../../lean/sampling-clique-divisibility/verification.txt)
 
 **On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
 ## Question
 
-Let `h` be an idempotent for circular convolution on `ZMod N`. Its difference graph joins distinct `i, j` when `h (i - j) = 0`. In [Conjecture 2](https://arxiv.org/pdf/1411.7086#page=16), Siripuram, Wu and Osgood ask whether the size of a largest clique always divides `N`. The conjecture appears in [IEEE Transactions on Information Theory 65 (2019), §VII.A, p. 8128](https://doi.org/10.1109/TIT.2019.2934688).
+Restrict the Fourier matrix of order N to the columns indexed by a frequency set J. How many pairwise orthogonal rows can we choose? Let h<sub>J</sub> be the inverse Fourier transform of the indicator of J. Two distinct rows i, j are orthogonal exactly when h<sub>J</sub>(i − j) = 0. Joining such rows gives the difference graph G(h<sub>J</sub>), so the maximum is its clique number μ(G(h<sub>J</sub>)).
+
+In *Discrete Sampling: A graph theoretic approach to Orthogonal Interpolation*, Siripuram, Wu and Osgood ask whether μ(G(h)) divides N for every circular convolution idempotent h. See [Conjecture 2, v3, §VII, p. 16](https://arxiv.org/pdf/1411.7086v3#page=16) · [IEEE Transactions on Information Theory 65 (2019), §VII.A, p. 8128](https://doi.org/10.1109/TIT.2019.2934688).
 
 ## Answer
 
@@ -18,11 +20,13 @@ Let `h` be an idempotent for circular convolution on `ZMod N`. Its difference gr
 
 The same construction gives infinitely many counterexamples. For every positive integer `m`, take all frequencies modulo `1800m` that reduce to one of the original 60 modulo 1800. The maximum clique size is exactly `52m`, which never divides `1800m`.
 
-**Scope.** A clique of 60 vertices would be a full orthogonal sampling set, and this example has none. The result therefore says nothing about Conjecture 1 of the same paper, or about divisibility when a full orthogonal sampling set is assumed.
+**Scope.** The [divisibility conjecture in v1, §III.C, p. 8](https://arxiv.org/pdf/1411.7086v1#page=8) assumes a full orthogonal sampling set and asks whether the number of frequencies divides N. That hypothesis would require 60 mutually orthogonal rows here. Only 52 exist. This leaves the conditional question and Conjecture 1 in v3 untouched.
 
 ## Proof idea
 
-Under the Chinese remainder theorem write `ZMod 900` as a product of cyclic groups of orders 4, 9 and 25. In each factor the residues have a low and a high digit. Let `F` use the low digits at 4 and 9 and the high digit at 25, and let `E` use the other choice. The frequency set is `2F ∪ (1 + 2E)`, and `h` is the inverse Fourier transform of its indicator.
+**Why 52?** A clique projects to at most 26 residues modulo 900, with two lifts per residue. Both bounds are attained.
+
+Under the Chinese remainder theorem write `ZMod 900` as a product of cyclic groups of orders 4, 9 and 25. In each factor the residues have a low and a high digit. Let `F` use the low digits at 4 and 9 and the high digit at 25, and let `E` use the other choice. The frequency set is `2F ∪ (1 + 2E)`, and `h` is the inverse Fourier transform of its indicator. In the [tiling notation](../cyclic-pd-tiling/), F = A, E = B and J = C. The Fourier idempotent h<sub>J</sub> here differs from the covering weight V there.
 
 - **Graph.** Each box sum is a product of three geometric sums, so its zeros are given by divisibility conditions. When 900 does not divide the difference, one of the two box sums is always zero. Hence `h` vanishes there exactly when both do. It also vanishes at 900.
 - **Upper bound.** Reduce a clique modulo 900. Points with different residues modulo 5 must have different labels `(x mod 2, x mod 3)`. Points with the same residue modulo 5 have different pairs of high digits at 4 and 9, so there are at most 6 of them, and at most 5 if they share one label. A class using `c` labels has at most `4 + c` points. The five classes use at most six labels in total, so there are at most `20 + 6 = 26` points, and at most 52 before the reduction.

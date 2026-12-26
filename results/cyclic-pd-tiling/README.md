@@ -2,33 +2,46 @@
 
 # Cyclic pd-tiling counterexamples to Problems 1.1 and 1.2
 
-**Both answers are negative.** The same 60 points settle both questions.
+**One 60-point set modulo 1,800 has a positive-definite tiling complement but cannot tile by translations.**
 
-[Original question](https://arxiv.org/html/2411.03854v3#S1.SS2) · [Paper (PDF)](paper/cyclic-pd-tiling.pdf) · [Lean 1.1](../../lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean#L17) · [Lean 1.2](../../lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean#L23) · [Verification](../../lean/cyclic-pd-tiling/verification.txt)
+[Problem 1.1](https://arxiv.org/html/2411.03854v3#S1.Thmproblem1) · [Paper (PDF)](paper/cyclic-pd-tiling.pdf) · [Lean 1.1](../../lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean#L17) · [Lean 1.2](../../lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean#L23) · [Verification](../../lean/cyclic-pd-tiling/verification.txt)
 
 **On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
 ## Question
 
-Kiss, Londner, Matolcsi and Somlai ask whether pd-tiling implies proper cyclic tiling (Problem 1.1) and whether a set and its pd-tiling complement must both satisfy the Coven–Meyerowitz conditions (Problem 1.2). [Original questions, §1.2](https://arxiv.org/html/2411.03854v3#S1.SS2)
+In *Functional Tilings and the Coven–Meyerowitz Tiling Conditions* (v3, p. 5), Kiss, Londner, Matolcsi and Somlai ask two questions. Their set A, function f and mask polynomial A(X) are called C, V and P(X) here. The letters A and B below denote two smaller sets.
+
+A set C of residues modulo M **pd-tiles** if there is a real weight V with V(0) = 1, all values and all Fourier coefficients real and nonnegative, and ∑<sub>c ∈ C</sub> V(x − c) = 1 for every residue x. The sum uses no averaging factor. Ordinary tiling asks for a set of translates that covers each residue exactly once.
+
+- [Problem 1.1](https://arxiv.org/html/2411.03854v3#S1.Thmproblem1) asks whether pd-tiling forces ordinary tiling.
+- [Problem 1.2](https://arxiv.org/html/2411.03854v3#S1.Thmproblem2) asks whether the set and each pd-complement must both satisfy the Coven–Meyerowitz conditions (T1) and (T2).
 
 ## Answer
 
-A single 60-point set in `ZMod 1800` has a pd-tiling complement and fails (T1). It has no proper tiling complement.
+**No to both.** The set C has a rational pd-complement but fails (T1). This prevents ordinary tiling in Problem 1.1. The failure on the set alone refutes the joint assertion in Problem 1.2. It establishes no separate failure of (T2).
 
 ## Proof idea
 
-Interleave two 30-point Chinese remainder constructions on even and odd sites. A shared rational covering weight has nonnegative Fourier transform, as verified by a finite Ramanujan-sum table. The set's mask lacks the ternary prime-power factors that (T1) would require, and PaperLib's necessity theorem rules out proper tiling.
+**Construct the weight.** Two 30-point sets A and B modulo 900 share a rational covering weight. Put C = 2A ∪ (2B + 1) modulo 1,800 and place that weight on even residues, with zero on odd residues. The two parities reproduce the two covers. A finite table of Ramanujan sums verifies Fourier nonnegativity.
+
+**Find the missing factor of three.** Let P(X) be the sum of X<sup>c</sup> over c in C. Condition (T1) requires P(1) to equal the product of Φ<sub>s</sub>(1) over prime powers s > 1 dividing 1,800 for which the cyclotomic polynomial Φ<sub>s</sub> divides P. Here P(1) = 60. Only s = 3 or 9 could supply a factor of three.
+
+Divisibility by Φ<sub>3</sub> would require equal counts modulo 3, but they are (10, 40, 10). Divisibility by Φ<sub>9</sub> would require equal counts in classes 0, 3 and 6 modulo 9, but they are (10, 0, 0). Neither factor occurs.
 
 ## Prior work
 
 The construction comes from Pietro Bogani's AI-assisted Weak Tiling project and uses the same set as the [Weak Tiling Problem 4.2 counterexample](../weak-tiling-4-2/).
 
-The original paper's authors supplied the questions and definitions. The proof uses Mathlib, PaperLib, and the Coven–Meyerowitz necessary condition for proper tiling.
+Kiss, Londner, Matolcsi and Somlai supplied the questions and definitions. The proof uses Mathlib, PaperLib and the Coven–Meyerowitz necessary condition for proper tiling.
+
+**Related work.** Shilei Fan and Gergely Kiss also answer both questions negatively in [*Positive-definite weak tilings in cyclic groups*, Theorem 1.3 and §9.3](https://arxiv.org/pdf/2612.15147v1#page=2). Their 10,800-point set modulo 324,000 pd-tiles, fails (T1), and is neither a tile nor spectral. Their Theorem 1.2 proves the positive tiling implication for cyclic groups whose orders have at most two distinct prime factors. This comparison makes no claim about priority.
 
 ## Lean verification
 
 [LaTeX source](paper/cyclic-pd-tiling.tex) · [Paper-to-Lean links](paper/literature-links.jsonl) · [Lean project](../../lean/cyclic-pd-tiling/)
+
+The formalization uses `ZMod 1800` for the cyclic group. PaperLib supplies the necessity of (T1) for ordinary tiling.
 
 The [Lean module](../../lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean) proves `not_PdTilingImpliesProperTilingProblem` and `not_PdTilingCovenMeyerowitzProblem` in namespace `Papers.arxiv_2411_03854.CyclicPdCounterexample`. Both use only `propext`, `Classical.choice`, and `Quot.sound`.
 

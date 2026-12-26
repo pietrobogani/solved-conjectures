@@ -4,15 +4,17 @@
 
 **Only the complete bipartite graph K<sub>3,3</sub> attains the upper bound.**
 
-[Original paper](https://arxiv.org/html/2403.17877v4#S5) · [Proof outline (PDF)](paper/identifying-code-equality.pdf) · [Lean proof](../../lean/identifying-code-equality/src/ICE/Iff.lean#L54) · [Verification](#lean-verification)
+[Equality discussion (§5)](https://arxiv.org/html/2403.17877v4#S5.p2.1) · [Proof outline (PDF)](paper/identifying-code-equality.pdf) · [Lean proof](../../lean/identifying-code-equality/src/ICE/Iff.lean#L54) · [Verification](#lean-verification)
 
 **On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
 ## Question
 
-An identifying code is a set of vertices whose intersections with the closed neighborhoods of all vertices are nonempty and pairwise distinct.
+For a vertex v, the trace I<sub>C</sub>(v) = N<sub>G</sub>[v] ∩ C records the members of C in its closed neighbourhood. An **identifying code** C makes all traces nonempty and pairwise distinct. Write γ<sup>ID</sup>(G) for its minimum size.
 
-Which finite connected triangle-free cubic graphs attain the bound 2n/3, where n is the number of vertices? The bound and known equality cases appear in [Chakraborty, Foucaud, Henning and Lehtilä, Corollary 15(a) and Section 5](https://arxiv.org/html/2403.17877v4#S5).
+Chakraborty, Foucaud, Henning and Lehtilä prove γ<sup>ID</sup>(G) ≤ 2n/3 for connected identifiable triangle-free cubic graphs on n vertices in [Corollary 15(a)](https://arxiv.org/html/2403.17877v4#Thmtheorem15) of *Identifying codes in triangle-free graphs of bounded maximum degree* (v4). In [§5](https://arxiv.org/html/2403.17877v4#S5.p2.1) they give K<sub>3,3</sub> as a tight example and report knowing no other. This motivates the classification here. **Which graphs in this class attain equality?**
+
+Identifiability is automatic here. Two distinct vertices with equal closed neighbourhoods would be adjacent and share a third neighbour, forming a triangle.
 
 ## Answer
 
@@ -20,7 +22,11 @@ A finite connected simple triangle-free 3-regular graph on n vertices has minimu
 
 ## Proof idea
 
-The proof uses a maximum cut to construct identifying codes on the two sides. It repairs collisions arising from internal edges and repeated neighborhoods and counts the repairs to obtain a strict bound for graphs other than K<sub>3,3</sub>. A code with two vertices from each side of K<sub>3,3</sub> attains the bound, and any identifying code must select at least two from each side. [Strict bound](../../lean/identifying-code-equality/src/ICE/Main.lean) · [Equality classification](../../lean/identifying-code-equality/src/ICE/Iff.lean)
+In a maximum cut, every vertex has at least two neighbours across the cut, since otherwise moving it would increase the cut. Each side therefore dominates. To make both sides identifying codes we repair equal traces caused by internal edges and repeated neighbourhoods.
+
+Outside K<sub>3,3</sub> the combined cost is less than n/3 added vertices. The two codes then total less than 4n/3, so the smaller one has size strictly below 2n/3.
+
+A code with two vertices from each side of K<sub>3,3</sub> attains the bound, and any identifying code must select at least two from each side. [Strict bound](../../lean/identifying-code-equality/src/ICE/Main.lean) · [Equality classification](../../lean/identifying-code-equality/src/ICE/Iff.lean)
 
 ## Prior work
 
