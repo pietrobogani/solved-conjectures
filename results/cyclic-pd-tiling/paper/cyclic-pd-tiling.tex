@@ -1,23 +1,21 @@
 \documentclass{amsart}
 \usepackage{amsmath,amssymb}
-\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\usepackage[hidelinks]{hyperref}
 \newcommand{\leanref}[3]{%
   \href{https://github.com/pietrobogani/solved-conjectures/blob/f1a4b3d8665934e1459f13babfd5063ecebb5f4e/lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/#1.lean\##2}{#3}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{corollary}[theorem]{Corollary}
 \title[Cyclic pd-tiling counterexamples]{Counterexamples to two cyclic pd-tiling conjectures}
-\author{Project curated by Pietro Bogani}
-\date{First version, 8 December 2026. Revised exposition, 8 December 2026.}
+\date{8 December 2026. Retypeset 26 December 2026.}
+\thanks{Pietro Bogani initiated and curated the project and published the results.
+OpenAI Codex developed the construction and argument and wrote the note and
+the Lean proof, with OpenAI Batch assistance for the proof that (T1) fails.
+The note and both proofs are AI-generated. This work has had no journal peer review.}
 \begin{document}
 \begin{abstract}
 A sixty-point subset of $\mathbb Z/1800\mathbb Z$ has a pd-tiling complement but fails the Coven--Meyerowitz condition (T1) and has no proper tiling complement. This answers Problems 1.1 and 1.2 of Kiss, Londner, Matolcsi and Somlai. Both answers have been checked in Lean.
 \end{abstract}
 \maketitle
-
-\noindent\textbf{The paper, mathematical proof, and Lean proof are AI-generated.}
-Pietro Bogani initiated the project and published the results. OpenAI Codex developed the construction and argument and wrote this manuscript and its Lean formalization, with OpenAI Batch assistance for the proof of failure of (T1). The sources used are credited below.
-
-\smallskip\noindent\textbf{First version.} This note is unrefereed. The proof links open the corresponding Lean source at a fixed revision.
 
 \section{Introduction}\label{sec:question}
 A pd-tiling complement for a set $C$ in a finite cyclic group is a real function $V$ satisfying $V\geq 0$, $V(0)=1$, $\mathbf 1_C*V=1$, and $\widehat V\geq 0$ in the unnormalized Fourier convention. The last inequality requires each Fourier coefficient to be real and nonnegative. Kiss, Londner, Matolcsi and Somlai ask whether such a set always tiles properly (Problem~1.1) and whether both the set and each pd-tiling complement satisfy (T1) and (T2) (Problem~1.2) \cite[\S1.2]{KLMS}. Here proper tiling means that each group element has a unique representation as a sum of a point of the set and a point of a tiling complement.
@@ -87,7 +85,7 @@ Condition (T1) would give $P(1)=\prod_s\Phi_s(1)$ over the prime powers $s>1$ di
 \end{proof}
 
 \section*{Credits and formal verification}
-The construction reuses the sixty-point mask from the \href{https://github.com/pietrobogani/solved-conjectures/tree/main/results/weak-tiling-4-2}{Weak Tiling Problem 4.2 result}. We use the definitions of Kiss, Londner, Matolcsi and Somlai \cite{KLMS} as formalized in Google DeepMind's Formal Papers, and the Fourier and tiling results in Mathlib and PaperLib. Lean 4.36 checked the two negations against the exact upstream definitions using only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The Lean project and verification receipt accompany this note in the \href{https://github.com/pietrobogani/solved-conjectures/tree/main/results/cyclic-pd-tiling}{result entry}.
+The construction reuses the sixty-point mask from the \href{https://github.com/pietrobogani/solved-conjectures/tree/main/results/weak-tiling-4-2}{Weak Tiling Problem 4.2 result}. We use the definitions of Kiss, Londner, Matolcsi and Somlai \cite{KLMS} as formalized in Google DeepMind's Formal Papers, and the Fourier and tiling results in Mathlib and PaperLib. Lean 4.36 checked the two negations against the exact upstream definitions using only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The proof links point to a fixed revision. The Lean project and verification receipt accompany this note in the \href{https://github.com/pietrobogani/solved-conjectures/tree/main/results/cyclic-pd-tiling}{result entry}.
 
 \begin{thebibliography}{9}
 \bibitem{CM} E. Coven and A. Meyerowitz, \emph{Tiling the integers with translates of one finite set}, J. Algebra \textbf{212} (1999), 161--174.

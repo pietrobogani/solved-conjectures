@@ -34,15 +34,26 @@ The [Lean module](../../lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCo
 
 [Problem 1.1](../../lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean#L17) · [Problem 1.2](../../lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean#L23)
 
-From the repository root, run the following commands.
+From the repository root, run the following commands in a POSIX shell. They follow the [verification receipt](../../lean/cyclic-pd-tiling/verification.txt) and compile the six proof modules directly with Lean. A full Lake build treats a missing comment about a computation limit as a style error.
 
 <details>
 <summary>Show verification commands</summary>
 
 ```sh
+(
+set -e
 cd lean/cyclic-pd-tiling
 lake exe cache get
-lake build +Papers.arxiv_2411_03854.CyclicPdCounterexample
+lake build +Papers.arxiv_2411_03854.Defs \
+  +Papers.arxiv_2411_03854.CyclicPdCertificate \
+  +PaperLib.NumberTheory.Cyclotomic.RamanujanSum
+dir=Papers/arxiv_2411_03854
+for part in FourierTable Fourier Convolution T1 Witness Counterexample
+do
+  file="$dir/CyclicPd$part"
+  lake env lean -o ".lake/build/lib/lean/$file.olean" "$file.lean"
+done
+)
 ```
 
 </details>
@@ -55,4 +66,4 @@ The project pins Lean 4.36.0 and exact Mathlib and PaperLib revisions. The inclu
 
 **The paper, mathematical proof, and Lean proof are AI-generated.** Pietro Bogani initiated the project and published the results. OpenAI Codex developed the construction and argument and wrote the manuscript and Lean formalization, with OpenAI Batch assistance for the proof of failure of (T1).
 
-**First version · 8 December 2026.** This note is unrefereed. The proof links in the paper point to a fixed revision of the verified Lean source.
+**First version · 8 December 2026.** The PDF posted on 26 December 2026 retypesets the 8 December note and retains its original references. This note is unrefereed. The proof links in the paper point to a fixed revision of the verified Lean source.
