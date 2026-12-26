@@ -26,7 +26,11 @@ If ‖a − <b>1</b>‖<sub>2</sub> ≤ R<sub>d</sub>, the matrix is completely 
 
 ## Proof idea
 
-Fix the set of frequencies a factor can use. The normalized nonnegative factors then form a polytope. The first selection lists its vertices and their powers. The second reconstructs supporting inequalities from the powers where equality holds. The key step is proving that these lists include an inequality that determines the sharp radius.
+In a completely positive factorization A = XX<sup>T</sup>, take a nonzero column of X and rescale it to have mean one. Call this vector a **factor**. The outline calls the factorization matrix B. We use X here to distinguish it from the trigonometric matrix B<sub>S</sub> below.
+
+Fix the nonconstant Fourier modes the factor may use. The allowed factors form a polytope. Each factor gives a vector of **powers** e, one entry per mode. To obtain its spectral weights, divide each power by 1 + ∑<sub>i</sub> e<sub>i</sub>. The 1 is the power of the constant term.
+
+First we list the powers of the vertices of this polytope. Then we use those powers to recover supporting inequalities. The key step is to show that one of these inequalities determines the sharp radius.
 
 For example, the single frequency S = {1} gives the candidate √(3d/2) / (2 + cos(2π/d)) in [Lemma 3.2 of the outline](paper/circulant-cp-radius.pdf#page=3). Other supports can yield a smaller radius.
 
@@ -34,13 +38,41 @@ For example, the single frequency S = {1} gives the candidate √(3d/2) / (2 + c
 
 The three steps below specify a finite rule, although the number of supports can grow exponentially.
 
-**1. List the possible factor vertices.** Take each nonempty subset <i>S</i> of the frequencies 1, …, ⌊d/2⌋. Give each frequency multiplicity m<sub>i</sub> = 2, except m<sub>i</sub> = 1 when 2i = d. Write n = ∑<sub>i ∈ S</sub> m<sub>i</sub>. Form the d × n matrix <i>B</i> whose columns for <i>i</i> are cos(2πij/d) and sin(2πij/d) for j = 0, …, d − 1, omitting the sine when m<sub>i</sub> = 1. For each invertible selection of <i>n</i> rows <i>I</i>, solve B<sub>I</sub> z = −<b>1</b>. Keep the solutions with <b>1</b> + Bz ≥ 0. For each, put e<sub>i</sub> = ‖z<sub>i</sub>‖²/m<sub>i</sub>, where z<sub>i</sub> is the block of coefficients for frequency <i>i</i>. Call the resulting list of power vectors E<sub>S</sub>.
+**1. Find the vertices and record their powers.**
 
-**2. List the supporting inequalities.** Choose |S| linearly independent vectors from E<sub>S</sub> and solve e · w = 1 on those vectors. Keep <i>w</i> only if w<sub>i</sub> > 0 for every i ∈ S and e · w ≤ 1 on all of E<sub>S</sub>. Put b<sub>i</sub> = 1 + w<sub>i</sub> and λ = (∑<sub>i ∈ S</sub> m<sub>i</sub> b<sub>i</sub>)/(1 + n). Retain the selection only if b<sub>i</sub> > λ throughout <i>S</i>. Record the number
+Choose a nonempty set S of modes from 1, …, ⌊d/2⌋. Mode i groups the frequencies i and d − i. Give it multiplicity m<sub>i</sub> = 2 when they are distinct. If 2i = d, they coincide and m<sub>i</sub> = 1. Put n = ∑<sub>i ∈ S</sub> m<sub>i</sub>.
 
-> D = ∑<sub>i ∈ S</sub> m<sub>i</sub> b<sub>i</sub>² − (∑<sub>i ∈ S</sub> m<sub>i</sub> b<sub>i</sub>)²/(1 + n).
+Form the d × n matrix B<sub>S</sub>. For each i in S, its columns are cos(2πij/d) and sin(2πij/d) as j runs from 0 to d − 1. Omit the sine column when m<sub>i</sub> = 1.
 
-**3. Take the maximum.** Let L<sub>d</sub> be the largest recorded <i>D</i> over all the supports and selections. A single frequency of order <i>d</i> guarantees that the list is nonempty.
+A factor using only these modes and the constant term has the form <b>1</b> + B<sub>S</sub>z. At a vertex we can choose n independent nonnegativity constraints that hold with equality. For every choice I of n independent rows, solve
+
+> (B<sub>S</sub>)<sub>I</sub> z = −<b>1</b>.
+
+Keep the solution only if <b>1</b> + B<sub>S</sub>z ≥ 0 in every coordinate. Write z<sub>i</sub> for the coefficient block of mode i. Record its power
+
+> e<sub>i</sub>(z) = ‖z<sub>i</sub>‖<sub>2</sub>² / m<sub>i</sub>.
+
+Call the set of resulting power vectors E<sub>S</sub>.
+
+**2. Recover the supporting inequalities.**
+
+For each choice of |S| linearly independent vectors from E<sub>S</sub>, solve the equations
+
+> e · w = 1 for every chosen vector e.
+
+Keep w only if every w<sub>i</sub> is strictly positive and e · w ≤ 1 for **every** e in E<sub>S</sub>, including those outside the chosen set.
+
+Set b<sub>i</sub> = 1 + w<sub>i</sub> and compute
+
+> λ = (∑<sub>i ∈ S</sub> m<sub>i</sub> b<sub>i</sub>) / (1 + n).
+
+Require b<sub>i</sub> > λ for every i in S. For each surviving choice, set y<sub>i</sub> = m<sub>i</sub>(b<sub>i</sub> − λ) and record
+
+> D = ∑<sub>i ∈ S</sub> b<sub>i</sub> y<sub>i</sub>.
+
+**3. Take the maximum.**
+
+Repeat for every nonempty support S. Let L<sub>d</sub> be the largest recorded D. A single frequency of order d guarantees that the list is nonempty. The sharp radius is R<sub>d</sub> = √(d/L<sub>d</sub>).
 
 ### Why the formula is sharp
 
