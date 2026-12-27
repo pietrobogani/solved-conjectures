@@ -8,7 +8,7 @@ A finite graph has quantum symmetry when the algebra of its quantum automorphism
 noncommutative, that is, when some unital C⋆-algebra carries a magic unitary that commutes
 with the adjacency matrix and has two noncommuting entries.
 
-Question: S. Schmidt, "On the quantum symmetry of distance-transitive graphs", arXiv:1906.06537, §4.3.
+Question: S. Schmidt, "On the quantum symmetry of distance-transitive graphs", arXiv:1906.06537, p. 5, after Table 2.
 -/
 
 namespace JohnsonQuantum

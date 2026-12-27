@@ -1,10 +1,10 @@
 [← All results](../../README.md) · Graphs and symmetry
 
-# Equality in the identifying-code bound for triangle-free cubic graphs
+# Equality in the identifying-code bound for cubic graphs
 
-**Only the complete bipartite graph K<sub>3,3</sub> attains the upper bound.**
+**Only K<sub>3,3</sub> attains the bound of 2n/3** among connected triangle-free cubic graphs on n vertices.
 
-[Equality discussion (§5)](https://arxiv.org/html/2403.17877v4#S5.p2.1) · [Proof outline (PDF)](paper/identifying-code-equality.pdf) · [Lean proof](../../lean/identifying-code-equality/src/ICE/Iff.lean#L54) · [Verification](#lean-verification)
+[Equality discussion (§5)](https://arxiv.org/html/2403.17877v4#S5.p2.1) · [PDF · 5 pp.](paper/identifying-code-equality.pdf) · [Lean proof](../../lean/identifying-code-equality/src/ICE/Iff.lean#L54) · [Verification](#lean-verification)
 
 **On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
@@ -30,7 +30,7 @@ A code with two vertices from each side of K<sub>3,3</sub> attains the bound, an
 
 ## Prior work
 
-Chakraborty, Foucaud, Henning and Lehtilä established the original upper bound and identified K<sub>3,3</sub> as an equality example. The classification here rules out every other equality case in this class. The maximum-cut argument uses [Büyükçolak and Yetgin, Lemma 5](https://arxiv.org/abs/2611.39474v1).
+Chakraborty, Foucaud, Henning and Lehtilä established the original upper bound and identified K<sub>3,3</sub> as an equality example. The classification here rules out every other equality case in this class. The maximum-cut argument uses [Lemma 5 of the preprint by Büyükçolak and Yetgin](https://arxiv.org/abs/2611.39474v1).
 
 ## Lean verification
 
@@ -49,6 +49,12 @@ lake build +ICE.Iff:olean
 To rebuild the outline, run `tectonic identifying-code-equality.tex` in the [paper directory](paper/).
 
 ## Credits and history
+
+**Review record** · [What the checks cover](../../docs/verification.md#reading-the-review-record)
+
+- **Formal statement.** The equivalence in Lean classifies equality in the bound. The authors’ observation in §5 motivated this follow-up.
+- **Proof and sources.** AI reviewers checked the argument and its use of the maximum-cut lemma.
+- **Human review.** Pietro Bogani reviewed the result for inclusion. No independent human proof review is documented.
 
 [Original entry](https://github.com/pietrobogani/solved-conjectures/commit/2e629b31ba04941f86997dd103437dca2f16fc4a) · 12 December 2026
 

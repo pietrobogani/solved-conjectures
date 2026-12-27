@@ -1,10 +1,10 @@
 [← All results](../../README.md) · Operator algebras and quantum information
 
-# The sharp radius for completely positive circulant matrices
+# A finite formula for the sharp radius of completely positive circulants
 
-**An exact finite formula for every dimension d ≥ 5.** The formula gives a radius that works even on the boundary. Every larger radius fails.
+**A finite search over subsets of Fourier modes gives the exact radius for every d ≥ 5.** The guarantee includes the boundary.
 
-[Remark V.15](https://arxiv.org/pdf/2501.04786v2#page=24) · [Proof outline (PDF)](paper/circulant-cp-radius.pdf) · [Lean proof](../../lean/circulant-cp-radius/QI1/Main.lean#L10) · [Verification](../../lean/circulant-cp-radius/verification.txt)
+[Remark V.15](https://arxiv.org/pdf/2501.04786v2#page=24) · [PDF · 5 pp.](paper/circulant-cp-radius.pdf) · [Lean proof](../../lean/circulant-cp-radius/QI1/Main.lean#L10) · [Verification](../../lean/circulant-cp-radius/verification.txt)
 
 **On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
@@ -12,9 +12,9 @@
 
 Aabhas Gulati, Ion Nechita and Satvik Singh proved that a small enough ball around the all-ones vector has the property below. They asked how large it can be as a function of dimension. See [*Entanglement in cyclic sign invariant quantum states*, J. Math. Phys. 66, 122202 (2025)](https://doi.org/10.1063/5.0285294), specifically [Theorem V.14, p. 23](https://arxiv.org/pdf/2501.04786v2#page=23) and [Remark V.15, p. 24 of arXiv v2](https://arxiv.org/pdf/2501.04786v2#page=24).
 
-Take a real circulant matrix with first row a = (1, a<sub>1</sub>, …, a<sub>d−1</sub>). Each row is a cyclic shift of the previous row. Suppose the matrix is **doubly nonnegative** (positive semidefinite and entrywise nonnegative). How close must <i>a</i> be to <b>1</b> to guarantee that the matrix is **completely positive**, meaning it can be written as XX<sup>T</sup> with <i>X</i> entrywise nonnegative?
+Take a real circulant matrix with first row a = (1, a<sub>1</sub>, …, a<sub>d−1</sub>). Each row is a cyclic shift of the previous row. Suppose the matrix is **doubly nonnegative** (positive semidefinite and entrywise nonnegative). How close must <i>a</i> be to <b>1</b> to guarantee that the matrix is **completely positive**, meaning it can be written as BB<sup>T</sup> with <i>B</i> entrywise nonnegative?
 
-We write <b>1</b> for the authors’ |e⟩. Following Theorem V.14, we use Euclidean distance on the entire first row, counting both entries of each pair of opposite lags. The remark itself does not repeat the norm. The center, the fixed diagonal and the restriction to doubly nonnegative circulants all matter. In the quantum setting of the paper, the guarantee certifies separability for the corresponding cyclic mixtures of Dicke states.
+We write <b>1</b> for the authors’ |e⟩. We use the Euclidean norm from the [last step of the proof of Theorem V.14](https://arxiv.org/pdf/2501.04786v2#page=23). It counts both entries of each pair of opposite lags. The first coordinate is fixed at 1. Measuring the whole matrix in Frobenius norm would multiply the radius by √d, since every row is a shift of the first. The center, the fixed diagonal and the restriction to doubly nonnegative circulants all matter. In the quantum setting of the paper, the guarantee certifies separability for the corresponding cyclic mixtures of Dicke states.
 
 ## Answer
 
@@ -26,7 +26,7 @@ If ‖a − <b>1</b>‖<sub>2</sub> ≤ R<sub>d</sub>, the matrix is completely 
 
 ## Proof idea
 
-In a completely positive factorization A = XX<sup>T</sup>, take a nonzero column of X and rescale it to have mean one. Call this vector a **factor**. The outline calls the factorization matrix B. We use X here to distinguish it from the trigonometric matrix B<sub>S</sub> below.
+In a completely positive factorization A = BB<sup>T</sup>, take a nonzero column of B and rescale it to have mean one. Call this vector a **factor**. The matrix B<sub>S</sub> below plays a different role. It records the trigonometric modes.
 
 Fix the nonconstant Fourier modes the factor may use. The allowed factors form a polytope. Each factor gives a vector of **powers** e, one entry per mode. To obtain its spectral weights, divide each power by 1 + ∑<sub>i</sub> e<sub>i</sub>. The 1 is the power of the constant term.
 
@@ -87,7 +87,7 @@ Complete positivity corresponds to mixtures of normalized power spectra of nonne
 
 ## Prior work
 
-Yitzchak Shmalo, [*How far the all-ones circulant is from the boundary of the completely positive cone*](https://zenodo.org/records/24774886) (3 December 2026), obtained exact values through dimension 16 and the limit R<sub>d</sub>/√d → 1/3. His Proposition 2.3 describes the convex hull of power spectra. Lemma 3.1 uses tangency to test lower bounds. Lemma 6.1 checks a convex quadratic at vertices on the critical face in dimension 16, and §9 explicitly proposes vertex enumeration on each face in general. See also his [paper and certificate code](https://github.com/yspennstate/circulant-completely-positive-ball/tree/fb4d8ae92d8232f5b6809fe0b5430540ed581944).
+Yitzchak Shmalo, [*How far the all-ones circulant is from the boundary of the completely positive cone*](https://zenodo.org/records/24774886) (preprint, 3 December 2026), obtained exact values through dimension 16 and the limit R<sub>d</sub>/√d → 1/3. His Proposition 2.3 describes the convex hull of power spectra. Lemma 3.1 uses tangency to test lower bounds. Lemma 6.1 checks a convex quadratic at vertices on the critical face in dimension 16, and §9 explicitly proposes vertex enumeration on each face in general. See also his [paper and certificate code](https://github.com/yspennstate/circulant-completely-positive-ball/tree/fb4d8ae92d8232f5b6809fe0b5430540ed581944).
 
 The contribution here is a **specific pair of finite selections and a proof that they suffice in every dimension**. The second selection recovers the supporting inequality at the critical distance. The rule can require exponentially many supports. It leaves open Shmalo's separate questions about a simple closed form in large dimensions and the sharp asymptotic correction.
 
@@ -111,6 +111,12 @@ lake env lean Verify.lean
 To rebuild the outline, run `tectonic circulant-cp-radius.tex` in the [paper directory](paper/).
 
 ## Credits and history
+
+**Review record** · [What the checks cover](../../docs/verification.md#reading-the-review-record)
+
+- **Formal statement.** The Lean theorem `QI1.solves_rho` checks the guarantee at the proposed radius and failure at every larger radius.
+- **Proof and sources.** OpenAI Codex compared the argument with Shmalo’s earlier values and method. The proof gives a finite formula, with no numerical evaluation claimed.
+- **Human review.** No independent human review of the statement or proof is documented.
 
 [Original entry](https://github.com/pietrobogani/solved-conjectures/commit/fec1b547614c62e25e06e2fc01497e2d8d57e190) · 23 December 2026
 

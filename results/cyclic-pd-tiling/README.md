@@ -1,10 +1,10 @@
 [← All results](../../README.md) · Tiling and harmonic analysis
 
-# Cyclic pd-tiling counterexamples to Problems 1.1 and 1.2
+# Positive-definite tiling in cyclic groups
 
 **One 60-point set modulo 1,800 has a positive-definite tiling complement but cannot tile by translations.**
 
-[Problem 1.1](https://arxiv.org/html/2411.03854v3#S1.Thmproblem1) · [Paper (PDF)](paper/cyclic-pd-tiling.pdf) · [Lean 1.1](../../lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean#L17) · [Lean 1.2](../../lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean#L23) · [Verification](../../lean/cyclic-pd-tiling/verification.txt)
+[Problem 1.1](https://arxiv.org/html/2411.03854v3#S1.Thmproblem1) · [PDF · 3 pp.](paper/cyclic-pd-tiling.pdf) · [Lean 1.1](../../lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean#L17) · [Lean 1.2](../../lean/cyclic-pd-tiling/Papers/arxiv_2411_03854/CyclicPdCounterexample.lean#L23) · [Verification](../../lean/cyclic-pd-tiling/verification.txt)
 
 **On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
@@ -31,11 +31,11 @@ Divisibility by Φ<sub>3</sub> would require equal counts modulo 3, but they are
 
 ## Prior work
 
-The construction comes from Pietro Bogani's AI-assisted Weak Tiling project and uses the same set as the [Weak Tiling Problem 4.2 counterexample](../weak-tiling-4-2/).
+The same 60 residues give the [counterexample to weak tiling Problem 4.2](../weak-tiling-4-2/) and the [failure of clique divisibility](../sampling-clique-divisibility/). The sampling note calls our sets A, B and C by the names F, E and J.
 
 Kiss, Londner, Matolcsi and Somlai supplied the questions and definitions. The proof uses Mathlib, PaperLib and the Coven–Meyerowitz necessary condition for proper tiling.
 
-**Related work.** Shilei Fan and Gergely Kiss also answer both questions negatively in [*Positive-definite weak tilings in cyclic groups*, Theorem 1.3 and §9.3](https://arxiv.org/pdf/2612.15147v1#page=2). Their 10,800-point set modulo 324,000 pd-tiles, fails (T1), and is neither a tile nor spectral. Their Theorem 1.2 proves the positive tiling implication for cyclic groups whose orders have at most two distinct prime factors. This comparison makes no claim about priority.
+**Related work.** The linked PDF preserves the references in the 8 December note. Shilei Fan and Gergely Kiss also answer both questions negatively in [*Positive-definite weak tilings in cyclic groups*, Theorem 1.3 and §9.3](https://arxiv.org/pdf/2612.15147v1#page=2). Their 10,800-point set modulo 324,000 pd-tiles, fails (T1), and is neither a tile nor spectral. Their Theorem 1.2 proves the positive tiling implication for cyclic groups whose orders have at most two distinct prime factors. This comparison makes no claim about priority.
 
 ## Lean verification
 
@@ -74,6 +74,12 @@ done
 The project pins Lean 4.36.0 and exact Mathlib and PaperLib revisions. The included `Defs.lean` is from Google DeepMind's Formal Papers at commit `8c34f76dd2f3b34eb1690de3e4c723a8941a48f1`. The covering and Fourier certificates run inside Lean. [Verification receipt](../../lean/cyclic-pd-tiling/verification.txt)
 
 ## Credits and history
+
+**Review record** · [What the checks cover](../../docs/verification.md#reading-the-review-record)
+
+- **Formal statement.** The Lean proof uses the problem definitions in Google DeepMind’s Formal Papers. It refutes the two universal statements separately.
+- **Proof and sources.** OpenAI Codex checked the construction against the published definitions. The [comparison with Fan and Kiss](#prior-work) updates the context of the original December note.
+- **Human review.** No independent human review of the statement or proof is documented.
 
 [Original entry](https://github.com/pietrobogani/solved-conjectures/commit/f1a4b3d8665934e1459f13babfd5063ecebb5f4e) · 8 December 2026
 

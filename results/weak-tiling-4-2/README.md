@@ -1,16 +1,16 @@
 [← All results](../../README.md) · Tiling and harmonic analysis
 
-# A counterexample to weak tiling Problem 4.2
+# Weak tiling by a finite union of intervals
 
 **Sixty separated unit intervals weakly tile their complement but cannot tile the line.**
 
-[Problem 4.2](https://arxiv.org/html/2506.23631v2#S4.SS2) · [Paper (PDF)](paper/weak-tiling.pdf) · [Lean proof](../../lean/weak-tiling-4-2/WeakTiling.problem_4_2.lean#L1011) · [Verification](https://lefttosolve.com/p/WeakTiling.problem_4_2)
+[Problem 4.2](https://arxiv.org/html/2506.23631v2#S4.SS2) · [PDF · 4 pp.](paper/weak-tiling.pdf) · [Lean proof](../../lean/weak-tiling-4-2/WeakTiling.problem_4_2.lean#L1011) · [Verification](https://lefttosolve.com/p/WeakTiling.problem_4_2)
 
 **On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
 ## Question
 
-If a finite union of at least three intervals weakly tiles its complement, must it also tile properly? Theorem 3.11 of *Geometric implications of weak tiling* settles the case of two disjoint intervals.
+If a finite union of at least three intervals weakly tiles its complement, must it also tile properly? [Theorem 3.11](https://arxiv.org/pdf/2506.23631v2#page=14) of *Geometric implications of weak tiling* settles the case of two disjoint intervals.
 
 Mihail N. Kolountzakis, Nir Lev and Máté Matolcsi posed this as [Problem 4.2, v2, §4.2](https://arxiv.org/html/2506.23631v2#S4.SS2) · [Journal publication](https://doi.org/10.1007/s10476-025-00121-5)
 
@@ -63,6 +63,12 @@ bash tools/oma.sh check WeakTiling.problem_4_2
 Left to Solve merged the refutation on 6 December 2026 and credited it to @pietrobogani. On 7 December its independent statement review was pending. As of 26 December 2026, Left to Solve reports that reviewers confirmed the formal statement matches the problem. That review concerns the statement. The paper remains unrefereed. [Merged submission](https://github.com/lefttosolve2/open-math-agents/pull/209630) · [Live result and review status](https://lefttosolve.com/p/WeakTiling.problem_4_2)
 
 ## Credits and history
+
+**Review record** · [What the checks cover](../../docs/verification.md#reading-the-review-record)
+
+- **Formal statement.** Silvère Gangloff contributed the formal statement. [Left to Solve](https://lefttosolve.com/p/WeakTiling.problem_4_2) reports independent confirmation that it matches Problem 4.2.
+- **Proof and sources.** AI reviewers checked the interval construction and the earlier tiling results it uses. The external statement review covers the question alone.
+- **Human review.** The paper has no documented independent human proof review.
 
 [Original entry](https://github.com/pietrobogani/solved-conjectures/commit/33094d7f8567c0f33bfbe76c775a585fee51743e) · 7 December 2026
 

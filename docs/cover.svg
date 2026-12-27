@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="232" viewBox="0 0 1120 232">
-<title>Solved Conjectures · Pietro Bogani</title>
+<title>Solved Conjectures &amp; Open Problems</title>
 <desc>The two rings show the even and odd sites of the sixty-point cyclic tiling counterexample.</desc>
 <rect width="1120" height="232" fill="#0c3034" rx="12"/>
 <g fill="none" stroke="#48716f" stroke-width="0.8">
@@ -311,7 +311,7 @@
 <circle cx="860.66" cy="47.52" r="2.85" fill="#f5c27d"/>
 <circle cx="872.61" cy="42.25" r="2.85" fill="#f5c27d"/>
 <circle cx="885.26" cy="39.05" r="2.85" fill="#f5c27d"/>
-<g font-family="Segoe UI,Arial,sans-serif"><path stroke="#f5c27d" stroke-width="2.5" d="M47 54h36"/>
-<text x="97" y="59" font-size="16" font-weight="600" letter-spacing="3.6" fill="#a2e8d6">PIETRO BOGANI</text>
-<text x="44" y="140" font-family="Georgia,serif" font-size="74" letter-spacing="-2.0" fill="#fffdf3">Solved Conjectures</text>
-<text x="48" y="188" font-size="21" letter-spacing="0.45" fill="#d2e8e3">Mathematical results with proofs verified in Lean</text></g></svg>
+<g font-family="Georgia,serif" font-size="66" letter-spacing="-1.4" fill="#fffdf3">
+<text x="44" y="84">Solved Conjectures</text>
+<text x="44" y="154"><tspan fill="#f5c27d">&amp;</tspan> Open Problems</text></g>
+<text x="48" y="201" font-family="Segoe UI,Arial,sans-serif" font-size="21" letter-spacing="0.5" fill="#a2e8d6">Mathematical proofs verified in Lean</text></svg>
