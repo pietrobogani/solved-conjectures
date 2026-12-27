@@ -2,9 +2,11 @@
 
 # Two counterexamples to HMPS Problem 3.14
 
-**The two ideals can differ.** An eight-question game and a graph with 99 vertices give independent counterexamples. Lean verifies both.
+**The hereditary and Hilbert-space representation ideals can differ.** An eight-question game and a graph with 99 vertices give independent counterexamples. Lean verifies both.
 
-[Problem 3.14](https://nyjm.albany.edu/j/2019/25-16p.pdf#page=14) · [Proof outline (PDF)](paper/synchronous-game-ideals.pdf) · [Lean game](../../lean/synchronous-game-ideals/Hmps/Small/Main.lean#L70) · [Lean graph](../../lean/synchronous-game-ideals/Hmps/Main.lean#L96) · [Verification](../../lean/synchronous-game-ideals/verification.txt)
+**Disagreement with a preprint.** [Entong He’s Theorem 5.4](https://arxiv.org/pdf/2408.10114v5#page=15) asserts equality for every synchronous game. [Prior work](#prior-work) explains the disputed inference and how the counterexamples test it.
+
+[Problem 3.14](https://nyjm.albany.edu/j/2019/25-16p.pdf#page=14) · [PDF · 4 pp.](paper/synchronous-game-ideals.pdf) · [Lean game](../../lean/synchronous-game-ideals/Hmps/Small/Main.lean#L70) · [Lean graph](../../lean/synchronous-game-ideals/Hmps/Main.lean#L96) · [Verification](../../lean/synchronous-game-ideals/verification.txt)
 
 **On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
@@ -39,7 +41,7 @@ The [outline](paper/synchronous-game-ideals.pdf) gives the full eight-question t
 
 ## Prior work
 
-[Entong He, arXiv:2408.10114v5, Definition 5.1 and Theorem 5.4](https://arxiv.org/pdf/2408.10114v5#page=15) claims equality. The issue is the final inference on p. 16. A representation annihilating Iʰ can have a larger kernel. To deduce equality, **every** nonzero class modulo Iʰ must be detected by at least one representation. The element w survives in the hereditary quotient and is missed by every such representation. The formal proofs also show that w survives under the hereditary-subspace definition used in that preprint.
+[Entong He, arXiv:2408.10114v5, Definition 5.1 and Theorem 5.4](https://arxiv.org/pdf/2408.10114v5#page=15) states the opposite conclusion. Our disagreement concerns the final inference on p. 16. A representation annihilating Iʰ can have a larger kernel. To deduce equality, **every** nonzero class modulo Iʰ must be detected by at least one representation. The element w survives in the hereditary quotient and is missed by every such representation. The formal proofs also show that w survives under the hereditary-subspace definition used in that preprint.
 
 For general star ideals, [Cimprič, Helton, McCullough and Nelson, Proposition 1.7 and §3.2](https://arxiv.org/pdf/1302.4722#page=5), building on Popovych, give a related failure of separation by representations. The contribution here is to realize a failure with the specific relations of finite synchronous games. The graph proof uses triangular-prism commutation, as in [Ji, Lemma 4](https://arxiv.org/pdf/1310.3794#page=12) and [Harris, Proposition 3.9](https://arxiv.org/pdf/2305.18116#page=11). No claim of minimality or absolute priority is made.
 
@@ -79,6 +81,12 @@ lake env leanchecker -v Hmps
 To regenerate the graph matrices, run `python checks/gen_model.py` from the same directory with Python 3.10 or later. Lean checks the supplied matrices directly. To rebuild the outline, run `tectonic synchronous-game-ideals.tex` in [the paper directory](paper/).
 
 ## Credits and history
+
+**Review record** · [What the checks cover](../../docs/verification.md#reading-the-review-record)
+
+- **Formal statement.** Both Lean proofs disprove equality of the two ideals. They use the same definitions and different games.
+- **Proof and sources.** OpenAI Codex compared the constructions with prior work, including [He’s Theorem 5.4](#prior-work). The PDF sketches the graph example. Lean checks the full proof.
+- **Human review.** No independent human review of the statement or proof is documented.
 
 First published on 24 December 2026 in [the original release](https://github.com/pietrobogani/solved-conjectures/commit/a07458cf7bea811a0044d519763d9723bf021490).
 

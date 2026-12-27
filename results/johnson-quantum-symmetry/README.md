@@ -1,10 +1,10 @@
 [← All results](../../README.md) · Graphs and symmetry
 
-# Complete classification of quantum symmetry in Johnson graphs
+# Quantum symmetry of Johnson graphs
 
-**Only the complete graphs on at least four vertices and the octahedron.** In particular, J(6, 3) has no quantum symmetry.
+**Only complete graphs on at least four vertices and the octahedron have quantum symmetry** among Johnson graphs. In particular, J(6, 3) has no quantum symmetry.
 
-[Question after Table 2](https://arxiv.org/pdf/1906.06537#page=5) · [Proof outline (PDF)](paper/johnson-quantum-symmetry.pdf) · [Lean proof](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Main.lean#L36) · [Verification](../../lean/johnson-quantum-symmetry/verification.txt)
+[Question after Table 2](https://arxiv.org/pdf/1906.06537#page=5) · [PDF · 5 pp.](paper/johnson-quantum-symmetry.pdf) · [Lean proof](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Main.lean#L36) · [Verification](../../lean/johnson-quantum-symmetry/verification.txt)
 
 **On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
@@ -55,9 +55,9 @@ The proof checks the eigenvalue condition for Kneser graphs K(n, r) with n > 2r 
 
 [LaTeX source](paper/johnson-quantum-symmetry.tex) · [Proof-to-Lean map](paper/literature-links.jsonl) · [Lean project](../../lean/johnson-quantum-symmetry/)
 
-The [reviewed statement](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Statement.lean) fixes the classification. The excerpt below omits the symmetry and looplessness proofs in the graph definition.
+The [Lean statement](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Statement.lean) fixes the classification. The excerpt below omits the symmetry and looplessness proofs in the graph definition.
 
-**Source note.** The [comment in Statement.lean](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Statement.lean#L11) points to §4.3, where Schmidt [settles k = 2 for n ≥ 5](https://arxiv.org/pdf/1906.06537#page=21). He asks about J(6, 3) and the general case k ≥ 3 [after Table 2 on p. 5](https://arxiv.org/pdf/1906.06537#page=5).
+**Verification history.** The [source comment](../../lean/johnson-quantum-symmetry/JohnsonQuantum/Statement.lean#L11) now points to the question after Table 2. The [December build receipt](../../lean/johnson-quantum-symmetry/verification.txt) records the hash of the earlier file. Only that comment changed.
 
 <details>
 <summary>Read the Lean statement</summary>
@@ -110,6 +110,12 @@ lake env lean Verify.lean
 The [verification receipt](../../lean/johnson-quantum-symmetry/verification.txt) records the source hashes, axiom checks and kernel replay.
 
 ## Credits and history
+
+**Review record** · [What the checks cover](../../docs/verification.md#reading-the-review-record)
+
+- **Formal statement.** The Lean classification covers 1 ≤ k < n. The question after Table 2 concerns J(6, 3) and the larger family.
+- **Proof and sources.** GPT-6.3 Astra reviewed the original argument. AI reviewers also checked the shorter proof against Schmidt’s earlier cases.
+- **Human review.** No independent human review of the statement or proof is documented.
 
 [Original entry](https://github.com/pietrobogani/solved-conjectures/commit/76e9d2d463272083686e1ea1362a02dfadecf4a7) · 23 December 2026
 

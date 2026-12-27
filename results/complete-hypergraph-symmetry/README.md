@@ -4,7 +4,7 @@
 
 **Every symmetry comes from an ordinary permutation of the vertices.** The quantum automorphism group is the symmetric group S<sub>V</sub> for every finite vertex set V.
 
-[Question 6.1](https://www.cambridge.org/core/journals/canadian-mathematical-communications/article/quantum-automorphism-groups-of-hypergraphs/449522C093620D1D7046B6CC81EC6CC6#question1) · [Proof outline (PDF)](paper/complete-hypergraph-symmetry.pdf) · [Lean proof](../../lean/complete-hypergraph-symmetry/Faross/Main.lean#L21) · [Verification](../../lean/complete-hypergraph-symmetry/verification.txt)
+[Question 6.1](https://www.cambridge.org/core/journals/canadian-mathematical-communications/article/quantum-automorphism-groups-of-hypergraphs/449522C093620D1D7046B6CC81EC6CC6#question1) · [PDF · 2 pp.](paper/complete-hypergraph-symmetry.pdf) · [Lean proof](../../lean/complete-hypergraph-symmetry/Faross/Main.lean#L21) · [Verification](../../lean/complete-hypergraph-symmetry/verification.txt)
 
 **On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
@@ -41,7 +41,7 @@ A magic unitary is a square matrix of projections in a unital C∗-algebra whose
 
 [LaTeX source](paper/complete-hypergraph-symmetry.tex) · [Proof-to-Lean map](paper/literature-links.jsonl) · [Lean project](../../lean/complete-hypergraph-symmetry/)
 
-The [reviewed target](../../lean/complete-hypergraph-symmetry/Faross/Statement.lean) uses the [two incidence relations](../../lean/complete-hypergraph-symmetry/Faross/Defs.lean).
+The [Lean statement](../../lean/complete-hypergraph-symmetry/Faross/Statement.lean) uses the [two incidence relations](../../lean/complete-hypergraph-symmetry/Faross/Defs.lean).
 
 <details>
 <summary>Read the Lean statement</summary>
@@ -78,6 +78,12 @@ lake env lean Verify.lean
 The [verification receipt](../../lean/complete-hypergraph-symmetry/verification.txt) records the source hashes, axiom checks and kernel replay.
 
 ## Credits and history
+
+**Review record** · [What the checks cover](../../docs/verification.md#reading-the-review-record)
+
+- **Formal statement.** The Lean statement uses both source and range incidence for every ordered pair of subsets, including the empty set.
+- **Proof and sources.** Claude Code and OpenAI Codex checked the application of Faross’s result. The [comparison](#prior-work) identifies the step supplied by the source.
+- **Human review.** No independent human review of the statement or proof is documented.
 
 [Original entry](https://github.com/pietrobogani/solved-conjectures/commit/76e9d2d463272083686e1ea1362a02dfadecf4a7) · 23 December 2026
 

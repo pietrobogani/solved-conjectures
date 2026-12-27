@@ -1,10 +1,10 @@
 [← All results](../../README.md) · Tiling and harmonic analysis
 
-# A counterexample to the clique divisibility conjecture
+# Clique divisibility in Fourier sampling
 
 **A maximum clique can have 52 vertices in a group of order 1,800.** The same construction gives infinitely many counterexamples.
 
-[Conjecture 2 (v3)](https://arxiv.org/pdf/1411.7086v3#page=16) · [Proof outline (PDF)](paper/sampling-clique-divisibility.pdf) · [Lean proof](../../lean/sampling-clique-divisibility/SA1/Main.lean#L18) · [Lean family](../../lean/sampling-clique-divisibility/SA1/Family.lean#L6) · [Verification](../../lean/sampling-clique-divisibility/verification.txt)
+[Conjecture 2 (v3)](https://arxiv.org/pdf/1411.7086v3#page=16) · [PDF · 3 pp.](paper/sampling-clique-divisibility.pdf) · [Lean proof](../../lean/sampling-clique-divisibility/SA1/Main.lean#L18) · [Lean family](../../lean/sampling-clique-divisibility/SA1/Family.lean#L6) · [Verification](../../lean/sampling-clique-divisibility/verification.txt)
 
 **On this page**  [Question](#question) · [Answer](#answer) · [Proof idea](#proof-idea) · [Prior work](#prior-work) · [Lean verification](#lean-verification) · [Credits and history](#credits-and-history)
 
@@ -18,7 +18,7 @@ In *Discrete Sampling: A graph theoretic approach to Orthogonal Interpolation*, 
 
 **The conjecture as printed is false.** At `N = 1800`, an idempotent built from 60 frequencies has maximum clique size **52**. Dividing 1800 by 52 leaves remainder 32.
 
-The same construction gives infinitely many counterexamples. For every positive integer `m`, take all frequencies modulo `1800m` that reduce to one of the original 60 modulo 1800. The maximum clique size is exactly `52m`, which never divides `1800m`.
+This example establishes no minimum group order. The same construction gives infinitely many counterexamples. For every positive integer `m`, take all frequencies modulo `1800m` that reduce to one of the original 60 modulo 1800. The maximum clique size is exactly `52m`, which never divides `1800m`.
 
 **Scope.** The [divisibility conjecture in v1, §III.C, p. 8](https://arxiv.org/pdf/1411.7086v1#page=8) assumes a full orthogonal sampling set and asks whether the number of frequencies divides N. That hypothesis would require 60 mutually orthogonal rows here. Only 52 exist. This leaves the conditional question and Conjecture 1 in v3 untouched.
 
@@ -86,6 +86,12 @@ lake env lean Verify.lean
 To rebuild the outline, run `tectonic sampling-clique-divisibility.tex` in the [paper directory](paper/).
 
 ## Credits and history
+
+**Review record** · [What the checks cover](../../docs/verification.md#reading-the-review-record)
+
+- **Formal statement.** The Lean statement uses Conjecture 2 as printed in v3. It does not impose the extra sampling hypothesis from v1.
+- **Proof and sources.** OpenAI Codex reviewed the clique argument and compared the two versions of the conjecture.
+- **Human review.** No independent human review of the statement or proof is documented.
 
 [Original entry](https://github.com/pietrobogani/solved-conjectures/commit/554f9db2e753107bd2775143623fa783d091f32f) · 23 December 2026
 
